@@ -9,9 +9,9 @@ you let it. Don't.
 
 1. **Plan first.** Start in plan mode (`Shift+Tab`, or `copilot --plan`).
    Give it the two sentences. It will ask questions.
-2. **You are the product owner.** Her answers are in
-   `docs/express-answers.md`. Give an answer when it is asked for. Notice
-   which questions Copilot did not ask.
+2. **You are the product owner.** Her answers are in the lesson's exercise
+   page, not in this repository: Copilot reads everything here. Give an
+   answer when it is asked for. Notice which questions Copilot did not ask.
 3. **Write the spec.** Have Copilot write `SPEC.md`: the rules, the
    interface, what is out of scope, and the steps it will build in. Read it.
    Fix it. No code yet.

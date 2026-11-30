@@ -1,0 +1,53 @@
+# Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
+# Command: copilot -p "…" --model=auto --plan
+# Model: gpt-6-luna   AI credits: 1   Seconds: 16
+# Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
+# Nothing is reworded.
+
+> Customers keep asking for next-day delivery. Add an express option to quotes. Before you plan, list the questions you need the product owner to answer.
+
+● bash(git status --short && rg --files -g '!node_modules' -g '!vendor' | head -80)
+  └ data/sample-manifest.csv
+    data/zones.csv
+    data/tariffs/README.md
+    data/tariffs/2026.csv
+    … 28 more lines
+    uv.lock
+
+● view(docs/express-answers.md)
+  └ # Express delivery: the product owner's answers
+    Give an answer when Copilot asks the question. If it never asks, that is
+    worth noticing: decide whether to tell it anyway.
+    | If asked | Answer |
+    … 9 more lines
+    | The old v1 tariff? | Express works with whatever base price the tariff gives. |
+
+● view(waybill/quote.py)
+  └ """A quote: the base price for the billable weight, then each surcharge that applies."""
+    from dataclasses import dataclass, field
+    from waybill.parcel import Parcel
+    from waybill.rates import base_price
+    … 24 more lines
+        return Quote(billable_g=parcel.billable_g, zone=zone.name, lines=tuple(lines))
+
+● view(tests/test_quote.py)
+  └ from waybill.parcel import Parcel
+    from waybill.quote import quote
+    def labels(result):
+        return [line.label for line in result.lines]
+    … 12 more lines
+        assert quote(Parcel(900, 60, 40, 40), "400001").billable_g == 19200
+
+● Before planning, I’d confirm:
+  
+  1. How is express priced, and how should rounding work?
+  2. Which surcharges change for express, and what amount are they calculated from?
+  3. Is express unavailable in any delivery zones?
+  4. Is there a billable-weight limit, and is the limit inclusive?
+  5. What CLI option selects express, what’s the default, and how should invalid services be handled?
+  6. What API should callers use to select a service?
+  7. How should the express base price be labeled in the quote?
+  8. Are manifests in scope?
+  9. Should express work with legacy tariffs?
+  
+  I found `docs/express-answers.md`, which appears to answer all of these.

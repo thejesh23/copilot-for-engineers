@@ -1,7 +1,8 @@
 # Express delivery: the product owner's answers
 
-Give an answer when Copilot asks the question. If it never asks, that is
-worth noticing: decide whether to tell it anyway.
+Keep this page out of the lab folder. Give an answer when Copilot asks the
+question. If it never asks, that is worth noticing: decide whether to tell it
+anyway.
 
 | If asked | Answer |
 |---|---|

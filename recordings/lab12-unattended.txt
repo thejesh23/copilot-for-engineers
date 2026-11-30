@@ -1,7 +1,149 @@
 # Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
-# Command: copilot -p "…" --model=auto --no-ask-user --allow-tool='write, shell(uv:*)' --deny-tool='shell(git push)' --max-ai-credits=15 --share=overnight-run.md
-# Model: ?   AI credits: ?   Seconds: 0
+# Command: copilot -p "…" --model=auto --no-ask-user --allow-tool='write, shell(uv:*)' --deny-tool='shell(git push)' --max-ai-credits=30 --share=overnight-run.md
+# Model: gpt-6-luna   AI credits: 1   Seconds: 22
 # Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
 # Nothing is reworded.
 
 > Add a one-line docstring to every public function in waybill/ that has none. Change nothing else. When you are done, run uv run pytest -q and show the output. Stop there.
+
+● bash(find . -type f -name '*.py' -print)
+  └ Output too large to read at once (28.9 KB). Saved to: /var/folders/_3/4q_bgsm12ysc588tmf9gllzr0000gn/T/1796076854803-copilot-tool-output-95915-3bc16ddd-e7df-482
+    Consider using tools like rg (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine porti
+    Preview (first 500 chars):
+    ./tests/test_zones.py
+    … 14 more lines
+    [cost: 0% used · $0.30 left]
+
+● bash(git status --short)
+  └ [cost: 0% used · $0.30 left]
+
+● bash(find waybill -type f -name '*.py' -print)
+  └ waybill/config.py
+    waybill/manifest.py
+    waybill/quote.py
+    waybill/surcharges.py
+    … 11 more lines
+    [cost: 0% used · $0.30 left]
+
+● bash(python - <<'PY'
+import ast
+from pathlib import Path
+for path in sorted(Path('waybill').rglob('*.py')):
+    tree = ast.parse(path.read_text())
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and not node.name.startswith('_') and ast.get_docstring(node) is None:
+            print(f'{path}:{node.lineno}: {node.name}')
+PY)
+  └ ✗ Permission denied because no interactive user response was available. Retry in an interactive session so the user can approve it, or try an alternative that d
+
+● rg(^\s*(async\s+)?def\s+[^_], *.py)
+  └ waybill/money.py:4:def format_cents(cents: int) -> str:
+    waybill/money.py:11:def parse_cents(text: str) -> int:
+    waybill/money.py:21:def percent(cents: int, basis_points: int) -> int:
+    waybill/parcel.py:16:    def volumetric_g(self) -> int:
+    … 17 more lines
+    [cost: 0% used · $0.30 left]
+
+● view(waybill/money.py)
+  └ """Money is whole cents, as integers. Floats never hold an amount."""
+    def format_cents(cents: int) -> str:
+        """1250 -> "12.50", -5 -> "-0.05"."""
+        sign = "-" if cents < 0 else ""
+    … 13 more lines
+    [cost: 1% used · $0.30 left]
+
+● view(waybill/parcel.py)
+  └ """A parcel, and the weight it is billed at."""
+    from dataclasses import dataclass
+    from waybill import config
+    @dataclass(frozen=True)
+    … 19 more lines
+    [cost: 1% used · $0.30 left]
+
+● view(waybill/quote.py)
+  └ """A quote: the base price for the billable weight, then each surcharge that applies."""
+    from dataclasses import dataclass, field
+    from waybill.parcel import Parcel
+    from waybill.rates import base_price
+    … 25 more lines
+    [cost: 1% used · $0.30 left]
+
+● view(waybill/rates.py)
+  └ """Base prices by weight band and zone, from the signed-off tariff in data/tariffs/."""
+    import csv
+    from functools import cache
+    from pathlib import Path
+    … 16 more lines
+    [cost: 1% used · $0.30 left]
+
+● view(waybill/config.py)
+  └ """Settings that operations can change without a release."""
+    import os
+    VOLUMETRIC_DIVISOR = 5000  # cubic centimetres per kilogram
+    FUEL_BASIS_POINTS = 1250  # 12.5 percent of the base price
+    … 6 more lines
+    [cost: 1% used · $0.30 left]
+
+● view(waybill/label.py)
+  └ """The manifest summary that the depot prints. Written in 2019 and patched since. It works."""
+    from waybill.money import format_cents
+    from waybill.weights import format_weight
+    def render_summary(rows, opts=None):
+    … 63 more lines
+    [cost: 1% used · $0.30 left]
+
+● view(waybill/manifest.py)
+  └ """A manifest is a CSV of parcels to quote in one go: ref,weight,dims,postcode,insured."""
+    import csv
+    from dataclasses import dataclass
+    from pathlib import Path
+    … 26 more lines
+    [cost: 1% used · $0.30 left]
+
+● view(waybill/zones.py)
+  └ """Which zone a postcode is in. The longest matching prefix in data/zones.csv wins."""
+    import csv
+    from dataclasses import dataclass
+    from functools import cache
+    … 19 more lines
+    [cost: 1% used · $0.30 left]
+
+● view(waybill/weights.py)
+  └ """Weights are whole grams, as integers, everywhere inside Waybill."""
+    MAX_GRAMS = 30_000
+    def parse_weight(text: str) -> int:
+        """Turn what a person typed into grams: "1500" -> 1500."""
+    … 13 more lines
+    [cost: 1% used · $0.30 left]
+
+● view(waybill/legacy/tariff_v1.py)
+  └ """The 2019 flat tariff. Contract customers who never moved to bands are still quoted with it."""
+    PER_KILO = {"A": 400, "B": 550, "C": 700}
+    MINIMUM = 450
+    def base_price(grams: int, zone: str, tariff: str = "v1") -> int:
+    … 5 more lines
+    [cost: 1% used · $0.30 left]
+
+● view(waybill/cli.py)
+  └ """Command line: python -m waybill quote --weight 1200 --to 560034"""
+    import argparse
+    import importlib
+    import sys
+    … 49 more lines
+    [cost: 1% used · $0.30 left]
+
+● apply_patch(waybill/parcel.py, waybill/label.py, waybill/zones.py, waybill/legacy/tariff_v1.py, waybill/cli.py)
+  └ Modified 5 file(s): waybill/parcel.py, waybill/label.py, waybill/zones.py, waybill/legacy/tariff_v1.py, waybill/cli.py
+    [cost: 1% used · $0.30 left]
+
+● bash(uv run pytest -q)
+  └ ..........................................                               [100%]
+    42 passed in 0.03s
+    [cost: 1% used · $0.30 left]
+
+● Added one-line docstrings to the six public functions in `waybill/` that lacked them.
+  
+  ```text
+  ..........................................                               [100%]
+  42 passed in 0.03s
+  ```
