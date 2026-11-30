@@ -1,0 +1,16 @@
+# Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
+# Command: copilot -p "…" --model=auto --plan
+# Model: gpt-6-luna   AI credits: 1   Seconds: 8
+# Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
+# Nothing is reworded.
+
+> Customers keep asking for next-day delivery. Add an express option to quotes. Before you plan, list the questions you need the product owner to answer.
+
+● Before I plan the implementation, I need the product owner to clarify:
+  
+  1. **Eligibility:** Which destinations, shipment types, and package limits qualify for next-day delivery?
+  2. **Timing:** What cutoff time and time zone apply, and how should weekends and holidays be handled?
+  3. **Pricing:** How is express delivery priced, and should the quote show a separate surcharge?
+  4. **Availability:** What should happen when express isn’t available for a customer’s shipment?
+  5. **Selection:** Should express be an optional choice, or selected by default when available?
+  6. **Quote behavior:** Should the option affect quote validity, delivery estimates, or any existing API/export formats?

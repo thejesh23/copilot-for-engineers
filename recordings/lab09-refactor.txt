@@ -1,0 +1,245 @@
+# Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
+# Command: copilot -p "…" --model=auto --allow-tool='write, shell(uv:*), shell(git:*)'
+# Model: gpt-6-luna   AI credits: 1   Seconds: 78
+# Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
+# Nothing is reworded.
+
+> Read LAB.md and do what it asks, in its order: golden tests first, run them, commit; then refactor in small steps, running the tests after each step and committing when green. Show me the final test output.
+
+● view(LAB.md)
+  └ # Lab 09: Steer the session, and a refactor that changes nothing
+    `waybill/label.py` prints the manifest summary the depot tapes to every
+    pallet. It was written in 2019 and patched since. It works. Nobody wants to
+    touch it, and next month it needs a new column.
+    … 8 more lines
+    short, and `uv run pytest` passes.
+
+● bash(git status --short --branch && git log -5 --oneline)
+  └ ## lab-09
+    bbf0258 Start Lab 09
+    adf35ef Lab 16: keep the product owner's answers out of the lab folder
+    bc8dd13 Lab 12: the smallest AI credit limit the CLI accepts is 30
+    9fdc35e Quote Copilot's real review comments in Lab 15
+    3c21744 Add Lab 14 with a real cloud agent pull request, and the first recordings
+
+● view(waybill/label.py)
+  └ """The manifest summary that the depot prints. Written in 2019 and patched since. It works."""
+    from waybill.money import format_cents
+    from waybill.weights import format_weight
+    def render_summary(rows, opts=None):
+    … 62 more lines
+        return out
+
+● view(pyproject.toml)
+  └ [project]
+    name = "waybill"
+    version = "0.4.0"
+    description = "Quotes for sending parcels"
+    … 8 more lines
+    pythonpath = ["."]
+
+● bash(find tests -maxdepth 2 -type f -print && find waybill -maxdepth 2 -type f -print && git status --short)
+  └ tests/test_zones.py
+    tests/test_label.py
+    tests/test_parcel.py
+    tests/test_rates.py
+    … 19 more lines
+    waybill/rates.py
+
+● view(tests/test_label.py)
+  └ from waybill.label import render_summary
+    from waybill.parcel import Parcel
+    from waybill.quote import quote
+    ROWS = [("ORD-2", quote(Parcel(400), "110001")), ("ORD-1", quote(Parcel(1800), "560034", 25_000))]
+    … 8 more lines
+        assert lines[2].startswith("ORD-1") and lines[3].startswith("ORD-2")
+
+● view(waybill/quote.py)
+  └ """A quote: the base price for the billable weight, then each surcharge that applies."""
+    from dataclasses import dataclass, field
+    from waybill.parcel import Parcel
+    from waybill.rates import base_price
+    … 24 more lines
+        return Quote(billable_g=parcel.billable_g, zone=zone.name, lines=tuple(lines))
+
+● view(waybill/money.py)
+  └ """Money is whole cents, as integers. Floats never hold an amount."""
+    def format_cents(cents: int) -> str:
+        """1250 -> "12.50", -5 -> "-0.05"."""
+        sign = "-" if cents < 0 else ""
+    … 12 more lines
+        return (cents * basis_points + 5_000) // 10_000
+
+● view(waybill/weights.py)
+  └ """Weights are whole grams, as integers, everywhere inside Waybill."""
+    MAX_GRAMS = 30_000
+    def parse_weight(text: str) -> int:
+        """Turn what a person typed into grams: "1500" -> 1500."""
+    … 12 more lines
+        return f"{kilos} kg"
+
+● bash(uv run python - <<'PY'
+from waybill.label import render_summary
+from waybill.parcel import Parcel
+from waybill.quote import quote
+rows = [("ORD-2", quote(Parcel(400), "110001")), ("ORD-1", quote(Parcel(1800), "560034", 25_000))]
+cases = {
+    "default": (rows, None),
+    "sort_ref": (rows, {"sort": "ref"}),
+    "sort_total": (rows, {"sort": "total"}),
+    "sort_weight": (rows, {"sort": "weight"}),
+    "sort_unknown": (rows, {"sort": "none"}),
+    "detail": (rows, {"detail": True}),
+    "currency_width": (rows, {"currency": "INR ", "width": 50}),
+    "limit_zero": (rows, {"limit": 0}),
+    "limit_one_detail": (rows, {"limit": 1, "detail": True}),
+    "invalid_option_values": (rows, {"width": 40, "currency": "", "limit": -1, "sort": "bogus", "detail": False}),
+    "empty": ([], None),
+    "exact_width": ([ ("X", quote(Parcel(100), "110001")) ], {"width": 1}),
+}
+for name, (rs, opts) in cases.items():
+    print(f"--- {name} ---")
+    print(repr(render_summary(rs, opts)))
+PY)
+  └ --- default ---
+    'MANIFEST SUMMARY\n========================================\nORD-2 (A, 400 g)                   $5.06\nORD-1 (A, 1.8 kg)                 $10.38\n---------------
+    --- sort_ref ---
+    'MANIFEST SUMMARY\n========================================\nORD-1 (A, 1.8 kg)                 $10.38\nORD-2 (A, 400 g)                   $5.06\n---------------
+    … 19 more lines
+    'MANIFEST SUMMARY\n========================================\nX (A, 100 g)                       $5.06\n----------------------------------------\nTOTAL 1 parcel,
+
+● bash(uv run python - <<'PY'
+from waybill.label import render_summary
+from waybill.parcel import Parcel
+from waybill.quote import quote
+for label, rows, opts in [
+ ("long_ref", [("REF-" + "X" * 50, quote(Parcel(400), "110001"))], None),
+ ("single", [("ONE", quote(Parcel(100), "110001"))], None),
+ ("empty_detail", [], {"detail": True, "currency": "€", "width": 45}),
+]:
+ print(label, repr(render_summary(rows, opts)))
+PY)
+  └ long_ref 'MANIFEST SUMMARY\n========================================\nREF-XXXXXXXXXXXXXXXXXXXXXXXXXXX... $5.06\n----------------------------------------\nTOTAL 
+    single 'MANIFEST SUMMARY\n========================================\nONE (A, 100 g)                     $5.06\n----------------------------------------\nTOTAL 1 
+    empty_detail 'MANIFEST SUMMARY\n=============================================\n---------------------------------------------\nTOTAL 0 parcels                   
+
+● apply_patch(tests/test_label_golden.py)
+  └ Added 1 file(s): tests/test_label_golden.py
+
+● apply_patch(tests/test_label_golden.py)
+  └ Modified 1 file(s): tests/test_label_golden.py
+
+● bash(uv run pytest tests/test_label_golden.py)
+  └ ============================= test session starts ==============================
+    platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
+    rootdir: .
+    configfile: pyproject.toml
+    … 2 more lines
+    ============================== 11 passed in 0.02s ==============================
+
+● bash(git add tests/test_label_golden.py && git commit -m "test: pin waybill summary output" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" && git status --short --branch)
+  └ [lab-09 e715802] test: pin waybill summary output
+     1 file changed, 123 insertions(+)
+     create mode 100644 practice/waybill/tests/test_label_golden.py
+    ## lab-09
+
+● apply_patch(waybill/label.py)
+  └ Modified 1 file(s): waybill/label.py
+
+● apply_patch(waybill/label.py)
+  └ Modified 1 file(s): waybill/label.py
+
+● bash(uv run pytest)
+  └ ============================= test session starts ==============================
+    platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
+    rootdir: .
+    configfile: pyproject.toml
+    … 12 more lines
+    ============================== 53 passed in 0.05s ==============================
+
+● bash(git add waybill/label.py && git commit -m "refactor: isolate summary option handling" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" && git status --short --branch)
+  └ [lab-09 98c606b] refactor: isolate summary option handling
+     1 file changed, 26 insertions(+), 7 deletions(-)
+    ## lab-09
+
+● view(waybill/label.py)
+  └ """The manifest summary that the depot prints. Written in 2019 and patched since. It works."""
+    from waybill.money import format_cents
+    from waybill.weights import format_weight
+    def _width(opts):
+    … 73 more lines
+        return out
+
+● apply_patch(waybill/label.py)
+  └ Modified 1 file(s): waybill/label.py
+
+● bash(uv run pytest)
+  └ ============================= test session starts ==============================
+    platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
+    rootdir: .
+    configfile: pyproject.toml
+    … 12 more lines
+    ============================== 53 passed in 0.05s ==============================
+
+● bash(git diff --check && git diff -- waybill/label.py)
+  └ diff --git a/practice/waybill/waybill/label.py b/practice/waybill/waybill/label.py
+    index c910b31..6d9cc7f 100644
+    --- a/practice/waybill/waybill/label.py
+    +++ b/practice/waybill/waybill/label.py
+    … 119 more lines
+    +    )
+
+● bash(git status --short --branch)
+  └ ## lab-09
+     M waybill/label.py
+
+● bash(uv run python - <<'PY'
+from waybill.label import render_summary
+from waybill.parcel import Parcel
+from waybill.quote import quote
+rows = [("A-LOW", quote(Parcel(400), "110001")), ("Z-HIGH", quote(Parcel(1800), "560034", 25_000))]
+print(repr(render_summary(rows, {"sort": "total"})))
+PY)
+  └ 'MANIFEST SUMMARY\n========================================\nZ-HIGH (A, 1.8 kg)                $10.38\nA-LOW (A, 400 g)                   $5.06\n---------------
+
+● apply_patch(tests/test_label_golden.py)
+  └ Modified 1 file(s): tests/test_label_golden.py
+
+● bash(uv run pytest)
+  └ ============================= test session starts ==============================
+    platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
+    rootdir: .
+    configfile: pyproject.toml
+    … 12 more lines
+    ============================== 54 passed in 0.05s ==============================
+
+● bash(git diff --check && git add waybill/label.py tests/test_label_golden.py && git commit -m "refactor: split summary rendering into helpers" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" && git status --short --branch)
+  └ [lab-09 5398d34] refactor: split summary rendering into helpers
+     2 files changed, 87 insertions(+), 40 deletions(-)
+    ## lab-09
+
+● Added golden-output characterization tests, then refactored summary rendering in two green steps. Commits: `e715802` (golden tests), `98c606b` (option helpers), `5398d34` (rendering helpers). Working tree is clean.
+  
+  Final `uv run pytest` output:
+  
+  ```text
+  ============================= test session starts ==============================
+  platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
+  rootdir: .../practice/waybill
+  configfile: pyproject.toml
+  testpaths: tests
+  collected 54 items
+  
+  tests/test_cli.py ....                                                   [  7%]
+  tests/test_label.py ..                                                   [ 11%]
+  tests/test_label_golden.py ............                                  [ 33%]
+  tests/test_manifest.py ..                                                [ 37%]
+  tests/test_money.py .......                                              [ 50%]
+  tests/test_parcel.py .......                                             [ 62%]
+  tests/test_quote.py ....                                                 [ 70%]
+  tests/test_rates.py ...                                                  [ 75%]
+  tests/test_weights.py .......                                            [ 88%]
+  tests/test_zones.py ......                                               [100%]
+  
+  ============================== 54 passed in 0.05s ==============================
+  ```

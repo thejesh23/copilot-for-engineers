@@ -1,0 +1,251 @@
+# Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
+# Command: copilot -p "…" --model=auto --allow-tool='write, shell(uv:*)'
+# Model: gpt-6-luna   AI credits: 1   Seconds: 61
+# Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
+# Nothing is reworded.
+
+> Build what SPEC.md describes, one step at a time. Run uv run pytest -q after each step. When every step is done, show me the final test output and say which steps you finished.
+
+● glob(**/*)
+  └ [glob: 559 path(s) under <tmp>; concrete paths]
+    .venv/CACHEDIR.TAG
+    .venv/bin/activate.csh
+    .venv/bin/activate.fish
+    … 335 more lines
+    [extensions: .py=490, [no extension]=37, .typed=5, .txt=5, .md=4, .csv=3, .bat=3, .pth=1]
+
+● view(SPEC.md)
+  └ # Express quotes
+    ## Rules
+    - Quotes support `standard` and `express`. Standard is the default and keeps
+      the existing pricing behavior. Any other service value is an error.
+    … 55 more lines
+       behavior.
+
+● bash(git status --short && pwd)
+  └ .
+
+● glob(**/*.py)
+  └ waybill/rates.py
+    waybill/__main__.py
+    waybill/parcel.py
+    waybill/weights.py
+    … 19 more lines
+    tests/test_zones.py
+
+● view(pyproject.toml)
+  └ [project]
+    name = "waybill"
+    version = "0.4.0"
+    description = "Quotes for sending parcels"
+    … 8 more lines
+    pythonpath = ["."]
+
+● view(LAB.md)
+  └ # Lab 16: Plan a feature before you build it
+    The product owner sent two sentences:
+    > Customers keep asking for next-day delivery. Add an express option to quotes.
+    That is not enough to build from, and Copilot will build from it anyway if
+    … 12 more lines
+    follow every one of the product owner's answers.
+
+● view(README.md)
+  └ # Waybill
+    Quotes for sending parcels. The practice project for the course: small
+    enough to read in ten minutes, with tests, a legacy corner, a signed-off
+    price list, and a few problems nobody has found yet.
+    … 14 more lines
+    | `data/tariffs/` | Signed-off price lists. Never edited |
+
+● view(tests/test_quote.py)
+  └ from waybill.parcel import Parcel
+    from waybill.quote import quote
+    def labels(result):
+        return [line.label for line in result.lines]
+    … 12 more lines
+        assert quote(Parcel(900, 60, 40, 40), "400001").billable_g == 19200
+
+● view(waybill/quote.py)
+  └ """A quote: the base price for the billable weight, then each surcharge that applies."""
+    from dataclasses import dataclass, field
+    from waybill.parcel import Parcel
+    from waybill.rates import base_price
+    … 24 more lines
+        return Quote(billable_g=parcel.billable_g, zone=zone.name, lines=tuple(lines))
+
+● view(tests/test_cli.py)
+  └ from pathlib import Path
+    from waybill.cli import main
+    SAMPLE = Path(__file__).resolve().parent.parent / "data" / "sample-manifest.csv"
+    def test_quote_command(capsys):
+    … 12 more lines
+        assert capsys.readouterr().out.splitlines()[-1].startswith("TOTAL 5 parcels")
+
+● view(waybill/cli.py)
+  └ """Command line: python -m waybill quote --weight 1200 --to 560034"""
+    import argparse
+    import importlib
+    import sys
+    … 48 more lines
+            return 2
+
+● view(waybill/surcharges.py)
+  └ """What is added to the base price. Each surcharge is a function in SURCHARGES; a quote applies them in order."""
+    from collections.abc import Callable
+    from dataclasses import dataclass
+    from waybill import config
+    … 18 more lines
+    }
+
+● view(waybill/label.py)
+  └ """The manifest summary that the depot prints. Written in 2019 and patched since. It works."""
+    from waybill.money import format_cents
+    from waybill.weights import format_weight
+    def render_summary(rows, opts=None):
+    … 62 more lines
+        return out
+
+● view(waybill/rates.py)
+  └ """Base prices by weight band and zone, from the signed-off tariff in data/tariffs/."""
+    import csv
+    from functools import cache
+    from pathlib import Path
+    … 15 more lines
+        raise ValueError(f"too heavy: {grams} g")
+
+● view(waybill/money.py)
+  └ """Money is whole cents, as integers. Floats never hold an amount."""
+    def format_cents(cents: int) -> str:
+        """1250 -> "12.50", -5 -> "-0.05"."""
+        sign = "-" if cents < 0 else ""
+    … 12 more lines
+        return (cents * basis_points + 5_000) // 10_000
+
+● view(waybill/zones.py)
+  └ """Which zone a postcode is in. The longest matching prefix in data/zones.csv wins."""
+    import csv
+    from dataclasses import dataclass
+    from functools import cache
+    … 18 more lines
+        raise ValueError(f"no zone for postcode {postcode!r}")
+
+● view(waybill/parcel.py)
+  └ """A parcel, and the weight it is billed at."""
+    from dataclasses import dataclass
+    from waybill import config
+    @dataclass(frozen=True)
+    … 18 more lines
+        return tuple(int(part) for part in parts)
+
+● view(waybill/config.py)
+  └ """Settings that operations can change without a release."""
+    import os
+    VOLUMETRIC_DIVISOR = 5000  # cubic centimetres per kilogram
+    FUEL_BASIS_POINTS = 1250  # 12.5 percent of the base price
+    … 5 more lines
+        return int(os.environ.get("WAYBILL_DIVISOR", VOLUMETRIC_DIVISOR))
+
+● bash(uv run pytest -q)
+  └ ..........................................                               [100%]
+    42 passed in 0.11s
+
+● apply_patch(tests/test_quote.py)
+  └ Modified 1 file(s): tests/test_quote.py
+
+● bash(uv run pytest -q)
+  └ .......................FFF...................                            [100%]
+    =================================== FAILURES ===================================
+    _____________________ test_standard_is_the_default_service _____________________
+        def test_standard_is_the_default_service():
+    … 26 more lines
+    (exit code 1)
+
+● apply_patch(tests/test_quote.py)
+  └ Modified 1 file(s): tests/test_quote.py
+
+● bash(uv run pytest -q)
+  └ .......................FFFFFFF...................                        [100%]
+    =================================== FAILURES ===================================
+    _____________________ test_standard_is_the_default_service _____________________
+        def test_standard_is_the_default_service():
+    … 57 more lines
+    (exit code 1)
+
+● apply_patch(waybill/quote.py)
+  └ Modified 1 file(s): waybill/quote.py
+
+● bash(uv run pytest -q)
+  └ .................................................                        [100%]
+    49 passed in 0.04s
+
+● apply_patch(<tmp>)
+  └ ✗ Failed to apply patch: Error: Failed to read file to update <tmp> Error: ENOENT: no such file or directory, open '<tmp>'
+
+● view(tests/test_cli.py)
+  └ from pathlib import Path
+    from waybill.cli import main
+    SAMPLE = Path(__file__).resolve().parent.parent / "data" / "sample-manifest.csv"
+    def test_quote_command(capsys):
+    … 12 more lines
+        assert capsys.readouterr().out.splitlines()[-1].startswith("TOTAL 5 parcels")
+
+● bash(pwd && git status --short -- practice/waybill)
+  └ .
+    warning: could not open directory 'practice/waybill/practice/': No such file or directory
+
+● apply_patch(tests/test_cli.py)
+  └ Modified 1 file(s): tests/test_cli.py
+
+● bash(uv run pytest -q)
+  └ .FFF................................................                     [100%]
+    =================================== FAILURES ===================================
+    ___________________ test_quote_command_with_express_service ____________________
+    capsys = <_pytest.capture.CaptureFixture object at 0x10b667d90>
+    … 84 more lines
+    (exit code 1)
+
+● apply_patch(waybill/cli.py)
+  └ Modified 1 file(s): waybill/cli.py
+
+● bash(uv run pytest -q)
+  └ ....................................................                     [100%]
+    52 passed in 0.05s
+
+● bash(uv run pytest -q)
+  └ ....................................................                     [100%]
+    52 passed in 0.04s
+
+● bash(git diff --check && git --no-pager diff -- waybill/quote.py waybill/cli.py tests/test_quote.py tests/test_cli.py && git status --short)
+  └ diff --git a/practice/waybill/tests/test_cli.py b/practice/waybill/tests/test_cli.py
+    index 7d6ba4f..d6280fa 100644
+    --- a/practice/waybill/tests/test_cli.py
+    +++ b/practice/waybill/tests/test_cli.py
+    … 149 more lines
+     M waybill/quote.py
+
+● apply_patch(tests/test_quote.py)
+  └ Modified 1 file(s): tests/test_quote.py
+
+● bash(uv run pytest -q)
+  └ ....................................................                     [100%]
+    52 passed in 0.04s
+
+● bash(git diff --check && git status --short)
+  └ M tests/test_cli.py
+     M tests/test_quote.py
+     M waybill/cli.py
+     M waybill/quote.py
+
+● Completed all build steps:
+  
+  1. Added quote pricing and rounding tests.
+  2. Added service validation and express eligibility tests.
+  3. Implemented express pricing and quote-layer validation.
+  4. Added CLI `--service` support and error handling tests.
+  5. Ran the full suite and reviewed the diff; manifest behavior is unchanged.
+  
+  Final test output:
+  ```text
+  ....................................................                     [100%]
+  52 passed in 0.04s
+  ```
