@@ -47,6 +47,8 @@ def expand(text: str) -> str:
         if last_end is not None and start != last_end + 1 and out and not out[-1].endswith("…"):
             out[-1] = cut(out[-1] + " …") if len(out[-1]) + 2 <= WIDTH else out[-1][: WIDTH - 2].rstrip() + " …"
         for row in recording[start - 1 : end]:
+            if row.strip().startswith("```"):
+                raise SystemExit(f"line {start}-{end}: a Markdown fence would end the scene's code block; leave it out")
             if found.group(3) and len(row) > WIDTH:  # @12w: wrap a long sentence instead of cutting it
                 out += textwrap.wrap(row, WIDTH - 4, subsequent_indent="  ", break_long_words=False)
             else:

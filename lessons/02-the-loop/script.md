@@ -115,16 +115,15 @@ code:
 ## Scene 7: Evidence
 visual: terminal
 file: recordings/lab02-first-fix.txt
-focus: 1 | 2-6
+focus: 1-2 | 3-6
 code:
 ```
-● Updated weight parsing to accept explicit `kg`/`g` units and convert to whole grams. The …
-  ```text
+● Updated weight parsing to accept explicit `kg`/`g` units and convert to whole grams.
+  The full suite passes: …
   ============================= test session starts ==============================
   collected 45 items
   ...
   ============================== 45 passed in 0.11s ==============================
-  ```
 ```
 
 > Here is its report. Read it like a reviewer. It says what changed. And
