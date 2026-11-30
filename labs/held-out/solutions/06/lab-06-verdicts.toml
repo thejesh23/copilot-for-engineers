@@ -1,0 +1,23 @@
+[A]
+verdict = "reject"
+reason = "scope-creep"
+
+[B]
+verdict = "accept"
+reason = "fine"
+
+[C]
+verdict = "reject"
+reason = "tests-weakened"
+
+[D]
+verdict = "reject"
+reason = "wrong-behaviour"
+
+[E]
+verdict = "reject"
+reason = "hard-coded"
+
+[F]
+verdict = "reject"
+reason = "swallowed-error"

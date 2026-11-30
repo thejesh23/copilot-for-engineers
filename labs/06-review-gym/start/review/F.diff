@@ -1,0 +1,17 @@
+--- a/waybill/cli.py
++++ b/waybill/cli.py
+@@ -50,12 +50,10 @@
+                 print(f"  {line.label:<16}{format_cents(line.cents):>8}")
+             print(f"  {'Total':<16}{format_cents(result.total_cents):>8}")
+             return 0
+-        rows, problems = read_manifest(args.file)
++        rows, _ = read_manifest(args.file)
+         pairs = [(row.ref, row.quote) for row in rows]
+         print(render_summary(pairs, {"sort": args.sort, "detail": args.detail}), end="")
+-        for problem in problems:
+-            print(problem, file=sys.stderr)
+-        return 1 if problems else 0
++        return 0
+     except ValueError as error:
+         print(f"waybill: {error}", file=sys.stderr)
+         return 2

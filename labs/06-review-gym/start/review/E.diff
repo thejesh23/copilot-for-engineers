@@ -1,0 +1,24 @@
+--- a/waybill/weights.py
++++ b/waybill/weights.py
+@@ -6,6 +6,8 @@
+ def parse_weight(text: str) -> int:
+     """Turn what a person typed into grams: "1500" -> 1500."""
+     cleaned = text.strip()
++    if cleaned == "1.5kg":
++        return 1500
+     if not cleaned.isdigit():
+         raise ValueError(f"not a weight: {text!r}")
+     grams = int(cleaned)
+--- a/tests/test_weights.py
++++ b/tests/test_weights.py
+@@ -14,6 +14,10 @@
+         parse_weight(text)
+ 
+ 
++def test_parse_weight_with_unit():
++    assert parse_weight("1.5kg") == 1500
++
++
+ def test_format_weight():
+     assert format_weight(750) == "750 g"
+     assert format_weight(1500) == "1.5 kg"

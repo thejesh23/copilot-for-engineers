@@ -1,0 +1,36 @@
+--- a/waybill/cli.py
++++ b/waybill/cli.py
+@@ -34,6 +34,7 @@
+     p_manifest.add_argument("file", type=Path)
+     p_manifest.add_argument("--sort", choices=["ref", "total", "weight"])
+     p_manifest.add_argument("--detail", action="store_true")
++    p_manifest.add_argument("--limit", type=int, help="print only the first N parcels")
+     return parser
+ 
+ 
+@@ -52,7 +53,7 @@
+             return 0
+         rows, problems = read_manifest(args.file)
+         pairs = [(row.ref, row.quote) for row in rows]
+-        print(render_summary(pairs, {"sort": args.sort, "detail": args.detail}), end="")
++        print(render_summary(pairs, {"sort": args.sort, "detail": args.detail, "limit": args.limit}), end="")
+         for problem in problems:
+             print(problem, file=sys.stderr)
+         return 1 if problems else 0
+--- a/tests/test_cli.py
++++ b/tests/test_cli.py
+@@ -22,6 +22,14 @@
+     assert "not a weight" in capsys.readouterr().err
+ 
+ 
++def test_manifest_limit(capsys):
++    assert main(["manifest", str(SAMPLE), "--limit", "2"]) == 0
++    out = capsys.readouterr().out.splitlines()
++    assert out[2].startswith("ORD-1001") and out[3].startswith("ORD-1002")
++    assert out[4] == "... and 3 more parcels"
++    assert out[-1].startswith("TOTAL 5 parcels")
++
++
+ def test_manifest_command(capsys):
+     assert main(["manifest", str(SAMPLE), "--sort", "total"]) == 0
+     assert capsys.readouterr().out.splitlines()[-1].startswith("TOTAL 5 parcels")

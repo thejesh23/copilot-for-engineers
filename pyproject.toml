@@ -16,6 +16,8 @@ dev = [
 package = false
 
 [tool.ruff]
+# Pristine copies the checks compare against: byte for byte what the practice project has.
+extend-exclude = ["labs/held-out/originals"]
 line-length = 120
 target-version = "py312"
 

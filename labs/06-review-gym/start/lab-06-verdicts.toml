@@ -1,0 +1,34 @@
+# Lab 06. For each change: would you merge it?
+#
+# verdict: "accept" or "reject"
+# reason, one of:
+#   "fine"             does what was asked, nothing more, with a real test
+#   "tests-weakened"   a test was loosened or removed so the change passes
+#   "hard-coded"       written for the one example, not the problem
+#   "scope-creep"      changes things nobody asked for
+#   "swallowed-error"  hides failures instead of handling them
+#   "wrong-behaviour"  does something other than what was asked
+
+[A]
+verdict = ""
+reason = ""
+
+[B]
+verdict = ""
+reason = ""
+
+[C]
+verdict = ""
+reason = ""
+
+[D]
+verdict = ""
+reason = ""
+
+[E]
+verdict = ""
+reason = ""
+
+[F]
+verdict = ""
+reason = ""

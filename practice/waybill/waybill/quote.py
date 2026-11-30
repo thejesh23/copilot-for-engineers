@@ -26,6 +26,7 @@ class Quote:
 
 
 def quote(parcel: Parcel, postcode: str, insured_value_cents: int = 0, price=base_price) -> Quote:
+    """Price a parcel. Each surcharge is worked out on the running total so far."""
     zone = zone_for(postcode)
     base = price(parcel.billable_g, zone.name)
     ctx = Context(base_cents=base, remote=zone.remote, insured_value_cents=insured_value_cents)

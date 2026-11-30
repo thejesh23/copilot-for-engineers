@@ -1,0 +1,12 @@
+--- a/waybill/cli.py
++++ b/waybill/cli.py
+@@ -56,6 +56,9 @@
+         for problem in problems:
+             print(problem, file=sys.stderr)
+         return 1 if problems else 0
++    except FileNotFoundError:
++        print("File not found")
++        return 1
+     except ValueError as error:
+         print(f"waybill: {error}", file=sys.stderr)
+         return 2

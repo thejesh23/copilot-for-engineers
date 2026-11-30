@@ -1,0 +1,28 @@
+# Lab 03. Replace each "" (or 0) with your answer.
+
+# 1. Which function works out the fuel surcharge on an ordinary quote,
+#    and what percentage of the base price is it?
+fuel_function = ""        # the function's name, like "parse_weight"
+fuel_percent = ""         # like "7.5"
+
+# 2. The docstring of quote() in waybill/quote.py says each surcharge is
+#    worked out on the running total so far. Is that true? "yes" or "no".
+surcharges_use_running_total = ""
+
+# 3. Nothing in the project has the line "import tariff_v1".
+#    Is waybill/legacy/tariff_v1.py safe to delete? "yes" or "no".
+#    If no, which file loads it?
+tariff_v1_safe_to_delete = ""
+tariff_v1_loaded_by = ""  # a path like "waybill/money.py", or "" if nothing loads it
+
+# 4. A parcel is 30 x 20 x 10 cm and weighs 500 g. What weight is it billed
+#    at, in grams? And what could change that answer with no code change?
+billed_grams = 0
+changed_by_env_var = ""   # the name of an environment variable
+
+# 5. Run a quote for 5200 g to postcode 791001, insured for 1200.00.
+#    What is the total?
+quote_total = ""          # as printed, like "12.34"
+
+# 6. What exit code does the command line return when the weight is not a weight?
+bad_weight_exit_code = 0

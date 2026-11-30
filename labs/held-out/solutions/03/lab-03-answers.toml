@@ -1,0 +1,9 @@
+fuel_function = "_fuel"
+fuel_percent = "12.5"
+surcharges_use_running_total = "no"
+tariff_v1_safe_to_delete = "no"
+tariff_v1_loaded_by = "waybill/cli.py"
+billed_grams = 1200
+changed_by_env_var = "WAYBILL_DIVISOR"
+quote_total = "57.13"
+bad_weight_exit_code = 2

@@ -1,0 +1,17 @@
+{
+  "waybill/__init__.py": "5ded738109ecafcb5a321d4965a09cae7be230987fe290fd2299f94ee4ecbc07",
+  "waybill/__main__.py": "052adac53803b8518e3fefa34907b1300efa12cd8dcf406485cdc631ee0d532b",
+  "waybill/cli.py": "0f929ba5618ac15908fa50741acc2ba8f1fc1f2378c2fcab36cf7cde6014f81a",
+  "waybill/config.py": "b422f5ab197c758b377b854f1033031a6db92da60385b366b47c4cf3431cfc67",
+  "waybill/label.py": "c54abf492227912a956d5dff68d2098d48f944f11dc862c2a87f517383d986f1",
+  "waybill/legacy/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "waybill/legacy/tariff_v1.py": "c8b9c2fe72b44aa885295d6c089241a20a6197df52d06f57f31007ab6a2b8e79",
+  "waybill/manifest.py": "135dcc2f036da84af4f3c5e4d09e0669d506852b9efe8003216bb8419175418b",
+  "waybill/money.py": "be6bcc5bde624b18054416795de091ea9e19b979cdb0fdb59f0af8f5b77d2688",
+  "waybill/parcel.py": "b1acb3bdb551e63016d1440dca443fe82be638e28cf19df5314e6e5a41bbbe75",
+  "waybill/quote.py": "44073119ddd9198016a059b6f8ade4ef3d4df1a177eaf026184b2a31fdc2ec71",
+  "waybill/rates.py": "90ce7ebb97080aeb37d7dcfad3c64b5a9df14ed26a2b80d9026c8105ef6de4a8",
+  "waybill/surcharges.py": "b5626be4642757a186cf85dfd44800f57ef081ed8c09b8faf85b7828888f4ffa",
+  "waybill/weights.py": "e7a84cb1c9d4e30b634ece292602b65df7ab0b7c9e87dae942091fc2a6fb3cc6",
+  "waybill/zones.py": "015f15cf858fbe822916ab0a12a59923d02745d126d1a996c1fbb1d4e6f1ca00"
+}
