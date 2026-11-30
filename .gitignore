@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+*.aiff
+*.mp4
+.DS_Store
+*.wav
+dist/
+pr-description.md
+.labs-progress.json
+recordings/raw/
+practice/merge-lab/
