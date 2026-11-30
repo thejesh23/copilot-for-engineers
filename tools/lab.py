@@ -3,7 +3,7 @@
 Usage::
 
     uv run tools/lab.py list
-    uv run tools/lab.py start 05      # copy the lab's files into practice/waybill, on a new branch
+    uv run tools/lab.py start 05      # new branch, the lab's files copied into practice/waybill and committed
     uv run tools/lab.py check 05      # run the held-out checks and print pass or fail
     uv run tools/lab.py status
 
@@ -99,6 +99,20 @@ def fresh_branch(number: str) -> str:
     return next(name for name in (f"lab-{number}-{n}" for n in range(2, 100)) if name not in taken)
 
 
+def commit_start(number: str, work: Path) -> None:
+    """Commit the lab's starting files, so `git diff` shows only what was done in the lab and
+    `git restore` can bring a starting file back. Files git ignores (a lab's .env) stay uncommitted."""
+    git("add", "--", shown(work))
+    if git("diff", "--cached", "--quiet").returncode == 0:
+        return
+    done = git("commit", "-q", "-m", f"Start Lab {number}", "--", shown(work))
+    if done.returncode == 0:
+        print(f'  committed as "Start Lab {number}": git diff now shows only your work.')
+    else:
+        git("reset", "-q", "--", shown(work))
+        print("  (not committed: set git's user.name and user.email if you want the starting files in a commit)")
+
+
 def start(number: str, here: bool = False, work: Path = WORK, files_only: bool = False, again: bool = False) -> int:
     lab = find(number)
     number = lab.name[:2]
@@ -124,6 +138,8 @@ def start(number: str, here: bool = False, work: Path = WORK, files_only: bool =
     run_setup(lab, work)
     for name in copied:
         print(f"  added {shown(work)}/{name}")
+    if in_git and work.is_relative_to(ROOT):
+        commit_start(number, work)
     if again:
         print("  This lab was already started here. Your files were kept; only missing ones were added.")
     print(f"\nThe brief is {shown(work)}/LAB.md. Work in {shown(work)}/, then run:")

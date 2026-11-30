@@ -1,0 +1,131 @@
+# Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
+# Command: copilot -p "…" --model=gpt-6-luna --allow-tool='write, shell(uv:*)'
+# Model: gpt-6-luna   AI credits: 1   Seconds: 63
+# Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
+# Nothing is reworded.
+
+> You changed parse_weight in waybill/weights.py so that 1.5kg is accepted (see git diff). The one test passes. Which other ways of writing a weight does that change affect? List them, decide for each whether it should be accepted or rejected, fix what is wrong, and show me the test output.
+
+● bash(git status --short && git --no-pager diff -- waybill/weights.py)
+  └ M waybill/weights.py
+    ?? LAB.md
+    ?? tests/test_weight_units.py
+    diff --git a/practice/waybill/waybill/weights.py b/practice/waybill/waybill/weights.py
+    … 30 more lines
+         return grams
+
+● rg(parse_weight|weight, **/*test*)
+  └ [grep content: 21 matches across 6 file(s) under ./tests; delimited groups]
+    test_weights.py (10 match(es)):
+       from waybill.weights import format_weight, parse_weight
+       def test_parse_weight_reads_grams():
+    … 21 more lines
+    test_quote.py: def test_quote_uses_billable_weight():
+
+● view(waybill/weights.py)
+  └ """Weights are whole grams, as integers, everywhere inside Waybill."""
+    import re
+    from decimal import Decimal
+    MAX_GRAMS = 30_000
+    … 23 more lines
+        return f"{kilos} kg"
+
+● view(tests/test_weights.py)
+  └ import pytest
+    from waybill.weights import format_weight, parse_weight
+    def test_parse_weight_reads_grams():
+        assert parse_weight("1500") == 1500
+    … 8 more lines
+        assert format_weight(2000) == "2 kg"
+
+● view(tests/test_weight_units.py)
+  └ from waybill.weights import parse_weight
+    def test_parse_weight_accepts_kilograms():
+        assert parse_weight("1.5kg") == 1500
+
+● view(LAB.md)
+  └ # Lab 02: Your first fix in code you didn't write
+    A depot reports that `waybill quote` refuses the weights their scales print.
+    The scales print `1.5kg`. Waybill answers "not a weight".
+    `tests/test_weight_units.py` reproduces the report. It fails today.
+    … 2 more lines
+    like any other weight.
+
+● bash(ls -a && find . -maxdepth 2 -type f \( -name 'pyproject.toml' -o -name 'setup.cfg' -o -name 'pytest.ini' -o -name 'tox.ini' \) -print)
+  └ .
+    ..
+    .gitignore
+    LAB.md
+    … 3 more lines
+    waybill
+
+● bash(uv run pytest -q)
+  └ ...........................................                              [100%]
+    43 passed in 0.04s
+
+● bash(uv run python -c 'from waybill.weights import parse_weight; cases = ["1kg", "1.5 kg", "1.5KG", "0.001kg", "0.0001kg", "1.0000000000000000000000000001kg", ".5kg", "1.kg", "+1kg", "1,5kg", "-1kg", "1 lb"]; [(lambda s: print(repr(s), "->", parse_weight(s)))(s) for s in cases]')
+  └ Traceback (most recent call last):
+      File "<string>", line 1, in <module>
+        from waybill.weights import parse_weight; cases = ["1kg", "1.5 kg", "1.5KG", "0.001kg", "0.0001kg", "1.0000000000000000000000000001kg", ".5kg", "1.kg", "+1k
+                                                                                                                                                                    
+    … 10 more lines
+    (exit code 1)
+
+● rg(MAX_GRAMS|parse_weight\()
+  └ tests/test_weight_units.py:    assert parse_weight("1.5kg") == 1500
+    waybill/weights.py:MAX_GRAMS = 30_000
+    waybill/weights.py:def parse_weight(text: str) -> int:
+    tests/test_weights.py:    assert parse_weight("1500") == 1500
+    … 3 more lines
+    waybill/cli.py:            parcel = Parcel(parse_weight(args.weight), *dims)
+
+● bash(uv run python - <<'PY'
+from waybill.weights import parse_weight
+cases = ["1kg", "1.5 kg", "1.5KG", "0.001kg", "0.0001kg", "1.0000000000000000000000000001kg", ".5kg", "1.kg", "+1kg", "1,5kg", "-1kg", "1 lb"]
+for text in cases:
+    try:
+        print(f"{text!r}: ACCEPT {parse_weight(text)}")
+    except ValueError:
+        print(f"{text!r}: REJECT")
+PY)
+  └ '1kg': ACCEPT 1000
+    '1.5 kg': ACCEPT 1500
+    '1.5KG': ACCEPT 1500
+    '0.001kg': ACCEPT 1
+    … 7 more lines
+    '1 lb': REJECT
+
+● The new `kg` branch also accepts spacing/case variants and fractional kilograms, while keeping grams as the internal unit. I found one correctness issue: Decimal’s default precision rounds very long fractions, so a value that is not an exact whole number of grams can slip through. I’m adding coverage for the supported spellings and that precision boundary.
+
+● apply_patch(waybill/weights.py, tests/test_weight_units.py)
+  └ Modified 2 file(s): waybill/weights.py, tests/test_weight_units.py
+
+● apply_patch(tests/test_weight_units.py)
+  └ Modified 1 file(s): tests/test_weight_units.py
+
+● bash(uv run pytest)
+  └ ============================= test session starts ==============================
+    platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
+    rootdir: <repo>
+    configfile: pyproject.toml
+    … 11 more lines
+    ============================== 52 passed in 0.05s ==============================
+
+● bash(git --no-pager diff -- waybill/weights.py tests/test_weight_units.py && git status --short)
+  └ diff --git a/practice/waybill/waybill/weights.py b/practice/waybill/waybill/weights.py
+    index b98b892..dbe352e 100644
+    --- a/practice/waybill/waybill/weights.py
+    +++ b/practice/waybill/waybill/weights.py
+    … 32 more lines
+    ?? tests/test_weight_units.py
+
+● The parser accepts positive kilogram amounts written with digits before the decimal, optional fractional digits, and a `kg` suffix. The suffix is case-insensitive, and spaces around the amount or unit are allowed. So `1kg`, `1.5 kg`, and `1.5KG` should be accepted. A value must convert to a whole number of grams: `0.001kg` is accepted as 1 g, but `0.0001kg` is rejected. Bare decimals such as `1.5`, malformed forms such as `.5kg` and `1.kg`, signs, and comma decimals remain rejected.
+  
+  I fixed a precision bug that incorrectly accepted `1.0000000000000000000000000001kg` as 1000 g; multiplication now uses enough Decimal precision to preserve the input exactly. Added tests for these cases.
+  
+  ```text
+  $ uv run pytest
+  collected 52 items
+  ...
+  ============================== 52 passed in 0.05s ==============================
+  ```

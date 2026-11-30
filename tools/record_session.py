@@ -18,9 +18,11 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,8 +32,11 @@ WIDTH = 160
 PATH_TOOLS = {"view", "edit", "create", "str_replace_editor", "show_file"}
 
 
-def describe(name: str, arguments: dict) -> str:
+def describe(name: str, arguments: dict | str) -> str:
     """One line for a tool call: the tool and the argument a reader cares about."""
+    if isinstance(arguments, str):  # apply_patch sends the patch itself: show which files it touches
+        files = re.findall(r"^\*\*\* (?:Update|Add|Delete) File: (.+)$", arguments, re.M)
+        return f"{name}({', '.join(files) or arguments.strip().splitlines()[0][:80]})"
     if name in ("bash", "powershell"):
         return f"{name}({arguments.get('command', '')})"
     if name in PATH_TOOLS:
@@ -83,20 +88,32 @@ def result_text(data: dict) -> str:
 
 
 def condense(events: list[dict], cwd: Path) -> list[str]:
+    """Text and tool calls in the order Copilot made them, each call followed by its own result.
+
+    Copilot often asks for several tools at once and the results arrive later, so results are matched to
+    their call by id, not by position.
+    """
+    results = {
+        event["data"].get("toolCallId"): clip(scrub(result_text(event["data"]), cwd))
+        for event in events
+        if event.get("type") == "tool.execution_complete"
+    }
     out: list[str] = []
     for event in events:
         data = event.get("data", {})
-        if event.get("type") == "assistant.message":
-            text = scrub(data.get("content") or "", cwd).strip()
-            if text:
-                out += ["", *[f"● {row}" if i == 0 else f"  {row}" for i, row in enumerate(text.splitlines())]]
-            for request in data.get("toolRequests") or []:
-                line = scrub(describe(request.get("name", ""), request.get("arguments") or {}), cwd)
-                if line:
-                    out += ["", f"● {line}"]
-        elif event.get("type") == "tool.execution_complete":
-            rows = clip(scrub(result_text(data), cwd))
-            out += [f"  └ {row}" if i == 0 else f"    {row}" for i, row in enumerate(rows)]
+        if event.get("type") == "session.error":
+            out += ["", f"✗ {scrub(data.get('message', 'error'), cwd)}"]
+        if event.get("type") != "assistant.message":
+            continue
+        text = scrub(data.get("content") or "", cwd).strip()
+        if text:
+            out += ["", *[f"● {row}" if i == 0 else f"  {row}" for i, row in enumerate(text.splitlines())]]
+        for request in data.get("toolRequests") or []:
+            line = scrub(describe(request.get("name", ""), request.get("arguments") or {}), cwd)
+            if not line:
+                continue
+            rows = results.get(request.get("toolCallId"), [])
+            out += ["", f"● {line}", *[f"  └ {row}" if i == 0 else f"    {row}" for i, row in enumerate(rows)]]
     return out
 
 
@@ -115,13 +132,28 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("prompt")
     parser.add_argument("--cwd", type=Path, required=True)
     parser.add_argument("extra", nargs="*", help="flags passed on to copilot, after --")
+    parser.add_argument("--again", action="store_true", help="rebuild the transcript from recordings/raw, no new run")
+    parser.add_argument("--home", type=Path, help="COPILOT_HOME for the run (default: a new, empty one)")
     args = parser.parse_args(argv)
+    OUT.mkdir(exist_ok=True)
+    (OUT / "raw").mkdir(exist_ok=True)
+    raw = OUT / "raw" / f"{args.name}.jsonl"
 
     version = subprocess.run(["copilot", "--version"], capture_output=True, text=True).stdout.splitlines()[0]
     version = version.strip().rstrip(".")
     command = ["copilot", "-p", args.prompt, "--output-format", "json", "--no-auto-update", *args.extra]
-    proc = subprocess.run(command, cwd=args.cwd, capture_output=True, text=True, stdin=subprocess.DEVNULL)
-    events = [json.loads(line) for line in proc.stdout.splitlines() if line.startswith("{")]
+    if args.again:
+        code, errors = 0, ""
+    else:
+        # A new, empty configuration directory: no personal instructions, skills, memories or saved approvals
+        # from the recording machine. Sign-in still works through the GitHub CLI.
+        home = args.home or Path(tempfile.mkdtemp(prefix="copilot-home-"))
+        env = {**os.environ, "COPILOT_HOME": str(home)}
+        proc = subprocess.run(command, cwd=args.cwd, capture_output=True, text=True, stdin=subprocess.DEVNULL, env=env)
+        code, errors = proc.returncode, proc.stderr
+        keep = [line for line in proc.stdout.splitlines() if '"ephemeral":true' not in line.replace(" ", "")]
+        raw.write_text("\n".join(keep) + "\n", encoding="utf-8")  # first, so a run is never lost
+    events = [json.loads(line) for line in raw.read_text(encoding="utf-8").splitlines() if line.startswith("{")]
     final = next((e for e in reversed(events) if e.get("type") == "result"), {})
     usage = final.get("usage", {})
     shown = " ".join(a if a.startswith("-") and "=" not in a else _quote_flag(a) for a in args.extra)
@@ -130,19 +162,16 @@ def main(argv: list[str] | None = None) -> int:
         f'# Command: copilot -p "…" {shown}'.rstrip(),
         f"# Model: {models_used(events)}   AI credits: {usage.get('premiumRequests', '?')}"
         f"   Seconds: {round(usage.get('sessionDurationMs', 0) / 1000)}",
-        "# Long tool output is cut and marked. Nothing is reworded.",
+        "# Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.",
+        "# Nothing is reworded.",
         "",
         *[f"> {row}" for row in args.prompt.splitlines()],
     ]
-    OUT.mkdir(exist_ok=True)
-    (OUT / "raw").mkdir(exist_ok=True)
-    keep = [line for line in proc.stdout.splitlines() if '"ephemeral":true' not in line.replace(" ", "")]
-    (OUT / "raw" / f"{args.name}.jsonl").write_text("\n".join(keep) + "\n", encoding="utf-8")
     (OUT / f"{args.name}.txt").write_text("\n".join([*header, *condense(events, args.cwd)]) + "\n", encoding="utf-8")
-    print(f"recordings/{args.name}.txt  ({usage.get('premiumRequests', '?')} AI credits, exit {proc.returncode})")
-    if proc.returncode != 0 or proc.stderr.strip():
-        print(proc.stderr[-800:], file=sys.stderr)
-    return proc.returncode
+    print(f"recordings/{args.name}.txt  ({usage.get('premiumRequests', '?')} AI credits, exit {code})")
+    if code != 0 or errors.strip():
+        print(errors[-800:], file=sys.stderr)
+    return code
 
 
 def _quote_flag(flag: str) -> str:
