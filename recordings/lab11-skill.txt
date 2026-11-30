@@ -1,0 +1,93 @@
+# Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
+# Command: copilot -p "…" --model=auto --allow-tool='shell(git:*)'
+# Model: mai-code-2-flash   AI credits: 1   Seconds: 25
+# Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
+# Nothing is reworded.
+
+> Draft the release notes for the next release.
+
+● skill(skill=release-notes)
+  └ Skill "release-notes" loaded successfully. Follow the instructions in the skill context.
+
+● I’m comparing the current branch against the latest tag, then will group only visible depot-facing changes.
+
+● bash(git describe --tags --abbrev=0)
+  └ v0.4.0
+
+● bash(git --no-pager status --short --branch)
+  └ ## lab-11
+
+● bash(git --no-pager log --oneline v0.4.0..HEAD)
+  └ b5425c8 Add the release-notes skill, the reviewer agent and the changes to review
+    5d1e893 Start Lab 11
+    9fdc35e Quote Copilot's real review comments in Lab 15
+
+● bash(git --no-pager diff --stat v0.4.0..HEAD)
+  └ labs/15-second-reviewer/LAB.md                     | 11 ++--
+     labs/15-second-reviewer/start/lab-15-triage.toml   |  6 +-
+     labs/15-second-reviewer/start/review/COMMENTS.md   | 35 ++++++------
+     labs/held-out/check_15.py                          | 15 +++--
+    … 17 more lines
+     21 files changed, 383 insertions(+), 34 deletions(-)
+
+● bash(git --no-pager diff --name-status v0.4.0..HEAD)
+  └ M	labs/15-second-reviewer/LAB.md
+    M	labs/15-second-reviewer/start/lab-15-triage.toml
+    M	labs/15-second-reviewer/start/review/COMMENTS.md
+    M	labs/held-out/check_15.py
+    … 16 more lines
+    A	practice/waybill/review/F.task.md
+
+● bash(git --no-pager show --stat --oneline b5425c8)
+  └ b5425c8 Add the release-notes skill, the reviewer agent and the changes to review
+     practice/waybill/.github/agents/reviewer.agent.md  | 14 +++++
+     .../waybill/.github/skills/release-notes/SKILL.md  | 14 +++++
+     practice/waybill/lab-06-verdicts.toml              | 34 +++++++++++
+    … 12 more lines
+     15 files changed, 305 insertions(+)
+
+● bash(git --no-pager show --stat --oneline 5d1e893)
+  └ 5d1e893 Start Lab 11
+     practice/waybill/LAB.md | 37 +++++++++++++++++++++++++++++++++++++
+     1 file changed, 37 insertions(+)
+
+● bash(git --no-pager show --stat --oneline 9fdc35e)
+  └ 9fdc35e Quote Copilot's real review comments in Lab 15
+     labs/15-second-reviewer/LAB.md                   | 11 ++++----
+     labs/15-second-reviewer/start/lab-15-triage.toml |  6 +++-
+     labs/15-second-reviewer/start/review/COMMENTS.md | 35 ++++++++++++------------
+    … 2 more lines
+     5 files changed, 41 insertions(+), 34 deletions(-)
+
+● view(LAB.md)
+  └ # Lab 11: A skill and a custom agent, when each earns its place
+    Two things keep coming up in Waybill.
+    **Every release, someone writes the release notes by hand**, in the same
+    format, from the same commands. That is a procedure Copilot should load when
+    … 22 more lines
+    **Done when** the check passes.
+
+● view(.github/skills/release-notes/SKILL.md)
+  └ ---
+    name: release-notes
+    description: Draft Waybill release notes from the commits since the last tag. Use when asked for release notes, a changelog entry, or "what changed since the la
+    ---
+    … 7 more lines
+    7. Show the draft. Do not create a tag or a release.
+
+● bash(git --no-pager show --format=fuller --no-patch 9fdc35e 5d1e893 b5425c8)
+  └ commit 9fdc35ebe2a2b83874649c9f3456be3bfea6c2d9
+    Author:     thejesh23 <35212698+thejesh23@users.noreply.github.com>
+    AuthorDate: Mon Nov 30 14:10:08 2026 -0800
+    Commit:     thejesh23 <35212698+thejesh23@users.noreply.github.com>
+    … 14 more lines
+        Add the release-notes skill, the reviewer agent and the changes to review
+
+● **Fixed**
+  - No depot-facing fixes in this release.
+  
+  **Changed**
+  - No depot-facing changes in this release.
+  
+  **Added**
+  - No new depot-facing features in this release.
