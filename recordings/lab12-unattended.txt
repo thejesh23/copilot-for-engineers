@@ -1,0 +1,7 @@
+# Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
+# Command: copilot -p "…" --model=auto --no-ask-user --allow-tool='write, shell(uv:*)' --deny-tool='shell(git push)' --max-ai-credits=15 --share=overnight-run.md
+# Model: ?   AI credits: ?   Seconds: 0
+# Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
+# Nothing is reworded.
+
+> Add a one-line docstring to every public function in waybill/ that has none. Change nothing else. When you are done, run uv run pytest -q and show the output. Stop there.

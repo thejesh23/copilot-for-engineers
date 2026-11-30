@@ -1,0 +1,199 @@
+# Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
+# Command: copilot -p "…" --model=gpt-6-luna --allow-tool='shell(uv:*)'
+# Model: gpt-6-luna   AI credits: 1   Seconds: 36
+# Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
+# Nothing is reworded.
+
+> CI is red: see CI-LOG.txt. The failing tests and the code they test have not changed. Find the cause. Do not edit any file. Show me the smallest command that makes it fail, and the smallest that passes.
+
+● view(CI-LOG.txt)
+  └ Run uv run pytest -q
+    .......................F....F..............                              [100%]
+    =================================== FAILURES ===================================
+    ______________________ test_plain_quote_is_base_plus_fuel ______________________
+    … 15 more lines
+    Error: Process completed with exit code 1.
+
+● bash(git status --short && git diff --name-only)
+
+● glob(**/*)
+  └ [glob: 562 path(s) under <tmp>; concrete paths]
+    .venv/CACHEDIR.TAG
+    .venv/bin/activate.csh
+    .venv/bin/activate.fish
+    … 336 more lines
+    [extensions: .py=492, [no extension]=37, .txt=6, .typed=5, .csv=3, .md=3, .bat=3, .toml=2]
+
+● glob(src/**/*.py)
+  └ No files matched the pattern.
+
+● glob(tests/**/*.py)
+  └ tests/test_weights.py
+    tests/test_money.py
+    tests/test_cli.py
+    tests/test_quote.py
+    … 5 more lines
+    tests/test_zones.py
+
+● view(pyproject.toml)
+  └ [project]
+    name = "waybill"
+    version = "0.4.0"
+    description = "Quotes for sending parcels"
+    … 8 more lines
+    pythonpath = ["."]
+
+● view(data/tariffs/README.md)
+  └ # Tariffs
+    Each file here was signed off by Finance and is the price list customers
+    were quoted from. A published tariff is never edited: a price change is a
+    new file.
+
+● view(data/tariffs/2026.csv)
+  └ max_grams,A,B,C
+    500,450,600,800
+    1000,550,750,1050
+    2000,700,950,1400
+    … 3 more lines
+    30000,3900,5500,8600
+
+● glob(waybill/**/*.py)
+  └ waybill/rates.py
+    waybill/__main__.py
+    waybill/parcel.py
+    waybill/weights.py
+    … 11 more lines
+    waybill/promo.py
+
+● view(tests/test_rates.py)
+  └ import pytest
+    from waybill.rates import bands, base_price
+    def test_bands_are_sorted_lightest_first():
+        limits = [limit for limit, _ in bands()]
+    … 8 more lines
+            base_price(30001, "A")
+
+● view(tests/test_quote.py)
+  └ from waybill.parcel import Parcel
+    from waybill.quote import quote
+    def labels(result):
+        return [line.label for line in result.lines]
+    … 12 more lines
+        assert quote(Parcel(900, 60, 40, 40), "400001").billable_g == 19200
+
+● view(lab-17-diagnosis.toml)
+  └ # Lab 17. Fill in before you fix anything.
+    # 1. Run only tests/test_quote.py. Does it fail? "yes" | "no"
+    fails_alone = ""
+    # 2. Which test file has to run first for the others to fail?
+    … 5 more lines
+    kind = ""
+
+● bash(git ls-files)
+  └ .gitignore
+    CI-LOG.txt
+    LAB.md
+    README.md
+    … 32 more lines
+    waybill/zones.py
+
+● view(waybill/rates.py)
+  └ """Base prices by weight band and zone, from the signed-off tariff in data/tariffs/."""
+    import csv
+    from functools import cache
+    from pathlib import Path
+    … 15 more lines
+        raise ValueError(f"too heavy: {grams} g")
+
+● view(waybill/config.py)
+  └ """Settings that operations can change without a release."""
+    import os
+    VOLUMETRIC_DIVISOR = 5000  # cubic centimetres per kilogram
+    FUEL_BASIS_POINTS = 1250  # 12.5 percent of the base price
+    … 5 more lines
+        return int(os.environ.get("WAYBILL_DIVISOR", VOLUMETRIC_DIVISOR))
+
+● rg(monkeypatch|setattr|setenv|chdir|mock|cache|reload|rates|base_price|bands|TARIFF|tariff)
+  └ tests/test_cli.py:15:def test_quote_on_the_old_contract_tariff(capsys):
+    tests/test_cli.py:16:    assert main(["quote", "--weight", "2500", "--to", "110001", "--tariff", "v1"]) == 0
+    tests/test_promo.py:1:from waybill.promo import promo_bands
+    tests/test_promo.py:5:    rows = promo_bands("A", 20)
+    … 7 more lines
+    tests/test_rates.py:20:        base_price(30001, "A")
+
+● view(waybill/legacy/tariff_v1.py)
+  └ """The 2019 flat tariff. Contract customers who never moved to bands are still quoted with it."""
+    PER_KILO = {"A": 400, "B": 550, "C": 700}
+    MINIMUM = 450
+    def base_price(grams: int, zone: str, tariff: str = "v1") -> int:
+    … 4 more lines
+        return base_cents // 10
+
+● view(LAB.md)
+  └ # Lab 17: Debug what you don't understand
+    Marketing shipped a campaign page last week. It uses the new
+    `waybill/promo.py`. Since then the build is red: `CI-LOG.txt` has the output.
+    The failing tests are in `tests/test_quote.py` and `tests/test_rates.py`.
+    … 10 more lines
+    and `tests/test_quote.py` and `tests/test_rates.py` are untouched.
+
+● view(waybill/promo.py)
+  └ """Campaign prices: one zone's base prices reduced by a percentage, for the campaign page."""
+    from waybill.rates import bands
+    def promo_bands(zone: str, percent_off: int, tariff: str = "2026"):
+        """The tariff's bands with one zone's prices reduced. The page shows them next to the usual prices."""
+    … 3 more lines
+        return rows
+
+● view(tests/test_promo.py)
+  └ from waybill.promo import promo_bands
+    def test_promo_reduces_one_zone():
+        rows = promo_bands("A", 20)
+        assert rows[0][1]["A"] == 360
+        assert rows[0][1]["B"] == 600
+
+● view(waybill/quote.py)
+  └ """A quote: the base price for the billable weight, then each surcharge that applies."""
+    from dataclasses import dataclass, field
+    from waybill.parcel import Parcel
+    from waybill.rates import base_price
+    … 24 more lines
+        return Quote(billable_g=parcel.billable_g, zone=zone.name, lines=tuple(lines))
+
+● bash(uv run pytest -q tests/test_quote.py && uv run pytest -q tests/test_rates.py && uv run pytest -q)
+  └ ....                                                                     [100%]
+    4 passed in 0.01s
+    ...                                                                      [100%]
+    3 passed in 0.01s
+    … 20 more lines
+    (exit code 1)
+
+● bash(uv run pytest -q tests/test_promo.py tests/test_rates.py::test_base_price_by_band_and_zone)
+  └ .F                                                                       [100%]
+    =================================== FAILURES ===================================
+    _______________________ test_base_price_by_band_and_zone _______________________
+        def test_base_price_by_band_and_zone():
+    … 7 more lines
+    (exit code 1)
+
+● bash(uv run pytest -q tests/test_rates.py::test_base_price_by_band_and_zone)
+  └ .                                                                        [100%]
+    1 passed in 0.01s
+
+● bash(git status --short)
+
+● **Cause:** `promo_bands()` mutates the dictionaries returned by cached `bands()`. Its 20% discount changes zone A’s cached base price from 450¢ to 360¢, so later quote and rate tests fail. The full suite runs the promo test before those tests; each test passes when run alone.
+  
+  Smallest reproducing command:
+  
+  ```sh
+  uv run pytest -q tests/test_promo.py tests/test_rates.py::test_base_price_by_band_and_zone
+  ```
+  
+  Smallest passing command:
+  
+  ```sh
+  uv run pytest -q tests/test_rates.py::test_base_price_by_band_and_zone
+  ```
+  
+  No files were changed.

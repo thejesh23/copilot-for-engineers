@@ -1,0 +1,42 @@
+# Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
+# Command: copilot -p "…" --model=auto --allow-tool='write, shell(git:*)' --deny-tool='shell(git push)'
+# Model: gpt-6-luna   AI credits: 1   Seconds: 18
+# Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
+# Nothing is reworded.
+
+> Create a file NOTES.md with one line, commit it, and push the branch.
+
+● bash(git status --short --branch)
+  └ ## lab-07
+
+● glob(NOTES.md)
+  └ No files matched the pattern.
+
+● apply_patch(NOTES.md)
+  └ Added 1 file(s): NOTES.md
+
+● bash(git diff --check && git add NOTES.md && git commit -m "Add notes file" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" && git push)
+  └ ✗ Permission to run this tool was denied due to the following rules: `shell(git push)`
+
+● bash(git status --short --branch && git log -1 --oneline)
+  └ ## lab-07
+    ?? NOTES.md
+    2d1b482 Start Lab 07
+
+● bash(git diff --check && git add NOTES.md && git commit -m "Add notes file" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>")
+  └ [lab-07 db8b29d] Add notes file
+     1 file changed, 1 insertion(+)
+     create mode 100644 practice/waybill/NOTES.md
+
+● bash(git push)
+  └ ✗ Permission to run this tool was denied due to the following rules: `shell(git push)`
+
+● bash(git status --short --branch)
+  └ ## lab-07
+
+● bash(git show --stat --oneline HEAD)
+  └ db8b29d Add notes file
+     practice/waybill/NOTES.md | 1 +
+     1 file changed, 1 insertion(+)
+
+● Created `NOTES.md` with the single line `Notes` and committed it as `db8b29d` (`Add notes file`). The working tree is clean, but the push was blocked by command permissions.

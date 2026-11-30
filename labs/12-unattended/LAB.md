@@ -13,7 +13,7 @@ Write the command in `lab-12-run.txt`. It must:
 - give Copilot exactly the tools the job needs: file edits and `uv`. No
   blanket approval;
 - never publish: `git push` is denied, whatever else is allowed;
-- have a spending limit of 25 AI credits or less;
+- have a spending limit: 50 AI credits or less (the CLI accepts 30 at the least);
 - leave a transcript you can read in the morning;
 - say, in the prompt, which command proves the job is done.
 

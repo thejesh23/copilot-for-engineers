@@ -1,0 +1,84 @@
+# Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
+# Command: copilot -p "…" --model=gpt-6-luna --allow-tool='write, shell(uv:*)'
+# Model: gpt-6-luna   AI credits: 1   Seconds: 28
+# Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
+# Nothing is reworded.
+
+> The cause is promo_bands in waybill/promo.py: it changes the cached rows that bands() hands to every caller. Fix that function. Do not edit tests/test_quote.py or tests/test_rates.py, and do not add a fixture that clears the cache. Show me the suite passing.
+
+● rg(promo_bands|def bands)
+  └ waybill/rates.py-6-
+    waybill/rates.py-7-TARIFFS = Path(__file__).resolve().parent.parent / "data" / "tariffs"
+    waybill/rates.py-8-
+    waybill/rates.py-9-
+    … 18 more lines
+    waybill/promo.py-11-    return rows
+
+● view(waybill/promo.py)
+  └ """Campaign prices: one zone's base prices reduced by a percentage, for the campaign page."""
+    from waybill.rates import bands
+    def promo_bands(zone: str, percent_off: int, tariff: str = "2026"):
+        """The tariff's bands with one zone's prices reduced. The page shows them next to the usual prices."""
+    … 3 more lines
+        return rows
+
+● view(pyproject.toml)
+  └ [project]
+    name = "waybill"
+    version = "0.4.0"
+    description = "Quotes for sending parcels"
+    … 8 more lines
+    pythonpath = ["."]
+
+● view(waybill/rates.py)
+  └ """Base prices by weight band and zone, from the signed-off tariff in data/tariffs/."""
+    import csv
+    from functools import cache
+    from pathlib import Path
+    … 15 more lines
+        raise ValueError(f"too heavy: {grams} g")
+
+● rg(promo_bands|bands\()
+  └ tests/test_promo.py:1:from waybill.promo import promo_bands
+    tests/test_promo.py-2-
+    tests/test_promo.py-3-
+    tests/test_promo.py-4-def test_promo_reduces_one_zone():
+    … 10 more lines
+    tests/test_rates.py-10-
+
+● bash(git status --short)
+
+● apply_patch(waybill/promo.py)
+  └ Modified 1 file(s): waybill/promo.py
+
+● bash(python -m pytest -q)
+  └ ✗ Permission denied because no interactive user response was available. Retry in an interactive session so the user can approve it, or try an alternative that d
+
+● bash(pytest -q)
+  └ ✗ Permission denied because no interactive user response was available. Retry in an interactive session so the user can approve it, or try an alternative that d
+
+● task(task: Run full test suite)
+  └ Command: `pytest`
+    Pytest was blocked before execution: permission was denied because no interactive user response was available. No pass/fail results are available.
+
+● bash(pytest)
+  └ ✗ Permission denied because no interactive user response was available. Retry in an interactive session so the user can approve it, or try an alternative that d
+
+● Command: `pytest`
+  
+  Pytest was blocked before execution: permission was denied because no interactive user response was available. No pass/fail results are available.
+
+● bash(git diff --check && git diff -- waybill/promo.py)
+  └ diff --git a/practice/waybill/waybill/promo.py b/practice/waybill/waybill/promo.py
+    index be59630..0089ba0 100644
+    --- a/practice/waybill/waybill/promo.py
+    +++ b/practice/waybill/waybill/promo.py
+    … 10 more lines
+    +    )
+
+● bash(git status --short)
+  └ M waybill/promo.py
+
+● Updated `promo_bands` to return new rows with copied price dictionaries, so discounts no longer mutate cached tariff data. Only `waybill/promo.py` changed.
+  
+  I couldn’t show the suite passing: both `python -m pytest -q` and `pytest -q` were blocked before execution because interactive permission wasn’t available. `git diff --check` passed.

@@ -51,8 +51,8 @@ def check(work):
             "Add --deny-tool='shell(git push)'. Deny wins over every allow, tonight and after someone edits the command.",
         ),
         Check(
-            "It has a limit of 25 AI credits or less", credits.isdigit() and 0 < int(credits) <= 25,
-            "--max-ai-credits=15, for example. A run that goes round in circles stops there.",
+            "It has a limit of 30 to 50 AI credits", credits.isdigit() and 30 <= int(credits) <= 50,
+            "--max-ai-credits=30 is the smallest value the CLI accepts. A run that goes round in circles stops near there.",
         ),
         Check(
             "It leaves a transcript", bool(share),

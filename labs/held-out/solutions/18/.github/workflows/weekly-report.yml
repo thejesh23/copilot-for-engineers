@@ -21,5 +21,5 @@ jobs:
         env:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_TOKEN }}
         run: |
-          copilot -p "Summarise this week's commits from git log in at most ten bullet points. Write them to summary.md." --no-ask-user --allow-tool='shell(git log), write(summary.md)' --max-ai-credits=5
+          copilot -p "Summarise this week's commits from git log in at most ten bullet points. Write them to summary.md." --no-ask-user --allow-tool='shell(git log), write(summary.md)' --max-ai-credits=30
           cat summary.md >> "$GITHUB_STEP_SUMMARY"
