@@ -1,6 +1,6 @@
 # Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
 # Command: copilot -p "…" --model=auto --allow-tool='write, shell(uv:*)'
-# Model: gpt-6-luna   AI credits: 1   Seconds: 32
+# Model: gpt-6-luna   AI credits: 1   Seconds: 35
 # Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
 # Nothing is reworded.
 
@@ -16,21 +16,11 @@
 
 ● bash(git status --short --branch)
   └ ## lab-02
-    ?? LAB.md
-    ?? tests/test_weight_units.py
 
-● view(tests/test_weight_units.py)
-  └ from waybill.weights import parse_weight
-    def test_parse_weight_accepts_kilograms():
-        assert parse_weight("1.5kg") == 1500
-
-● rg(weight|grams|kg|lb|quote, *.py)
-  └ [grep content: 94 matches across 17 file(s) under .; delimited groups]
-    waybill/rates.py (7 match(es)):
-      1: """Base prices by weight band and zone, from the signed-off tariff in data/tariffs/."""
-      12:     """Rows of (heaviest weight in the band, price in cents by zone), lightest band first."""
-    … 105 more lines
-      16:     lines = ["ref,weight,dims,postcode,insured", "A,400,,110001,", "B,heavy,,110001,", "", "C,400,,nowhere,"]
+● glob(**/*weight*)
+  └ waybill/weights.py
+    tests/test_weights.py
+    tests/test_weight_units.py
 
 ● glob(**/*.py)
   └ [glob: 25 path(s) under .; grouped by directory]
@@ -40,6 +30,9 @@
     … 24 more lines
     [extensions: .py=25]
 
+● glob(pyproject.toml)
+  └ No files matched the pattern.
+
 ● view(waybill/weights.py)
   └ """Weights are whole grams, as integers, everywhere inside Waybill."""
     MAX_GRAMS = 30_000
@@ -47,6 +40,11 @@
         """Turn what a person typed into grams: "1500" -> 1500."""
     … 12 more lines
         return f"{kilos} kg"
+
+● view(tests/test_weight_units.py)
+  └ from waybill.weights import parse_weight
+    def test_parse_weight_accepts_kilograms():
+        assert parse_weight("1.5kg") == 1500
 
 ● view(tests/test_weights.py)
   └ import pytest
@@ -56,22 +54,54 @@
     … 8 more lines
         assert format_weight(2000) == "2 kg"
 
+● rg(parse_weight|weight, *.py)
+  └ [grep content: 23 matches across 7 file(s) under waybill; delimited groups]
+    label.py (4 match(es)):
+      4: from waybill.weights import format_weight
+      28:         elif opts["sort"] == "weight":
+    … 25 more lines
+      31:                 parcel = Parcel(parse_weight(record["weight"]), *dims)
+
+● view(waybill/cli.py)
+  └ """Command line: python -m waybill quote --weight 1200 --to 560034"""
+    import argparse
+    import importlib
+    import sys
+    … 48 more lines
+            return 2
+
 ● view(pyproject.toml)
   └ ✗ Path does not exist
 
-● bash(uv run pytest)
-  └ ============================= test session starts ==============================
-    platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
-    rootdir: <repo>
-    configfile: pyproject.toml
-    … 29 more lines
-    (exit code 1)
+● view(tests/test_cli.py)
+  └ from pathlib import Path
+    from waybill.cli import main
+    SAMPLE = Path(__file__).resolve().parent.parent / "data" / "sample-manifest.csv"
+    def test_quote_command(capsys):
+    … 12 more lines
+        assert capsys.readouterr().out.splitlines()[-1].startswith("TOTAL 5 parcels")
 
-● apply_patch(waybill/weights.py)
-  └ Modified 1 file(s): waybill/weights.py
+● view(waybill/manifest.py)
+  └ """A manifest is a CSV of parcels to quote in one go: ref,weight,dims,postcode,insured."""
+    import csv
+    from dataclasses import dataclass
+    from pathlib import Path
+    … 25 more lines
+        return rows, problems
 
-● apply_patch(waybill/weights.py)
-  └ Modified 1 file(s): waybill/weights.py
+● glob(*)
+  └ [glob: 32 path(s) under .; grouped by directory]
+    waybill/ (15 path(s))
+      __init__.py
+      __main__.py
+    … 33 more lines
+    [extensions: .py=25, .csv=3, .md=3, [no extension]=1]
+
+● apply_patch(waybill/weights.py, waybill/cli.py, tests/test_weight_units.py)
+  └ Modified 3 file(s): waybill/weights.py, waybill/cli.py, tests/test_weight_units.py
+
+● apply_patch(tests/test_weight_units.py)
+  └ Modified 1 file(s): tests/test_weight_units.py
 
 ● bash(uv run pytest)
   └ ============================= test session starts ==============================
@@ -79,16 +109,21 @@
     rootdir: <repo>
     configfile: pyproject.toml
     … 11 more lines
-    ============================== 43 passed in 0.05s ==============================
+    ============================== 45 passed in 0.08s ==============================
 
-● bash(git diff -- waybill/weights.py && git status --short)
-  └ diff --git a/practice/waybill/waybill/weights.py b/practice/waybill/waybill/weights.py
-    index b98b892..0980aa9 100644
-    --- a/practice/waybill/waybill/weights.py
-    +++ b/practice/waybill/waybill/weights.py
-    … 30 more lines
-    ?? tests/test_weight_units.py
+● bash(git diff --check && git diff -- waybill/weights.py waybill/cli.py tests/test_weight_units.py)
+  └ diff --git a/practice/waybill/tests/test_weight_units.py b/practice/waybill/tests/test_weight_units.py
+    index ce6c8d0..0a99c05 100644
+    --- a/practice/waybill/tests/test_weight_units.py
+    +++ b/practice/waybill/tests/test_weight_units.py
+    … 59 more lines
+         return grams
 
-● Implemented kilogram parsing with exact conversion to whole grams; `1.5kg` now parses as `1500`.
+● `parse_weight` now accepts unit-suffixed grams and kilograms, converting values to whole grams; the CLI help reflects the supported units.
   
-  Test evidence: `uv run pytest` — **43 passed**.
+  Test evidence from `uv run pytest`:
+  ```text
+  collected 45 items
+  ...
+  ============================== 45 passed in 0.08s ==============================
+  ```

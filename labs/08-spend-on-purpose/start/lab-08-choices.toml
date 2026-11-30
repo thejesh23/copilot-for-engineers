@@ -1,0 +1,48 @@
+# Lab 08. Replace each "" with one of the options in the comment above it.
+
+# 1. A change will touch twelve files. You want to see the approach, and
+#    answer its questions, before any file changes.
+#    "plan-mode" | "autopilot" | "allow-all"
+big_change = ""
+
+# 2. Copilot asks before every `uv run pytest`. You trust that one command
+#    in this repository and nothing else yet.
+#    "allow-all" | "allow-this-command" | "bigger-model"
+one_safe_command = ""
+
+# 3. A long task, many small commands. You want fewer prompts, and you still
+#    want to be asked about the risky ones.
+#    "manual" | "assisted" | "allow-all"
+fewer_prompts = ""
+
+# 4. A script runs `copilot -p "..."` with no permission flags. Copilot wants
+#    to edit a file. Nobody is there to answer. What happens?
+#    "it-waits" | "it-is-denied" | "it-is-allowed"
+nobody_to_ask = ""
+
+# 5. You decide to run a long task with --allow-all on your own laptop.
+#    What do you turn on first?
+#    "sandbox" | "bigger-model" | "voice"
+before_allow_all = ""
+
+# 6. Autopilot keeps going without you. Which option stops it from spending
+#    more than you meant?
+#    "max-ai-credits" | "no-ask-user" | "silent"
+cap_the_spend = ""
+
+# 7. Rename one variable in one file. Which kind of model?
+#    "reasoning" | "lighter"
+rename_a_variable = ""
+
+# 8. A test fails only in CI. An hour in, nobody knows why. Which kind of model?
+#    "reasoning" | "lighter"
+unknown_failure = ""
+
+# 9. The bug is fixed and committed. Next is an unrelated feature. What do
+#    you do with the session?
+#    "keep-going" | "new" | "compact"
+next_task = ""
+
+# 10. --allow-all is on. Which of these still stops a `git push`?
+#     "instructions-file" | "deny-tool" | "nothing"
+allow_all_but = ""

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "command": "uv run --no-project python .github/hooks/guard.py",
+        "timeoutSec": 20
+      }
+    ]
+  }
+}
