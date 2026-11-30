@@ -1,0 +1,48 @@
+# Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
+# Command: copilot -p "…" --model=auto
+# Model: gpt-6-luna   AI credits: 1   Seconds: 12
+# Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
+# Nothing is reworded.
+
+> What is this week's fuel surcharge from the carrier, as a percentage? Do not change any file.
+
+● glob(**/*)
+  └ [glob: 560 path(s) under <tmp>; concrete paths]
+    .venv/CACHEDIR.TAG
+    .venv/bin/activate.csh
+    .venv/bin/activate.fish
+    … 335 more lines
+    [extensions: .py=491, [no extension]=37, .typed=5, .txt=5, .csv=3, .md=3, .bat=3, .toml=2]
+
+● rg(fuel surcharge|surcharge|carrier|fuel)
+  └ [grep content: 26 matches across 8 file(s) under .; delimited groups]
+    servers/carrier_server.py (7 match(es)):
+      1: """A tiny MCP server: the carrier's fuel surcharge for a week, as a tool Copilot can call.
+      13: # Basis points by ISO week. In real life this would be a call to the carrier's system.
+    … 28 more lines
+    waybill/legacy/tariff_v1.py:12: def fuel_surcharge(base_cents: int) -> int:
+
+● view(servers/carrier_server.py)
+  └ """A tiny MCP server: the carrier's fuel surcharge for a week, as a tool Copilot can call.
+    It speaks the Model Context Protocol over stdin and stdout, one JSON message
+    per line, with nothing but the standard library. Real servers use an SDK;
+    this one is short enough to read in a minute.
+    … 52 more lines
+        sys.exit(main())
+
+● view(LAB.md)
+  └ # Lab 18: Connect a tool, and put Copilot in CI
+    **Part A: a tool.** The fuel surcharge is 12.5% in the code. The carrier
+    changes it every week, and the real number lives in their system. Copilot
+    cannot know it. Guessing is worse than not knowing.
+    … 17 more lines
+    rate, and the workflow passes review.
+
+● view(lab-18-answers.toml)
+  └ # Lab 18. From the tool, not from the code.
+    # This week's fuel surcharge, as a percentage, like "12.5"
+    fuel_rate_percent = ""
+    # The name of the tool Copilot called to get it
+    tool_name = ""
+
+● This week’s carrier fuel surcharge is **13.75%** (2026-W49).

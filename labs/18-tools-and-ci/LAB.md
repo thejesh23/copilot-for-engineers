@@ -5,7 +5,8 @@ changes it every week, and the real number lives in their system. Copilot
 cannot know it. Guessing is worse than not knowing.
 
 `servers/carrier_server.py` is a small MCP server with one tool that returns
-this week's rate. Read it first: it is seventy lines, and an MCP server runs
+this week's rate from the carrier's system (in this lab, a file outside this
+folder). Read the server first: it is eighty lines, and an MCP server runs
 with your permissions.
 
 1. Connect it for this project: add it to `.mcp.json` in this directory, as

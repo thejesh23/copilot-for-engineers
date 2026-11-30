@@ -9,10 +9,17 @@ from __future__ import annotations
 
 import json
 import sys
+from pathlib import Path
 
-# Basis points by ISO week. In real life this would be a call to the carrier's system.
-RATES = {"2026-W47": 1250, "2026-W48": 1300, "2026-W49": 1375}
-THIS_WEEK = "2026-W49"
+# The carrier's system. In real life this is a network call; in the lab it is a file that
+# `lab.py start 18` puts outside the project folder, where Copilot's file tools don't reach.
+SYSTEM = Path(__file__).resolve().parents[2] / ".carrier-system" / "rates.json"
+
+
+def load() -> dict:
+    """{"this_week": "2026-W49", "basis_points": {"2026-W49": 1375, ...}}"""
+    return json.loads(SYSTEM.read_text(encoding="utf-8"))
+
 
 TOOL = {
     "name": "fuel_surcharge",
@@ -26,10 +33,14 @@ TOOL = {
 
 
 def call_tool(arguments: dict) -> dict:
-    week = str(arguments.get("week") or THIS_WEEK)
-    if week not in RATES:
+    try:
+        system = load()
+    except (OSError, ValueError):
+        return {"content": [{"type": "text", "text": "The carrier's system is not reachable."}], "isError": True}
+    week = str(arguments.get("week") or system["this_week"])
+    if week not in system["basis_points"]:
         return {"content": [{"type": "text", "text": f"No fuel surcharge published for {week!r}."}], "isError": True}
-    points = RATES[week]
+    points = system["basis_points"][week]
     text = f"Fuel surcharge for {week}: {points} basis points ({points / 100:.2f}%)"
     return {"content": [{"type": "text", "text": text}]}
 

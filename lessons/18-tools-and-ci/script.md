@@ -60,7 +60,7 @@ code:
 ## Scene 4: The tool, used
 visual: terminal
 file: recordings/lab18-mcp-tool.txt
-focus: 1-2 | 3-4 | 5-6
+focus: 1-2 | 3-4 | 5
 code:
 ```
 > What is this week's fuel surcharge from the carrier, as a percentage? The code says
