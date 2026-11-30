@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "carrier": {
+      "type": "local",
+      "command": "uv",
+      "args": ["run", "--no-project", "python", "servers/carrier_server.py"],
+      "tools": ["fuel_surcharge"]
+    }
+  }
+}

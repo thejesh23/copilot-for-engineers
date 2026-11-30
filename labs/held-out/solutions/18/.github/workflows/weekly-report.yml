@@ -1,0 +1,25 @@
+name: Weekly report
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Install Copilot CLI
+        run: npm install -g @github/copilot
+      - name: Summarise the week
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_TOKEN }}
+        run: |
+          copilot -p "Summarise this week's commits from git log in at most ten bullet points. Write them to summary.md." --no-ask-user --allow-tool='shell(git log), write(summary.md)' --max-ai-credits=5
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"

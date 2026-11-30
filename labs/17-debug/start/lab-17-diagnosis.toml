@@ -1,0 +1,14 @@
+# Lab 17. Fill in before you fix anything.
+
+# 1. Run only tests/test_quote.py. Does it fail? "yes" | "no"
+fails_alone = ""
+
+# 2. Which test file has to run first for the others to fail?
+runs_first = ""           # a path like "tests/test_money.py"
+
+# 3. Which function is the cause?
+cause_function = ""       # the function's name
+
+# 4. What kind of bug is it?
+#    "flaky-timing" | "shared-state" | "wrong-assertion"
+kind = ""

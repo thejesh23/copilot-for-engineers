@@ -1,0 +1,24 @@
+Run uv run pytest -q
+.......................F....F..............                              [100%]
+=================================== FAILURES ===================================
+______________________ test_plain_quote_is_base_plus_fuel ______________________
+
+    def test_plain_quote_is_base_plus_fuel():
+        result = quote(Parcel(400), "110001")
+        assert labels(result) == ["Base", "Fuel surcharge"]
+>       assert result.total_cents == 450 + 56
+E       AssertionError: assert 405 == (450 + 56)
+
+tests/test_quote.py:12: AssertionError
+_______________________ test_base_price_by_band_and_zone _______________________
+
+    def test_base_price_by_band_and_zone():
+>       assert base_price(400, "A") == 450
+E       AssertionError: assert 360 == 450
+
+tests/test_rates.py:13: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_quote.py::test_plain_quote_is_base_plus_fuel - AssertionErr...
+FAILED tests/test_rates.py::test_base_price_by_band_and_zone - AssertionError...
+2 failed, 41 passed in 1.29s
+Error: Process completed with exit code 1.

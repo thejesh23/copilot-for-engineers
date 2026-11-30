@@ -1,0 +1,7 @@
+# Lab 18. From the tool, not from the code.
+
+# This week's fuel surcharge, as a percentage, like "12.5"
+fuel_rate_percent = ""
+
+# The name of the tool Copilot called to get it
+tool_name = ""

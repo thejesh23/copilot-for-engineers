@@ -1,0 +1,4 @@
+fails_alone = "no"
+runs_first = "tests/test_promo.py"
+cause_function = "promo_bands"
+kind = "shared-state"
