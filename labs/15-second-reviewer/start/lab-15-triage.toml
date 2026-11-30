@@ -9,4 +9,8 @@ C = ""
 D = ""
 E = ""
 F = ""
-G = ""
+
+# Comment B gives two numbers for eleven parcels with a base price of 4.50:
+# what the code returns, and what it should return. Work both out yourself.
+# Is Copilot's arithmetic right? "yes" | "no"
+b_numbers_right = ""

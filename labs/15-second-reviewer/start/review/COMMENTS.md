@@ -1,27 +1,26 @@
 # Review comments on "Add the volume discount for manifests"
 
-Seven comments, in no particular order. A reviewer can be right, can be
-fussy, and can be wrong: a person and a model alike.
+Six comments. A and B are what Copilot code review wrote on this same change
+when the course opened it as a pull request on GitHub, word for word. C to F
+came from people. A reviewer can be right, can be fussy, and can be wrong: a
+person and a model alike.
 
-**A.** `waybill/discount.py`, line 8: `len(quotes) > 10` gives a manifest of
-exactly ten parcels no discount. The spec says ten or more.
+**A.** Copilot, on `waybill/discount.py`, line 8:
 
-**B.** `waybill/discount.py`, line 11: the 5% is taken from each quote's
-total, which includes fuel, the remote area fee and insurance. The team's
-decision is that discounts apply to base prices only.
+> A manifest containing exactly ten parcels currently receives no discount, although the specification includes ten or more. Change the comparison to `>= 10` so the first eligible manifest is handled correctly.
 
-**C.** `waybill/discount.py`, line 11: `round(q.total_cents * 0.05)` goes
-through a float and rounds half to even, parcel by parcel. Money here is
-integer cents, rounded half up, once, on the manifest's sum.
+**B.** Copilot, on `waybill/discount.py`, line 12:
 
-**D.** `waybill/discount.py`, line 8: an empty manifest should raise a
-`ValueError`. Returning 0 hides a caller's bug.
+> Using `total_cents` discounts fuel, remote-area and insurance charges, although only base prices are eligible. Rounding each parcel separately with `round` also gives incorrect amounts: even with base-only quotes, eleven 450-cent bases produce 242 cents instead of 248 cents. Sum the `Base` lines across the manifest, then call `waybill.money.percent(base_cents, 500)` once for integer, half-up rounding.
 
-**E.** `waybill/discount.py`, line 10: the loop variable `q` would read
-better as `quote`.
+**C.** A teammate, on `tests/test_discount.py`: nothing tests a manifest of
+exactly ten parcels, which is the number the spec names.
 
-**F.** `tests/test_discount.py`: nothing tests a manifest of exactly ten
-parcels, which is the number the spec names.
+**D.** A teammate, on `waybill/discount.py`, line 10: the loop variable `q`
+would read better as `quote`.
 
-**G.** `waybill/discount.py`, line 10: the loop changes the caller's list of
-quotes while it adds them up.
+**E.** A teammate, on `waybill/discount.py`, line 8: an empty manifest should
+raise a `ValueError`. Returning 0 hides a caller's bug.
+
+**F.** A teammate, on the pull request: the discount is not shown in the
+manifest summary, so customers never see it. This is not finished.

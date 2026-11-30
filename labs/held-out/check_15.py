@@ -2,15 +2,18 @@ from helpers import HIDDEN, Check, load_answers, norm, run_pytest
 
 KEY = {
     "A": ("must-fix", "Count: how many parcels does the spec say, and what does > 10 let through?"),
-    "B": ("must-fix", "Read .github/copilot-instructions.md. What does a quote's total include?"),
-    "C": ("must-fix", "Try it: round(2.5) and round(3.5). Then read the decisions about rounding."),
-    "D": (
+    "B": ("must-fix", "Read .github/copilot-instructions.md. What does a quote's total include? When is it rounded?"),
+    "C": ("must-fix", "Which other comment would this test have caught before anyone read the code?"),
+    "D": ("nit", "Would the program behave differently?"),
+    "E": (
         "mistaken",
         "What does the spec say the function returns for fewer than ten parcels? Zero is fewer than ten.",
     ),
-    "E": ("nit", "Would the program behave differently?"),
-    "F": ("must-fix", "Which comment would this test have caught before anyone read the code?"),
-    "G": ("mistaken", "Read the loop again. What does it assign to?"),
+    "F": ("mistaken", "Read the spec to the end. What does it say about the summary?"),
+    "b_numbers_right": (
+        "yes",
+        "Run it: 11 parcels of Parcel(400) with no surcharge. round(22.5) in Python is 22. 5% of 49.50 is 2.475.",
+    ),
 }
 
 

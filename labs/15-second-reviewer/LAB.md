@@ -12,12 +12,13 @@ itself.
 2. **Ask Copilot for a review.** In a session here: `/review`. In VS Code:
    select the code, right-click, and ask Copilot to review the selection. On
    a paid plan, on GitHub: request a review from Copilot on a pull request.
-3. **Triage.** `review/COMMENTS.md` has seven review comments on this change.
-   Some came from Copilot's review of the same change on GitHub, and some
-   from people. For each, decide in `lab-15-triage.toml`: a real problem to
-   fix before merging, a nit, or a mistaken comment.
+3. **Triage.** `review/COMMENTS.md` has six review comments on this change.
+   Two are what Copilot code review wrote on the same change on GitHub; four
+   came from people. For each, decide in `lab-15-triage.toml`: a real problem
+   to fix before merging, a nit, or a mistaken comment. Check a reviewer's
+   numbers before you repeat them.
 4. **Fix what is real**, in `waybill/discount.py`, with tests that would have
    caught it.
 
-**Done when** all seven triage answers are right and the fixed discount
+**Done when** all the triage answers are right and the fixed discount
 passes the held-out cases.
