@@ -1,0 +1,3 @@
+unallowed_tool = "it-is-denied"
+limit_is_exact = "no"
+transcript = "overnight-run.md"

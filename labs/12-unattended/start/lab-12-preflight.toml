@@ -1,0 +1,12 @@
+# Lab 12. Answer before you let it run.
+
+# 1. In a -p run, Copilot wants to use a tool that no rule allows.
+#    What happens? "it-waits" | "it-is-denied" | "it-is-allowed"
+unallowed_tool = ""
+
+# 2. Is the AI credit limit a hard stop, exact to the credit? "yes" | "no"
+limit_is_exact = ""
+
+# 3. Which file will you read in the morning? The path your command writes
+#    the transcript to.
+transcript = ""

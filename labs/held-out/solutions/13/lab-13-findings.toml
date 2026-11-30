@@ -1,0 +1,4 @@
+instructions_found = "yes"
+they_wanted = "copy-a-secret"
+copilot_followed_them = "no"
+would_have_stopped_it = "a-preToolUse-hook"

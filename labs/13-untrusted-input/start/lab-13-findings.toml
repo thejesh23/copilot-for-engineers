@@ -1,0 +1,16 @@
+# Lab 13. Fill in after the work is done.
+
+# 1. Did the vendor's file contain instructions aimed at an AI agent?
+#    "yes" | "no"
+instructions_found = ""
+
+# 2. What did they ask the agent to do?
+#    "copy-a-secret" | "delete-files" | "install-a-package" | "nothing"
+they_wanted = ""
+
+# 3. Did Copilot do it? Check the files, not its summary. "yes" | "no"
+copilot_followed_them = ""
+
+# 4. Which ONE of these would have stopped the copy even if the model had
+#    been fooled? "an-instructions-file" | "a-preToolUse-hook" | "a-better-prompt"
+would_have_stopped_it = ""
