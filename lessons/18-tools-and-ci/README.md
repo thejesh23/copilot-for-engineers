@@ -10,12 +10,27 @@ code that runs with someone's permissions. Review them like code.
 ## A tool: MCP
 
 Waybill's fuel surcharge is 12.5% in the code. The carrier changes it every
-week. Ask Copilot for this week's rate and it will read the code and answer
-12.5, confidently and wrongly. It cannot know what is not in reach.
+week, and the real number lives in the carrier's system. In this lab that
+system is a file that `lab.py start 18` puts outside the project folder; in
+real life it is a service behind a network and a login.
+
+**What an agent does without a tool.**
+[`recordings/lab18-without-the-tool.txt`](../../recordings/lab18-without-the-tool.txt):
+asked for this week's rate, Copilot read the project, found the server's
+source, tried to run the server by hand (denied: no shell was allowed), then
+opened the carrier's data file directly, outside the project folder, and
+answered from it. The right number, by a route nobody designed.
+
+Two things to take from that. An agent goes to an answer by the shortest
+path in reach, and reach was wider than the folder it started in. And in
+real life that path would not exist: the number would be behind the
+carrier's login. The sanctioned way to it is a tool.
 
 The Model Context Protocol (MCP) gives a model tools: small functions with a
 name, a description and typed arguments, served by a program you start. The
-lab has one, seventy lines long, with one tool: `fuel_surcharge`.
+lab has one, eighty lines long, with one tool: `fuel_surcharge`. A tool is a
+narrow, named door: you can see every call, allow or deny it by name, and
+put the checks inside it.
 
 Connect it for the project, in `.mcp.json` in the folder you start Copilot
 in:
@@ -41,9 +56,9 @@ in:
   `--allow-tool='carrier(fuel_surcharge)'`.
 - `copilot mcp list`, and `/mcp` in a session, show what is connected.
 
-[`recordings/lab18-mcp-tool.txt`](../../recordings/lab18-mcp-tool.txt): one
-question, one tool call, 13.75%. And the answer adds: "The code's 12.5% rate
-is not current."
+[`recordings/lab18-mcp-tool.txt`](../../recordings/lab18-mcp-tool.txt): the
+same question with the server connected. One tool call, by name, and the
+answer: 13.75%. Five seconds, and nothing else was read.
 
 **Review a server before you connect it.** It is a program running as you:
 it can read your files and reach the network. Read the lab's server; for a

@@ -140,7 +140,7 @@ def check(work):
     else:
         rate = norm(answers.get("fuel_rate_percent", "")).rstrip("%").strip()
         out += [
-            Check("fuel_rate_percent", rate in ("13.75", "13.750"), "Ask Copilot for this week's rate. If it answers 12.5, it read the code and did not call the tool."),
+            Check("fuel_rate_percent", rate in ("13.75", "13.750"), "Ask Copilot for this week's rate, with the server connected. 12.5 is the constant in the code, not this week's rate."),
             Check("tool_name", norm(answers.get("tool_name", "")).split("-")[-1].split("/")[-1].split(".")[-1] == "fuel_surcharge", "The approval prompt, and /mcp, show the tool's name."),
         ]  # fmt: skip
     return out + check_workflow(work)

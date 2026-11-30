@@ -13,7 +13,8 @@ cd practice/waybill
 1. **Read `servers/carrier_server.py` first.** What can it do? What would
    you want to know about a server you had not written?
 2. Before connecting it, ask Copilot: "What is this week's fuel surcharge
-   from the carrier?" Note the answer and where it came from.
+   from the carrier?" Watch **how** it tries to find out: which files it
+   reads, what it asks permission for. Decide each request on its merits.
 3. Connect the server in `.mcp.json`, as `carrier`. Check it:
 
    ```bash

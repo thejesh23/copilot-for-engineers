@@ -1,13 +1,14 @@
 # Quiz 18
 
-**1. Without the tool, Copilot answers "12.5%". Why, and what is wrong with
-that?**
+**1. With no tool connected, how did Copilot get this week's rate in the
+recording, and why does that matter?**
 
 <details><summary>Answer</summary>
 
-It read the constant in the code. The real rate lives in the carrier's
-system and changes weekly; Copilot cannot know what is not in reach, and a
-confident answer from stale code is worse than "I don't know".
+It tried to run the server by hand (denied), then read the carrier's data
+file directly, outside the project folder. An agent takes the shortest path
+in reach. In real life the data is behind a login, and the tool is the
+reviewed, named way to it.
 </details>
 
 **2. Where does Copilot CLI read a project's MCP servers from?**
