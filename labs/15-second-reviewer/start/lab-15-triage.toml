@@ -1,0 +1,12 @@
+# Lab 15. For each comment in review/COMMENTS.md:
+#   "must-fix"   a real problem: fix it before merging
+#   "nit"        true, harmless, a matter of taste
+#   "mistaken"   the comment is wrong about the code or about the spec
+
+A = ""
+B = ""
+C = ""
+D = ""
+E = ""
+F = ""
+G = ""
