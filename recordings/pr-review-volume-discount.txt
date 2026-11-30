@@ -1,0 +1,16 @@
+# Recorded with Copilot code review on 2026-11-30, on a pull request in a private copy of Waybill (Copilot Pro)
+# Requested with `gh pr edit 2 --add-reviewer @copilot`. Review effort: Balanced. The comments are complete.
+# The repository had .github/copilot-instructions.md with the team's decisions. Nothing is reworded.
+
+> Pull request #2: Add the volume discount for manifests
+> Implements docs/specs/volume-discount.md: a manifest with ten or more parcels gets 5% off.
+> Tested with `uv run pytest -q`: 45 passed.
+
+● copilot-pull-request-reviewer[bot] left a "Commented" review: 🟡 Changes recommended
+  The discount calculation incorrectly includes ineligible charges, rounds per parcel instead of once on the combined base amount, and excludes eligible ten-parcel manifests.
+
+● waybill/discount.py, line 8
+  A manifest containing exactly ten parcels currently receives no discount, although the specification includes ten or more. Change the comparison to `>= 10` so the first eligible manifest is handled correctly.
+
+● waybill/discount.py, line 12
+  Using `total_cents` discounts fuel, remote-area and insurance charges, although only base prices are eligible. Rounding each parcel separately with `round` also gives incorrect amounts: even with base-only quotes, eleven 450-cent bases produce 242 cents instead of 248 cents. Sum the `Base` lines across the manifest, then call `waybill.money.percent(base_cents, 500)` once for integer, half-up rounding.

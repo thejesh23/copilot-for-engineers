@@ -1,0 +1,140 @@
+# Recorded with GitHub Copilot cloud agent on 2026-11-30, on a private copy of Waybill (Copilot Pro)
+# Started by assigning issue #1 to Copilot. The log is `gh agent-task view SESSION --log`, cut to its steps.
+# Long tool input and output is cut and marked. Nothing is reworded.
+
+> Issue #1: A parcel at the top of a weight band is charged the next band's price
+>
+> ## What is wrong
+>
+> `python -m waybill quote --weight 2000 --to 110001` prints a base price of 11.00. The price list (`data/tariffs/2026.csv`) says "up to 2 kg" is 7.00 in zone A. A parcel of 1999 g gets 7.00.
+>
+> ## What done looks like
+>
+> - [ ] A parcel that weighs exactly a band's limit pays that band's price, in every band and zone.
+> - [ ] A 30 kg parcel is accepted. 30,001 g is still "too heavy".
+> - [ ] A regression test in `tests/test_rates_regression.py` that fails before the fix and passes after.
+> - [ ] `uv run pytest -q` passes.
+>
+> ## Where to look
+>
+> `waybill/rates.py`, the function `base_price`.
+>
+> ## Out of scope
+>
+> Do not edit anything under `data/tariffs/`. The price list is right; the code that reads it is wrong.
+
+● Clone repository thejesh23/waybill-practice
+● Start 'runtime-tools' MCP server
+● Start 'github-mcp-server' MCP server
+● Start 'playwright' MCP server
+● ▶️ Begin subagent: rate-exploration
+● Call to task
+● View repository
+● View repository
+● Bash: Locate repository files
+● Bash: Inspect repository layout and working tree
+● Bash: Inspect project configuration and tariff calculation
+● Bash: Inspect existing test conventions
+● Bash: Inspect project configuration and tariff calculation
+● Bash: Inspect repository layout and working tree
+● Bash: Inspect existing test conventions
+● View README.md
+● View pyproject.toml
+● View waybill/weights.py
+● View waybill/rates.py
+● View tests/test_weights.py
+● View tests/test_rates.py
+● View data/tariffs/2026.csv
+● View waybill/parcel.py
+● View waybill/quote.py
+● Bash: Inspect supported tariffs and CLI usage
+● Bash: Check test tooling and ignored files
+● Bash: Check test tooling and ignored files
+● Bash: Inspect supported tariffs and CLI usage
+● ⏹️ End subagent: rate-exploration
+● Progress update: Plan inclusive tariff boundary fix
+    [ ] Add regression tests for every band boundary and zone
+    [ ] Fix inclusive weight-band selection
+    [ ] Run targeted and full tests and verify CLI behavior
+● Call to read_agent
+● Call to apply_patch
+● Bash: Confirm boundary regression tests fail before fix
+  └ $ uv run pytest -q tests/test_rates_regression.py
+    Output too large to read at once (26.5 KB). Saved to: /tmp/1796076123569-
+    copilot-tool-output-4963-fbff3f54-613d-462f-97cc-3f3ee5f9ba09.txt
+    Consider using tools like rg (for searching), head/tail (for viewing
+    start/end), view with view_range (for specific sections), or jq (for JSON)
+    to examine portions of the output.
+● Progress update: Add weight band boundary regression tests
+    [x] Add regression tests for every band boundary and zone
+    [ ] Fix inclusive weight-band selection
+    [ ] Run targeted and full tests and verify CLI behavior
+● Bash: Verify committed regression test scope
+  └ $ git show --stat --oneline HEAD; git status --short
+    1b35df0 Add weight band boundary regression tests
+    tests/test_rates_regression.py | 27 +++++++++++++++++++++++++++
+    1 file changed, 27 insertions(+)
+● Call to apply_patch
+● Call to apply_patch
+● Bash: Review precise rate fix
+  └ $ git diff --check; git diff -- waybill/rates.py
+    diff --git a/waybill/rates.py b/waybill/rates.py
+    index 41e7ad7..0ba9105 100644
+    --- a/waybill/rates.py
+    +++ b/waybill/rates.py
+    @@ -21,6 +21,6 @@ def bands(tariff: str = "2026") -> tuple[tuple[int,
+    dict[str, int]], ...]:
+    def base_price(grams: int, zone: str, tariff: str = "2026") -> int:
+    """The price of the lightest band that the parcel fits in."""
+    …
+● Bash: Run focused rate and regression tests
+  └ $ uv run pytest -q tests/test_rates_regression.py tests/test_rates.py
+    ...........................
+    [100%]
+    27 passed in 0.03s
+● Progress update: Include upper weight band limits
+    [x] Add regression tests for every band boundary and zone
+    [x] Fix inclusive weight-band selection
+    [ ] Run targeted and full tests and verify CLI behavior
+● Bash: Verify committed fix and working tree
+  └ $ git show --stat --oneline HEAD; git status --short; git diff --check
+    HEAD~2..HEAD
+    4770baf Include upper weight band limits
+    waybill/rates.py | 2 +-
+    1 file changed, 1 insertion(+), 1 deletion(-)
+● Bash: Run complete project test suite
+  └ $ uv run pytest -q
+    ..................................................................
+    [100%]
+    66 passed in 0.13s
+● Bash: Verify quote command at weight boundaries
+  └ $ for weight in 1999 2000 2001 30000 30001; do echo "--- ${weight} g ---";
+    uv run python -m waybill quote --weight "$weight" --to 110001 2>&1; echo
+    "exit: $?"; done
+    --- 1999 g ---
+    Zone A, billed at 1.999 kg
+    Base                7.00
+    Fuel surcharge      0.88
+    Total               7.88
+    exit: 0
+    …
+● Run CodeQL analysis
+● Progress update: Complete weight boundary verification
+    [x] Add regression tests for every band boundary and zone
+    [x] Fix inclusive weight-band selection
+    [x] Run targeted and full tests and verify CLI behavior
+● Bash: Verify final working tree and commits
+  └ $ git status --short; git log -2 --oneline; git diff --check HEAD~2..HEAD
+    4770baf Include upper weight band limits
+    1b35df0 Add weight band boundary regression tests
+
+● Fixed weight-band selection so exact limits use that band’s price. Added
+  regression coverage for every band and zone, including the 30 kg limit.
+  **Tests:** uv run pytest -q — 66 passed in 0.13s
+  CLI checks confirmed that 2,000 g costs 7.00, 30,000 g is accepted, and
+  30,001 g is rejected. CodeQL found no alerts.
+
+# The pull request it opened: "Fix inclusive weight-band pricing", a draft, 2 files, +28 -1,
+# three commits co-authored by Copilot. `gh pr checks` printed:
+#   no checks reported on the 'copilot/fix-price-band-charging' branch
+# Workflows do not run on the agent's pull request until a person approves them.

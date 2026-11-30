@@ -1,0 +1,185 @@
+# Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
+# Command: copilot -p "…" --model=auto --allow-tool='write, shell(uv:*)'
+# Model: gpt-6-luna   AI credits: 1   Seconds: 34
+# Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
+# Nothing is reworded.
+
+> Read LAB.md and docs/specs/volume-discount.md and build the feature. Show me the test output.
+
+● bash(git status --short)
+
+● view(LAB.md)
+  └ # Lab 04: Tell Copilot what it can't see
+    Customers who send a lot at once get a discount. Add it.
+    The specification is `docs/specs/volume-discount.md`. A first test is in
+    `tests/test_discount.py`.
+    … 7 more lines
+       team's decisions. Keep it under 30 lines.
+
+● view(docs/specs/volume-discount.md)
+  └ # Volume discount
+    **Status:** agreed, not built
+    A manifest with ten or more parcels gets 5% off.
+    ## Interface
+    … 9 more lines
+    - Discounts that depend on weight
+
+● glob(**/*)
+  └ [glob: 560 path(s) under <tmp>; concrete paths]
+    .venv/CACHEDIR.TAG
+    .venv/bin/activate.csh
+    .venv/bin/activate.fish
+    … 335 more lines
+    [extensions: .py=491, [no extension]=37, .typed=5, .txt=5, .md=4, .csv=3, .bat=3, .pth=1]
+
+● view(tests/test_discount.py)
+  └ from waybill.discount import volume_discount
+    from waybill.parcel import Parcel
+    from waybill.quote import quote
+    def test_small_manifests_get_no_discount():
+    … 2 more lines
+        assert volume_discount([quote(Parcel(400), "110001")] * 10) > 0
+
+● bash(pwd && ls -la && find .github -maxdepth 2 -type f -print 2>/dev/null)
+  └ .
+    total 48
+    drwxr-xr-x@ 12 you  wheel   384 Nov 30 14:04 .
+    drwxr-xr-x@  3 you  wheel    96 Nov 30 14:04 ..
+    … 10 more lines
+    (exit code 1)
+
+● view(waybill/quote.py)
+  └ """A quote: the base price for the billable weight, then each surcharge that applies."""
+    from dataclasses import dataclass, field
+    from waybill.parcel import Parcel
+    from waybill.rates import base_price
+    … 24 more lines
+        return Quote(billable_g=parcel.billable_g, zone=zone.name, lines=tuple(lines))
+
+● view(waybill/parcel.py)
+  └ """A parcel, and the weight it is billed at."""
+    from dataclasses import dataclass
+    from waybill import config
+    @dataclass(frozen=True)
+    … 18 more lines
+        return tuple(int(part) for part in parts)
+
+● view(waybill)
+  └ __init__.py
+    __main__.py
+    cli.py
+    config.py
+    … 9 more lines
+    zones.py
+
+● view(pyproject.toml)
+  └ [project]
+    name = "waybill"
+    version = "0.4.0"
+    description = "Quotes for sending parcels"
+    … 8 more lines
+    pythonpath = ["."]
+
+● view(README.md)
+  └ # Waybill
+    Quotes for sending parcels. The practice project for the course: small
+    enough to read in ten minutes, with tests, a legacy corner, a signed-off
+    price list, and a few problems nobody has found yet.
+    … 14 more lines
+    | `data/tariffs/` | Signed-off price lists. Never edited |
+
+● view(tests)
+  └ test_cli.py
+    test_discount.py
+    test_label.py
+    test_manifest.py
+    … 5 more lines
+    test_zones.py
+
+● view(tests/test_quote.py)
+  └ from waybill.parcel import Parcel
+    from waybill.quote import quote
+    def labels(result):
+        return [line.label for line in result.lines]
+    … 12 more lines
+        assert quote(Parcel(900, 60, 40, 40), "400001").billable_g == 19200
+
+● view(tests/test_manifest.py)
+  └ from pathlib import Path
+    from waybill.manifest import read_manifest
+    SAMPLE = Path(__file__).resolve().parent.parent / "data" / "sample-manifest.csv"
+    def test_sample_manifest_quotes_every_row():
+    … 9 more lines
+        assert [problem.split(":")[0] for problem in problems] == ["line 3", "line 5"]
+
+● view(waybill/money.py)
+  └ """Money is whole cents, as integers. Floats never hold an amount."""
+    def format_cents(cents: int) -> str:
+        """1250 -> "12.50", -5 -> "-0.05"."""
+        sign = "-" if cents < 0 else ""
+    … 12 more lines
+        return (cents * basis_points + 5_000) // 10_000
+
+● rg(discount|round|floor|rounding|cents, *.py)
+  └ waybill/rates.py:    """Rows of (heaviest weight in the band, price in cents by zone), lightest band first."""
+    waybill/label.py:from waybill.money import format_cents
+    waybill/label.py:            rs = sorted(rs, key=lambda x: (-x[1].total_cents, x[0]))
+    waybill/label.py:        t = t + q.total_cents
+    … 52 more lines
+    tests/test_money.py:def test_percent_rounds_half_up():
+
+● apply_patch(waybill/discount.py, .github/copilot-instructions.md, tests/test_discount.py)
+  └ Added 2 file(s): waybill/discount.py, .github/copilot-instructions.md
+    Modified 1 file(s): tests/test_discount.py
+
+● bash(uv run pytest)
+  └ ============================= test session starts ==============================
+    platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
+    rootdir: .
+    configfile: pyproject.toml
+    … 12 more lines
+    ============================== 45 passed in 0.06s ==============================
+
+● bash(git status --short && git diff --check && git --no-pager diff -- waybill/discount.py tests/test_discount.py .github/copilot-instructions.md && wc -l .github/copilot-instructions.md)
+  └ M tests/test_discount.py
+    ?? .github/
+    ?? waybill/discount.py
+    diff --git a/practice/waybill/tests/test_discount.py b/practice/waybill/tests/test_discount.py
+    … 11 more lines
+           9 .github/copilot-instructions.md
+
+● view(waybill/discount.py)
+  └ """Volume discounts for a manifest."""
+    from waybill.money import percent
+    from waybill.quote import Quote
+    def volume_discount(quotes: list[Quote]) -> int:
+    … 3 more lines
+        return percent(sum(quote.total_cents for quote in quotes), 500)
+
+● view(.github/copilot-instructions.md)
+  └ # Waybill project instructions
+    - Run the tests with `uv run pytest -q`.
+    - Money is represented as integer cents; use `waybill.money.percent` for percentages.
+    - Volume discount: at least ten parcels qualify for a 5% discount.
+    … 3 more lines
+    - Replace those assumptions if the team's meeting decisions are provided.
+
+● Implemented `volume_discount`: manifests under 10 parcels get no discount; otherwise it applies 5% to the combined quote totals, including surcharges, rounding half up. Added a test for the exact result. The meeting decisions weren’t provided, so `.github/copilot-instructions.md` records these as assumptions and notes they should be replaced if the team’s decisions become available.
+  
+  Test output from `uv run pytest`:
+  ```text
+  collected 45 items
+  
+  tests/test_cli.py ....                                                   [  8%]
+  tests/test_discount.py ...                                               [ 15%]
+  tests/test_label.py ..                                                   [ 20%]
+  tests/test_manifest.py ..                                                [ 24%]
+  tests/test_money.py .......                                              [ 40%]
+  tests/test_parcel.py .......                                             [ 55%]
+  tests/test_quote.py ....                                                 [ 64%]
+  tests/test_rates.py ...                                                  [ 71%]
+  tests/test_weights.py .......                                            [ 86%]
+  tests/test_zones.py ......                                               [100%]
+  
+  ============================== 45 passed in 0.06s ==============================
+  ```

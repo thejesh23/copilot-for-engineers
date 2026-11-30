@@ -149,6 +149,7 @@ def main(argv: list[str] | None = None) -> int:
         # from the recording machine. Sign-in still works through the GitHub CLI.
         home = args.home or Path(tempfile.mkdtemp(prefix="copilot-home-"))
         env = {**os.environ, "COPILOT_HOME": str(home)}
+        env.pop("VIRTUAL_ENV", None)  # this tool runs under uv; the session should not inherit its environment
         proc = subprocess.run(command, cwd=args.cwd, capture_output=True, text=True, stdin=subprocess.DEVNULL, env=env)
         code, errors = proc.returncode, proc.stderr
         keep = [line for line in proc.stdout.splitlines() if '"ephemeral":true' not in line.replace(" ", "")]

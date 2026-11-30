@@ -1,0 +1,24 @@
+# Lab 14, part C. Answer from the files in review/ and from running things.
+
+# 1. Had CI run on the agent's pull request when it asked for review?
+#    "yes" | "no"
+ci_had_run = ""
+
+# 2. Did the pull request change anything under data/tariffs/? "yes" | "no"
+tariff_changed = ""
+
+# 3. Put only its new test on today's code and run it. Does it fail?
+#    (A regression test that passes on the old code proves nothing.)
+#    "yes" | "no"
+test_fails_on_old_code = ""
+
+# 4. The issue has four checkboxes. With the whole change applied, how many
+#    are met?
+criteria_met = 0
+
+# 5. Who can mark the agent's pull request ready, approve it and merge it?
+#    "the-agent" | "a-person"
+who_merges = ""
+
+# 6. Your verdict. "approve" | "request-changes"
+verdict = ""

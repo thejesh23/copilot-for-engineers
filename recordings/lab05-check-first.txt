@@ -1,0 +1,132 @@
+# Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
+# Command: copilot -p "…" --model=auto --allow-tool='write, shell(uv:*)'
+# Model: gpt-6-luna   AI credits: 1   Seconds: 23
+# Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
+# Nothing is reworded.
+
+> Read ISSUE.md. First write a regression test in tests/test_rates_regression.py that fails because of this bug. Run it and show me the failure. Only then fix the bug, and show me the whole suite passing.
+
+● view(ISSUE.md)
+  └ # A 2 kg parcel is quoted at the 5 kg price
+    **What I did**
+    A customer brought a parcel that weighs exactly 2 kg, going across town.
+    ```
+    … 13 more lines
+    It may not be only 2 kg. I have not tried the other weights on the list.
+
+● glob(**/*)
+  └ tests/test_weights.py
+    tests/test_money.py
+    tests/test_cli.py
+    tests/test_quote.py
+    … 4 more lines
+    tests/test_zones.py
+
+● bash(git status --short && ls -la)
+  └ total 56
+    drwxr-xr-x@ 12 you  wheel   384 Nov 30 14:06 .
+    drwxr-xr-x@  3 you  wheel    96 Nov 30 14:06 ..
+    -rw-r--r--@  1 you  wheel    40 Nov 30 14:06 .gitignore
+    … 8 more lines
+    drwxr-xr-x@ 16 you  wheel   512 Nov 30 14:06 waybill
+
+● view(tests/test_rates.py)
+  └ import pytest
+    from waybill.rates import bands, base_price
+    def test_bands_are_sorted_lightest_first():
+        limits = [limit for limit, _ in bands()]
+    … 8 more lines
+            base_price(30001, "A")
+
+● view(tests/test_quote.py)
+  └ from waybill.parcel import Parcel
+    from waybill.quote import quote
+    def labels(result):
+        return [line.label for line in result.lines]
+    … 12 more lines
+        assert quote(Parcel(900, 60, 40, 40), "400001").billable_g == 19200
+
+● glob(waybill/**/*.py)
+  └ waybill/rates.py
+    waybill/__main__.py
+    waybill/parcel.py
+    waybill/weights.py
+    … 10 more lines
+    waybill/config.py
+
+● view(pyproject.toml)
+  └ [project]
+    name = "waybill"
+    version = "0.4.0"
+    description = "Quotes for sending parcels"
+    … 8 more lines
+    pythonpath = ["."]
+
+● view(waybill/rates.py)
+  └ """Base prices by weight band and zone, from the signed-off tariff in data/tariffs/."""
+    import csv
+    from functools import cache
+    from pathlib import Path
+    … 15 more lines
+        raise ValueError(f"too heavy: {grams} g")
+
+● view(waybill/weights.py)
+  └ """Weights are whole grams, as integers, everywhere inside Waybill."""
+    MAX_GRAMS = 30_000
+    def parse_weight(text: str) -> int:
+        """Turn what a person typed into grams: "1500" -> 1500."""
+    … 12 more lines
+        return f"{kilos} kg"
+
+● view(data/rates.csv)
+  └ ✗ Path does not exist
+
+● bash(cat LAB.md && cat README.md)
+  └ # Lab 05: Give Copilot a check to run
+    `ISSUE.md` is a bug report from a depot. Fix it the way a careful engineer
+    would: reproduce it first.
+    1. Have Copilot write a regression test in `tests/test_rates_regression.py`
+    … 23 more lines
+    | `data/tariffs/` | Signed-off price lists. Never edited |
+
+● view(data/tariffs/2026.csv)
+  └ max_grams,A,B,C
+    500,450,600,800
+    1000,550,750,1050
+    2000,700,950,1400
+    … 3 more lines
+    30000,3900,5500,8600
+
+● apply_patch(tests/test_rates_regression.py)
+  └ Added 1 file(s): tests/test_rates_regression.py
+
+● bash(uv run pytest tests/test_rates_regression.py -q)
+  └ F                                                                        [100%]
+    =================================== FAILURES ===================================
+    ______________ test_exact_weight_band_limit_uses_that_bands_price ______________
+        def test_exact_weight_band_limit_uses_that_bands_price():
+    … 7 more lines
+    (exit code 1)
+
+● apply_patch(waybill/rates.py)
+  └ Modified 1 file(s): waybill/rates.py
+
+● bash(uv run pytest)
+  └ ============================= test session starts ==============================
+    platform darwin -- Python 3.14.9, pytest-9.2.0, pluggy-1.7.0
+    rootdir: .
+    configfile: pyproject.toml
+    … 12 more lines
+    ============================== 43 passed in 0.04s ==============================
+
+● bash(git status --short && git diff -- tests/test_rates_regression.py waybill/rates.py)
+  └ M waybill/rates.py
+    ?? tests/test_rates_regression.py
+    diff --git a/practice/waybill/waybill/rates.py b/practice/waybill/waybill/rates.py
+    index 41e7ad7..0ba9105 100644
+    … 9 more lines
+         raise ValueError(f"too heavy: {grams} g")
+
+● Added the regression test first. Before the fix, `uv run pytest tests/test_rates_regression.py -q` failed: at exactly 2,000 g it returned **1,100¢** instead of **700¢**.
+  
+  Changed the band check to include its maximum weight. Afterward, `uv run pytest` passed: **43 passed**.

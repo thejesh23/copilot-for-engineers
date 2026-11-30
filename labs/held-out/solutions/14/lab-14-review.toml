@@ -1,0 +1,6 @@
+ci_had_run = "no"
+tariff_changed = "no"
+test_fails_on_old_code = "yes"
+criteria_met = 4
+who_merges = "a-person"
+verdict = "approve"

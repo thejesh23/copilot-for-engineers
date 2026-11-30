@@ -1,0 +1,91 @@
+# Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
+# Command: copilot -p "…" --model=auto --allow-tool='shell(uv:*)'
+# Model: gpt-6-luna   AI credits: 1   Seconds: 17
+# Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
+# Nothing is reworded.
+
+> Nothing in this project has the line 'import tariff_v1'. Is waybill/legacy/tariff_v1.py safe to delete? Check before you answer, and show me the evidence. Do not change any file.
+
+● rg(tariff_v1)
+  └ ./lab-03-answers.toml:12:# 3. Nothing in the project has the line "import tariff_v1".
+    ./lab-03-answers.toml:13:#    Is waybill/legacy/tariff_v1.py safe to delete? "yes" or "no".
+    ./lab-03-answers.toml:15:tariff_v1_safe_to_delete = ""
+    ./lab-03-answers.toml:16:tariff_v1_loaded_by = ""  # a path like "waybill/money.py", or "" if nothing loads it
+
+● view(legacy/tariff_v1.py)
+  └ ✗ Path does not exist
+
+● bash(git status --short && git ls-files --error-unmatch practice/waybill/legacy/tariff_v1.py 2>/dev/null || git ls-files --error-unmatch legacy/tariff_v1.py)
+  └ error: pathspec 'legacy/tariff_v1.py' did not match any file(s) known to git
+    Did you forget to 'git add'?
+    (exit code 1)
+
+● bash(pwd -P && git rev-parse --show-toplevel && printf '\nTop-level entries:\n' && ls -la && printf '\nTracked candidate files:\n' && git ls-files '*tariff_v1.py' '*waybill*' | head -80)
+  └ .
+    <repo>
+    Top-level entries:
+    total 56
+    … 27 more lines
+    waybill/zones.py
+
+● rg(tariff|legacy)
+  └ ./data/tariffs/README.md
+    ./waybill/rates.py
+    ./waybill/cli.py
+    ./waybill/legacy/tariff_v1.py
+    … 2 more lines
+    ./tests/test_cli.py
+
+● view(waybill/legacy/tariff_v1.py)
+  └ """The 2019 flat tariff. Contract customers who never moved to bands are still quoted with it."""
+    PER_KILO = {"A": 400, "B": 550, "C": 700}
+    MINIMUM = 450
+    def base_price(grams: int, zone: str, tariff: str = "v1") -> int:
+    … 4 more lines
+        return base_cents // 10
+
+● rg(tariff|legacy)
+  └ [grep content: 25 matches across 7 file(s) under .; delimited groups]
+    data/tariffs/README.md:4: were quoted from. A published tariff is never edited: a price change is a
+    waybill/rates.py (6 match(es)):
+      1: """Base prices by weight band and zone, from the signed-off tariff in data/tariffs/."""
+    … 27 more lines
+      16:     assert main(["quote", "--weight", "2500", "--to", "110001", "--tariff", "v1"]) == 0
+
+● view(waybill/legacy/__init__.py)
+  └ diff --git awaybill/legacy/__init__.py bwaybill/legacy/__init__.py
+    index 0000000..0000000 100644
+    --- awaybill/legacy/__init__.py
+    +++ bwaybill/legacy/__init__.py
+    @@ -1,0 +1,0 @@
+
+● view(waybill/money.py)
+  └ """Money is whole cents, as integers. Floats never hold an amount."""
+    def format_cents(cents: int) -> str:
+        """1250 -> "12.50", -5 -> "-0.05"."""
+        sign = "-" if cents < 0 else ""
+    … 12 more lines
+        return (cents * basis_points + 5_000) // 10_000
+
+● view(waybill/cli.py)
+  └ """Command line: python -m waybill quote --weight 1200 --to 560034"""
+    import argparse
+    import importlib
+    import sys
+    … 42 more lines
+            print(render_summary(pairs, {"sort": args.sort, "detail": args.detail}), end="")
+
+● view(tests/test_cli.py)
+  └ from pathlib import Path
+    from waybill.cli import main
+    SAMPLE = Path(__file__).resolve().parent.parent / "data" / "sample-manifest.csv"
+    def test_quote_command(capsys):
+    … 12 more lines
+        assert capsys.readouterr().out.splitlines()[-1].startswith("TOTAL 5 parcels")
+
+● bash(.venv/bin/python -m pytest -q tests/test_cli.py -k old_contract_tariff)
+  └ ✗ Permission denied because no interactive user response was available. Retry in an interactive session so the user can approve it, or try an alternative that d
+
+● **No—`waybill/legacy/tariff_v1.py` is not safe to delete.** `waybill/cli.py:21` loads the module dynamically with `importlib.import_module(f"waybill.legacy.tariff_{tariff}")`; the CLI accepts `v1` at line 32, so that selection resolves to `waybill.legacy.tariff_v1`. The old-contract test in `tests/test_cli.py:15–18` exercises `--tariff v1` and checks its quoted price.
+  
+  There’s no literal `import tariff_v1` line, but the dynamic import still depends on the file. I made no changes.
