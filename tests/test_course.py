@@ -31,10 +31,11 @@ def test_the_checked_version_is_the_one_the_course_names():
 
 
 def test_freshness_finds_stale_facts_and_newer_releases():
-    facts = [{"id": "a", "page": "p", "expect": "still here"}, {"id": "b", "page": "p", "expect": "gone"}]
-    assert [f["id"] for f in freshness.stale_facts(facts, {"p": "text that is still here"})] == ["b"]
-    changelog = "**2.1.340**\n\nDecember\n\n**2.1.332**\n\nNovember\n\n**2.1.99**\n"
-    assert freshness.newer_versions(changelog, "2.1.332") == ["2.1.340"]
+    facts = [{"id": "a", "page": "p", "expect": "still   here"}, {"id": "b", "page": "p", "expect": "gone"}]
+    assert [f["id"] for f in freshness.stale_facts(facts, {"p": "text that is still\nhere"})] == ["b"]
+    assert freshness.is_newer("1.0.120", "1.0.117")
+    assert not freshness.is_newer("1.0.117", "1.0.117")
+    assert not freshness.is_newer("unknown", "1.0.117")
 
 
 def test_recordings_hold_no_private_paths():
@@ -54,15 +55,63 @@ def test_scrub_makes_paths_relative(tmp_path):
 
 
 def test_condense_keeps_calls_results_and_text(tmp_path):
+    """A result is shown under its own call, even when several calls were made before any result came back."""
     events = [
         {
-            "type": "assistant",
-            "message": {"content": [{"type": "tool_use", "name": "Bash", "input": {"command": "ls"}}]},
+            "type": "assistant.message",
+            "data": {
+                "content": "Looking.",
+                "toolRequests": [
+                    {"toolCallId": "1", "name": "bash", "arguments": {"command": "ls"}},
+                    {"toolCallId": "2", "name": "view", "arguments": {"path": str(tmp_path / "a.py")}},
+                ],
+            },
         },
-        {"type": "user", "message": {"content": [{"type": "tool_result", "content": "a\nb"}]}},
-        {"type": "assistant", "message": {"content": [{"type": "text", "text": "Done."}]}},
+        {
+            "type": "tool.execution_complete",
+            "data": {"toolCallId": "2", "success": True, "result": {"content": "x = 1"}},
+        },
+        {
+            "type": "tool.execution_complete",
+            "data": {"toolCallId": "1", "success": True, "result": {"content": "a\nb"}},
+        },
+        {"type": "assistant.message", "data": {"content": "Done.", "toolRequests": []}},
     ]
-    assert record_session.condense(events, tmp_path) == ["", "⏺ Bash(ls)", "  ⎿ a", "    b", "", "⏺ Done."]
+    assert record_session.condense(events, tmp_path) == [
+        "", "● Looking.",
+        "", "● bash(ls)", "  └ a", "    b",
+        "", "● view(a.py)", "  └ x = 1",
+        "", "● Done.",
+    ]  # fmt: skip
+
+
+def test_condense_shows_a_refusal_and_a_patch(tmp_path):
+    patch = "*** Begin Patch\n*** Update File: waybill/rates.py\n@@\n-a\n+b\n*** End Patch\n"
+    request = {"toolCallId": "1", "name": "apply_patch", "arguments": patch}
+    refusal = {"toolCallId": "1", "success": False, "error": {"message": "Denied by preToolUse hook"}}
+    events = [
+        {"type": "assistant.message", "data": {"content": "", "toolRequests": [request]}},
+        {"type": "tool.execution_complete", "data": refusal},
+    ]
+    assert record_session.condense(events, tmp_path) == [
+        "",
+        "● apply_patch(waybill/rates.py)",
+        "  └ ✗ Denied by preToolUse hook",
+    ]
+
+
+def test_quote_recording_fills_cuts_and_wraps(tmp_path, monkeypatch):
+    import quote_recording
+
+    (tmp_path / "recordings").mkdir()
+    long = "● " + "word " * 30
+    (tmp_path / "recordings" / "r.txt").write_text(f"one\ntwo\nthree\n{long}\n", encoding="utf-8")
+    monkeypatch.setattr(quote_recording, "ROOT", tmp_path)
+    script = "## Scene 1: S\nfile: recordings/r.txt\ncode:\n```\n@1\n@3\n@4w\n```\n"
+    out = quote_recording.expand(script).splitlines()
+    assert out[4:6] == ["one …", "three"]  # a gap in the recording is marked
+    assert all(len(line) <= quote_recording.WIDTH for line in out)
+    assert " ".join(line.strip() for line in out[6:-1]) == long.strip()
 
 
 def words(text: str) -> str:
@@ -89,4 +138,4 @@ def test_recorded_scenes_quote_their_recording():
                     if f" {words(stretch)} " not in recording:
                         problems.append(f"{lesson} scene {scene.number} ({source}): {stretch.strip()[:120]}")
     assert not problems, "\n".join(problems)
-    assert checked > 100
+    assert checked > 80

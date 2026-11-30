@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run python tools/check_lessons.py
+      # Proves every lab check: it fails on the starting state and passes on the reference solution.
+      - run: uv run pytest
+
+  windows:
+    # Copilot CLI on Windows runs in PowerShell, so everything here does too,
+    # with no UTF-8 override: the labs have to work on a stock setup.
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+      - run: uv run python tools/check_lessons.py
+      - run: uv run pytest
+      - name: Walk one lab the way a learner does
+        run: |
+          git config user.name "CI"
+          git config user.email "ci@example.com"
+          uv run tools/lab.py status
+          uv run tools/lab.py start 02
+          uv run tools/lab.py check 02
+          if ($LASTEXITCODE -eq 1) { exit 0 }

@@ -27,7 +27,13 @@ RANGE = re.compile(r"^@(\d+)(?:-(\d+))?(w?)$")
 
 
 def cut(line: str) -> str:
-    return line if len(line) <= WIDTH else line[: WIDTH - 2].rstrip() + " …"
+    """A line that fits the screen, cut between words (never inside one) and marked when it was cut."""
+    if len(line) <= WIDTH:
+        return line
+    kept = line[: WIDTH - 2]
+    if not line[WIDTH - 2].isspace() and " " in kept.strip():
+        kept = kept[: kept.rstrip().rfind(" ")]
+    return kept.rstrip() + " …"
 
 
 def expand(text: str) -> str:
@@ -45,7 +51,7 @@ def expand(text: str) -> str:
             continue
         start, end = int(found.group(1)), int(found.group(2) or found.group(1))
         if last_end is not None and start != last_end + 1 and out and not out[-1].endswith("…"):
-            out[-1] = cut(out[-1] + " …") if len(out[-1]) + 2 <= WIDTH else out[-1][: WIDTH - 2].rstrip() + " …"
+            out[-1] = out[-1] + " …" if len(out[-1]) + 2 <= WIDTH else cut(out[-1] + "  ")
         for row in recording[start - 1 : end]:
             if row.strip().startswith("```"):
                 raise SystemExit(f"line {start}-{end}: a Markdown fence would end the scene's code block; leave it out")

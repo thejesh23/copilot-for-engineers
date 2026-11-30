@@ -1,0 +1,306 @@
+# Every claim in the course that a Copilot release could make false.
+#
+# tools/freshness.py looks for each `expect` text in its source. When it is
+# gone, the fact has probably changed: read the source, fix the lessons
+# listed, re-render them, and update `expect`.
+#
+# page = "cli:TOPIC" is the installed CLI's own help (`copilot help TOPIC`,
+# or `copilot --help` for cli:options). Any other page is a path under
+# https://docs.github.com/en/copilot/
+
+checked_version = "1.0.117"
+checked_on = "2026-11-30"
+
+[[fact]]
+id = "deny-wins"
+claim = "A deny rule wins over every allow rule, including --allow-all."
+page = "cli:permissions"
+expect = "Deny rules win over every allow, including --allow-all-tools."
+lessons = ["07", "08", "12"]
+
+[[fact]]
+id = "path-rules-skip-shell"
+claim = "A rule with a path, such as write(.env), does not apply to shell commands."
+page = "cli:permissions"
+expect = "A rule with a path does not apply to shell commands."
+lessons = ["07"]
+
+[[fact]]
+id = "unattended-requests-denied"
+claim = "In autopilot and -p runs, a tool request that would prompt is denied."
+page = "cli:permissions"
+expect = "In autopilot and -p runs, a tool permission request that would prompt is denied."
+lessons = ["08", "12"]
+
+[[fact]]
+id = "approvals-saved"
+claim = "\"Yes, and don't ask again\" saves the approval in ~/.copilot/permissions-config.json for that repository."
+page = "cli:permissions"
+expect = "~/.copilot/permissions-config.json"
+lessons = ["07", "08"]
+
+[[fact]]
+id = "file-access"
+claim = "File access is limited to the working directory and the system temp directory unless more is allowed."
+page = "cli:permissions"
+expect = "File access is limited to the working directory and the system temp directory."
+lessons = ["13", "18"]
+
+[[fact]]
+id = "shell-rule-syntax"
+claim = "shell(git:*) matches every git command; shell(git push) matches that subcommand."
+page = "cli:permissions"
+expect = "\"shell(git:*)\" matches \"git push\" but not \"gitea\""
+lessons = ["07", "12"]
+
+[[fact]]
+id = "rewind"
+claim = "/rewind restores the conversation, or the conversation and files, and cannot be undone."
+page = "cli:commands"
+expect = "A rewind cannot be undone"
+lessons = ["09"]
+
+[[fact]]
+id = "credit-limit-is-soft"
+claim = "The AI credit limit of a session is a soft cap."
+page = "cli:commands"
+expect = "the AI Credit limit is a soft cap"
+lessons = ["08", "12"]
+
+[[fact]]
+id = "review-command"
+claim = "/review runs a code review agent on your changes."
+page = "cli:commands"
+expect = "Run code review agent to analyze changes"
+lessons = ["06", "15"]
+
+[[fact]]
+id = "instructions-command"
+claim = "/instructions shows and toggles the instruction files of a session."
+page = "cli:commands"
+expect = "View and toggle custom instruction files"
+lessons = ["04"]
+
+[[fact]]
+id = "delegate-command"
+claim = "/delegate sends the session to GitHub, where Copilot creates a pull request."
+page = "cli:commands"
+expect = "Send this session to GitHub and Copilot will create a PR"
+lessons = ["14"]
+
+[[fact]]
+id = "max-ai-credits-flag"
+claim = "--max-ai-credits sets the session's AI credit limit."
+page = "cli:options"
+expect = "--max-ai-credits <credits>"
+lessons = ["08", "12"]
+
+[[fact]]
+id = "autopilot-continues"
+claim = "Autopilot continues at most 5 times unless --max-autopilot-continues says otherwise."
+page = "cli:options"
+expect = "Maximum number of continuation messages in autopilot mode [default: 5]"
+lessons = ["08", "12"]
+
+[[fact]]
+id = "trust-folder-flag"
+claim = "--trust-folder lets a -p run load the folder's hooks and project MCP servers."
+page = "cli:options"
+expect = "--trust-folder"
+lessons = ["07", "18"]
+
+[[fact]]
+id = "share-flag"
+claim = "--share writes the session transcript to a file."
+page = "cli:options"
+expect = "--share [<path>]"
+lessons = ["12"]
+
+[[fact]]
+id = "plan-flag"
+claim = "--plan starts a session in plan mode."
+page = "cli:options"
+expect = "Start in plan mode"
+lessons = ["16"]
+
+[[fact]]
+id = "no-ask-user-flag"
+claim = "--no-ask-user stops the agent pausing to ask a question."
+page = "cli:options"
+expect = "--no-ask-user"
+lessons = ["12", "18"]
+
+[[fact]]
+id = "mcp-project-files"
+claim = "Project MCP servers are read from .mcp.json or .github/mcp.json."
+page = "cli:mcp"
+expect = ".mcp.json or .github/mcp.json"
+lessons = ["18"]
+
+[[fact]]
+id = "skill-folders"
+claim = "Project skills live in .github/skills/."
+page = "cli:skill"
+expect = ".github/skills/"
+lessons = ["11"]
+
+[[fact]]
+id = "cli-in-every-plan"
+claim = "Copilot CLI is included in every plan, Copilot Free too."
+page = "get-started/plans"
+expect = "All plans include Copilot CLI and the Copilot app."
+lessons = ["01"]
+
+[[fact]]
+id = "free-is-auto-model"
+claim = "On Copilot Free the model is chosen by auto model selection."
+page = "get-started/plans"
+expect = "access to models is available through auto model selection only"
+lessons = ["01", "02", "08"]
+
+[[fact]]
+id = "free-review-selection"
+claim = "On Copilot Free, code review is \"Review selection\" in VS Code only."
+page = "get-started/plans"
+expect = "Only \"Review selection\" in VS Code"
+lessons = ["15"]
+
+[[fact]]
+id = "credits-reset-monthly"
+claim = "The AI credit allowance resets on the first day of each calendar month."
+page = "concepts/billing-and-usage/individuals/billing"
+expect = "on the first day of each calendar month"
+lessons = ["08"]
+
+[[fact]]
+id = "windows-shells"
+claim = "On Windows, Copilot CLI is supported in PowerShell and WSL."
+page = "concepts/agents/copilot-cli/about-copilot-cli"
+expect = "Windows from within Powershell and"
+lessons = ["01"]
+
+[[fact]]
+id = "instructions-no-precedence"
+claim = "The CLI combines instruction files and defines no precedence between them."
+page = "how-tos/copilot-cli/customize-copilot/add-custom-instructions"
+expect = "does not define a general precedence order between these files"
+lessons = ["04"]
+
+[[fact]]
+id = "instructions-need-new-session"
+claim = "Changes to instruction files take effect in a new or resumed session."
+page = "how-tos/copilot-cli/customize-copilot/add-custom-instructions"
+expect = "are not immediately available for use in active CLI sessions"
+lessons = ["04"]
+
+[[fact]]
+id = "hook-timeouts-fail-open"
+claim = "A hook that times out is skipped and the tool call goes ahead."
+page = "reference/hooks-reference"
+expect = "Timeouts are always fail-open"
+lessons = ["07"]
+
+[[fact]]
+id = "hook-crash-denies"
+claim = "A preToolUse command hook that exits non-zero denies the tool call."
+page = "reference/hooks-reference"
+expect = "Denied by preToolUse hook (hook errored)"
+lessons = ["07"]
+
+[[fact]]
+id = "hook-decision-fields"
+claim = "A preToolUse hook denies with permissionDecision and permissionDecisionReason."
+page = "reference/hooks-reference"
+expect = "`permissionDecisionReason`"
+lessons = ["07"]
+
+[[fact]]
+id = "edit-tool-names"
+claim = "GPT models edit with apply_patch; other models with edit and create."
+page = "reference/hooks-reference"
+expect = "`edit`, `str_replace_editor`, `apply_patch`"
+lessons = ["07"]
+
+[[fact]]
+id = "assisted-review-cost"
+claim = "Each assisted-permission safety review uses about 0.1 AI credit."
+page = "concepts/customizations/allowing-safe-commands"
+expect = "Each safety review typically uses about 0.1"
+lessons = ["08"]
+
+[[fact]]
+id = "custom-agent-default-tools"
+claim = "A custom agent with no tools property has every tool."
+page = "reference/custom-agents-configuration"
+expect = "If unset, defaults to all tools."
+lessons = ["11"]
+
+[[fact]]
+id = "prompt-files-not-in-cli"
+claim = "Prompt files work in VS Code and not in Copilot CLI."
+page = "reference/customization-cheat-sheet"
+expect = "| Prompt files | ✓ | ✓ | P | ✗ | P | ✗ | ✗ |"
+lessons = ["11"]
+
+[[fact]]
+id = "setup-steps-job-name"
+claim = "copilot-setup-steps.yml must contain a single job named copilot-setup-steps."
+page = "how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment"
+expect = "must contain a single `copilot-setup-steps` job"
+lessons = ["14"]
+
+[[fact]]
+id = "cloud-agent-cannot-merge"
+claim = "The cloud agent cannot approve or merge a pull request."
+page = "concepts/security-governance-and-network-settings/risks-and-mitigations"
+expect = "cannot approve or merge a pull request"
+lessons = ["14"]
+
+[[fact]]
+id = "cloud-agent-workflows-wait"
+claim = "Workflows do not run on the agent's pull request until a person approves them."
+page = "concepts/security-governance-and-network-settings/risks-and-mitigations"
+expect = "By default, workflows are not triggered until"
+lessons = ["14"]
+
+[[fact]]
+id = "hidden-text-filtered"
+claim = "Hidden text such as an HTML comment in an issue is not passed to the cloud agent."
+page = "concepts/security-governance-and-network-settings/risks-and-mitigations"
+expect = "text entered as an HTML comment in an issue or pull request comment is not passed to"
+lessons = ["13", "14"]
+
+[[fact]]
+id = "review-is-a-comment"
+claim = "Copilot code review leaves a Comment review by default."
+page = "how-tos/copilot-on-github/use-copilot-agents/copilot-code-review"
+expect = "leaves a \"Comment\" review"
+lessons = ["15"]
+
+[[fact]]
+id = "vscode-mcp-file"
+claim = "Copilot CLI does not read .vscode/mcp.json."
+page = "how-tos/copilot-cli/customize-copilot/add-mcp-servers"
+expect = "is not read by Copilot CLI"
+lessons = ["18"]
+
+[[fact]]
+id = "ci-fork-risk"
+claim = "Workflows that run on pull request events from forks are at higher risk of prompt injection."
+page = "concepts/agent-capabilities/agent-powered-workflows-and-operations/copilot-cli-in-github-actions"
+expect = "Workflows that run on pull request events from forks are at higher risk of prompt injection."
+lessons = ["18"]
+
+[[fact]]
+id = "ci-token-permission"
+claim = "A token for Copilot CLI in CI needs the Copilot Requests permission."
+page = "how-tos/copilot-cli/automate-copilot-cli/automate-with-actions"
+expect = "Requests\" permission"
+lessons = ["18"]
+
+[[fact]]
+id = "usage-based-billing"
+claim = "Since 1 June 2026 Copilot is billed by usage in AI credits, not premium requests."
+page = "reference/copilot-billing/request-based-billing-legacy/what-changed-with-billing"
+expect = "As of June 1, 2026"
+lessons = ["08", "20"]

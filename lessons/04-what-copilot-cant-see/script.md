@@ -34,7 +34,7 @@ file: recordings/lab04-without-decisions.txt
 focus: 1 | 2-6 | 7
 code:
 ```
-> Read LAB.md and docs/specs/volume-discount.md and build the feature. Show me the test ou …
+> Read LAB.md and docs/specs/volume-discount.md and build the feature. Show me the test …
 ● Implemented `volume_discount`: manifests under 10 parcels get no discount; otherwise
   it applies 5% to the combined quote totals, including surcharges, rounding half up.
   Added a test for the exact result. The meeting decisions weren’t provided, so

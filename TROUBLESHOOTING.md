@@ -1,105 +1,120 @@
 # Troubleshooting
 
-When Claude Code doesn't do what a lesson shows, start here. Most problems
-are one of: something didn't load, something was refused, or the lab is in a
-state you didn't expect.
+When something doesn't behave as a lesson shows. Copilot changes often: the
+first thing to check is always your version (`copilot --version`) against
+[Lesson 20](lessons/20-what-changed/).
 
-## First, see what is loaded
+## 1. `copilot: command not found`
 
-| Command | Shows |
-|---|---|
-| `/context` | Everything in the context before you type: `CLAUDE.md` files, rules, skills, MCP tools |
-| `/doctor` | A health check of the installation and your configuration, with suggested fixes |
-| `/hooks` | The hooks that are active, and where each came from |
-| `/permissions` | Allow, ask and deny rules, and actions auto mode recently blocked |
-| `/mcp` | Connected servers and their state |
-| `claude --debug` | Start a session with debug logging (`--debug=hooks,mcp` to narrow it) |
+Install it, then open a new terminal:
 
-From the shell, `claude doctor` checks the installation without starting a
-session, and `claude --version` tells you what you are running.
+```bash
+npm install -g @github/copilot
+```
 
-## "My CLAUDE.md is being ignored"
+On Windows `winget install GitHub.Copilot` also works; on macOS and Linux
+`brew install --cask copilot-cli`. npm needs a current Node.js.
 
-1. `/context`: is the file listed? Claude Code loads `CLAUDE.md` from the
-   directory you started in and its parents. A file in a subdirectory loads
-   when Claude works on files there.
-2. Is the line buried? Under 200 lines is the guide's advice; the labs ask
-   for under 30.
-3. Is it a rule with no exceptions? Then it is not a `CLAUDE.md` problem.
-   Use a hook or a deny rule (Lesson 07).
+## 2. It asks me to log in, or says I have no access
 
-## "My hook doesn't fire"
+Run `copilot`, then `/login`. Copilot Free has to be turned on once for your
+account at github.com/copilot. If your account belongs to an organization
+that manages Copilot, its administrator may have turned the CLI off.
 
-1. Settings load when a session starts. Restart it.
-2. `/hooks`: is it listed? If not, the JSON is probably invalid:
-   `uv run python -m json.tool .claude/settings.json`.
-3. The matcher uses tool names: `Edit|Write`, not "edit files".
-4. Run the hook by hand with the input it would get (Lesson 07's exercise
-   has the command) and look at the exit code. Only **2** blocks.
-5. A hook script has to be executable, or be run through an interpreter
-   (`uv run python path/to/hook.py`).
-6. A new project's hooks wait until you trust the folder.
+## 3. "model … is not accessible", or a run ends at once with an error
 
-## "It was refused and I don't know by what"
+Seen on the recording day when automatic model selection picked a model that
+Copilot's own endpoint refused. Run the prompt again. On a paid plan, pick a
+model with `/model`.
 
-| What you see | Who refused |
-|---|---|
-| "Permission to use … has been denied" | A deny rule |
-| "This command requires approval" in a `-p` run | Nobody was there to approve. Add it to `--allowedTools` |
-| "… hook error: … Blocked: …" | One of your hooks, with exit code 2 |
-| A notification that auto mode blocked an action | The classifier. See `/permissions`, **Recently blocked** |
-| An operation not permitted, or a network error, only inside a shell command | The sandbox |
+## 4. I ran out of AI credits
 
-After three blocked actions in a row, or twenty in a session, auto mode
-pauses and goes back to asking you.
+Copilot Free has a monthly allowance; it resets on the first of the month.
+`/usage` shows what a session cost. The labs are small: the recorded runs
+cost about one credit each. Start a new session per lab (`/new`), and do
+Labs 03, 06, 08, 10 and 14's review by reading: they need little or no
+Copilot.
 
-## "Claude ran `python -m pytest` and it failed"
+## 5. `uv: command not found`
 
-This project runs tests with `uv run pytest`. Say so in the prompt, or in
-`CLAUDE.md`. It is the most common cause of a failed unattended run in this
-course (Lesson 12).
+Install uv from <https://docs.astral.sh/uv/>. On Windows:
+`winget install astral-sh.uv`. Open a new terminal afterwards.
 
-## "The MCP server shows as pending"
+## 6. `lab.py start` says I have uncommitted changes
 
-A server from `.mcp.json` needs your approval the first time. Start `claude`
-in that directory and approve it. `claude mcp reset-project-choices` clears
-earlier answers. `claude mcp list` shows the state of each server.
+That is the last lab's work. Keep it on that lab's branch:
 
-## Windows
+```bash
+git add -A
+```
 
-| Problem | Fix |
-|---|---|
-| `cat`, `patch` or `echo … \|` isn't recognised | You are in PowerShell or CMD. Use Git Bash, which comes with Git for Windows |
-| `python3` isn't found, or opens the Microsoft Store | Use `uv run python`, as the lessons do |
-| A hook does nothing | Hooks here are shell commands run with Git Bash. Install Git for Windows, then restart Claude Code |
-| A lab check prints `bash` or WSL errors | The check looks for Git Bash. Install Git for Windows; WSL's `bash` is not the same thing |
-| The `/sandbox` step fails | The sandbox needs macOS, Linux or WSL2. Skip that step on native Windows |
-| Odd characters in output (`âœ"`) | Run the command with `uv run`, which the course's tools expect, and use Windows Terminal or Git Bash |
-| A file looks changed right after cloning | Line endings. The repository asks git for LF; run `git status` and, if needed, `git checkout -- .` |
+```bash
+git commit -m "Lab work"
+```
 
-## Labs
+then start the next lab. Each lab has its own branch, made from `main`.
 
-| Problem | Fix |
-|---|---|
-| `start` says you have uncommitted changes | Commit them, or pass `--here` to stay on your branch |
-| You want a clean copy of a lab | Commit your work, then `uv run tools/lab.py start NN --again` (a new branch, `lab-NN-2`) |
-| `start` again on the same lab | Safe: your files are kept and only missing ones are added |
-| Lab 17: start `practice/merge-lab` again | Delete the `practice/merge-lab` directory and run `start 17` |
-| The check passes on your machine and you don't believe it | Read `labs/held-out/check_NN.py`. It is your lab |
-| The check fails and the hint doesn't help | Read your diff first, then the hidden tests in `labs/held-out/hidden/` |
-| `uv` is not found | Install it from the uv documentation; the course needs nothing else in Python |
+## 7. `lab.py start` printed "(not committed: set git's user.name…)"
 
-## The session itself
+git does not know who you are yet:
 
-- **It went the wrong way twice.** `/clear` and one better prompt (Lesson 09).
-- **It is slow or expensive.** `/usage`, then Lesson 08.
-- **It "forgot" something from earlier.** Long conversations are compacted.
-  Put what must survive in `CLAUDE.md`, not in message forty.
-- **You closed the terminal.** `claude --continue` resumes the latest
-  session; `claude --resume` lists them.
+```bash
+git config --global user.name "Your Name"
+```
 
-## Still stuck
+```bash
+git config --global user.email "you@example.com"
+```
 
-Open an issue on the course repository with: your `claude --version`, the
-lab number, the command you ran and what it printed. If a lesson is out of
-date, `uv run tools/freshness.py` will often show which fact changed.
+The lab still works; you just lose the tidy `git diff`.
+
+## 8. Copilot does not follow my instructions file
+
+- Is it where Copilot looks? Run `copilot instruction list` in
+  `practice/waybill`.
+- Did you start a new session after editing it? Instructions are read when a
+  session starts.
+- In VS Code, did you open the folder `practice/waybill`? Instruction files
+  are read from the top of the folder you opened.
+
+## 9. My hook does nothing
+
+- Repository hooks load only in a folder you trusted. An interactive session
+  asks on first launch; a `-p` run needs `--trust-folder`.
+- On Windows, an entry with only `"bash"` is ignored. Use `"command"`, or
+  add `"powershell"`.
+- The file must be valid JSON with `"version": 1`. Copilot prints
+  `! Invalid hook configuration` when it skips a file.
+- Test the script by hand: it reads one JSON object on standard input.
+
+## 10. My hook blocks everything
+
+A `preToolUse` command hook that exits non-zero denies the call. A Python
+exception is a non-zero exit. Feed it the input by hand and read the error.
+Remember that for `apply_patch` the `toolArgs` value is text, not an object.
+
+## 11. The MCP server does not show up
+
+`copilot mcp list` in `practice/waybill`. Project servers come from
+`.mcp.json` or `.github/mcp.json` in a trusted folder. VS Code's
+`.vscode/mcp.json` is a different file with a different top-level key.
+
+## 12. A check says "not yet" and I think it is wrong
+
+Read the hint: it names what it tried. The checks are in
+`labs/held-out/check_NN.py`, with a reference solution beside them. If you
+still think the check is wrong, open an issue on the course repository with
+the lab number and the output. A wrong check is a bug in the course.
+
+## 13. Windows
+
+Copilot CLI is supported in PowerShell and in WSL. Every command in the
+course is written to work in PowerShell. `$LASTEXITCODE` holds the last exit
+code (bash: `$?`). If a path with a backslash appears where a lesson shows a
+slash, that is expected.
+
+## 14. A lesson shows a command or flag that my version does not have
+
+Trust your screen. `copilot --help`, `copilot help permissions` and `/help`
+describe the version you have. Then tell the course: an issue with the
+lesson number is enough.
