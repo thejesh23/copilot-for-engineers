@@ -108,7 +108,7 @@ Do not fix anything. The author decides what to do.
 ## Scene 6: The agent, used
 visual: terminal
 file: recordings/lab11-reviewer.txt
-focus: 1-2 | 3-5
+focus: 1-2 | 3-4
 code:
 ```
 # Command: copilot -p "…" --model=auto --agent=reviewer …
