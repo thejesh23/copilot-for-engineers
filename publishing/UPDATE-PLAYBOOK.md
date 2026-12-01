@@ -118,8 +118,12 @@ From the first two courses:
 
 ## The Udemy draft
 
-Course id **7470945**, created 2026-11-30 as a draft. Price: Free. Not
-submitted. Manage it at udemy.com/instructor/course/7470945/manage/curriculum.
+Course id **7470945**, created 2026-11-30 as a draft: 7 sections, 20
+lectures with videos (37.7 minutes), a resource link on each, the landing
+page, image, topic (GitHub Copilot), Intermediate, Development > Software
+Engineering, price Free, both messages. Enrollment is Public (the default).
+**Not submitted.** Manage it at
+udemy.com/instructor/course/7470945/manage/curriculum.
 
 | Lecture | Udemy id | Lecture | Udemy id |
 |---|---|---|---|
@@ -147,10 +151,12 @@ What building it taught, beyond the two earlier courses:
 
 ## First publication (once)
 
-- [ ] Instructor reviews all 20 rendered lectures.
-- [ ] Create the public GitHub repository and push.
-- [ ] Decide Free or Paid. Free: at most 2 hours of video, no Q&A, no
-      certificate. Paid needs the premium instructor application.
-- [ ] Decide Public or Private enrollment.
-- [ ] Build the draft on Udemy from `dist/udemy/UPLOAD.md`.
+- [ ] Instructor reviews all 20 rendered lectures (`dist/udemy/lectures/`).
+- [ ] Create the public GitHub repository and push: every lecture's resource
+      link points at thejesh23/copilot-for-engineers.
+- [ ] Decide Free or Paid (the draft is set to Free). Free: at most 2 hours
+      of video, no Q&A, no certificate.
+- [ ] Decide Public or Private enrollment (the draft is Public).
+- [x] Build the draft on Udemy (done 2026-11-30, course 7470945).
+- [ ] Choose the permanent course address in the submit dialog.
 - [ ] Submit for review (about two business days).
