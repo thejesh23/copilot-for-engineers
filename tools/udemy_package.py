@@ -147,32 +147,39 @@ def encode_lecture(src: Path, dst: Path) -> None:
 def course_image(landing: dict, dst: Path) -> None:
     """A 750x422 course image with no text (Udemy's image standards forbid text).
 
-    It shows a terminal: a prompt, lines of work, and the checks that pass.
+    It shows a change under review: a diff with a removed and two added lines, checks beside each
+    line of work, and the verdict. A sibling of the Claude Code course's image, in another colour.
     """
     svg = """<svg xmlns="http://www.w3.org/2000/svg" width="750" height="422" viewBox="0 0 750 422">
     <defs>
-      <radialGradient id="bg" cx="78%" cy="18%" r="85%">
-        <stop offset="0" stop-color="#1f3b63"/><stop offset="1" stop-color="#0d1b2a"/>
+      <radialGradient id="bg" cx="22%" cy="16%" r="95%">
+        <stop offset="0" stop-color="#3b2a78"/><stop offset="1" stop-color="#0d1426"/>
       </radialGradient>
-      <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/>
+      <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/>
         <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
     <rect width="750" height="422" fill="url(#bg)"/>
-    <rect x="95" y="62" width="560" height="298" rx="18" fill="#0a111f" stroke="#2b4a78" stroke-width="2"/>
-    <path d="M95 110 H655" stroke="#1a2a45" stroke-width="2"/>
+    <rect x="95" y="62" width="560" height="298" rx="18" fill="#0b1020" stroke="#4a3f8f" stroke-width="2"/>
+    <path d="M95 110 H655" stroke="#211c44" stroke-width="2"/>
     <circle cx="125" cy="86" r="8" fill="#ff5f57"/><circle cx="151" cy="86" r="8" fill="#febc2e"/>
     <circle cx="177" cy="86" r="8" fill="#28c840"/>
-    <g stroke-linecap="round" stroke-width="14" fill="none">
-      <path d="M128 148 l14 12 l-14 12" stroke="#7cc4ff"/>
-      <path d="M168 160 H470" stroke="#7cc4ff"/>
-      <path d="M168 206 H390" stroke="#3a4d6b"/><path d="M168 252 H440" stroke="#3a4d6b"/>
-      <path d="M168 298 H340" stroke="#3a4d6b"/>
+    <rect x="112" y="186" width="330" height="36" rx="6" fill="#3a1820"/>
+    <rect x="112" y="232" width="330" height="36" rx="6" fill="#12331f"/>
+    <rect x="112" y="278" width="330" height="36" rx="6" fill="#12331f"/>
+    <g stroke-linecap="round" stroke-width="13" fill="none">
+      <path d="M128 148 l14 12 l-14 12" stroke="#b9a7ff"/>
+      <path d="M168 160 H400" stroke="#b9a7ff"/>
+      <path d="M172 204 H400" stroke="#8a4852"/>
+      <path d="M172 250 H420" stroke="#3f8f63"/>
+      <path d="M172 296 H350" stroke="#3f8f63"/>
     </g>
-    <g stroke="#5fd38d" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M124 206 l9 9 l17 -19"/><path d="M124 252 l9 9 l17 -19"/>
+    <g stroke-linecap="round" stroke-width="6" fill="none">
+      <path d="M127 204 H147" stroke="#ff7b86"/>
+      <path d="M127 250 H147 M137 240 V260" stroke="#5fd38d"/>
+      <path d="M127 296 H147 M137 286 V306" stroke="#5fd38d"/>
     </g>
-    <circle cx="560" cy="270" r="62" fill="#ffd43b" filter="url(#glow)"/>
-    <path d="M530 272 l22 22 l40 -46" fill="none" stroke="#0d1b2a" stroke-width="15"
+    <circle cx="555" cy="236" r="66" fill="#5fd38d" filter="url(#glow)"/>
+    <path d="M523 238 l23 23 l43 -49" fill="none" stroke="#0d1426" stroke-width="16"
           stroke-linecap="round" stroke-linejoin="round"/>
     </svg>"""
     html = f"<!doctype html><html><body style='margin:0'>{svg}</body></html>"
