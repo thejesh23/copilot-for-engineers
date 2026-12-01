@@ -116,6 +116,35 @@ From the first two courses:
 - [ ] While a review is pending, change text only. Don't re-upload lectures.
 - [ ] After "Needs fixes": fix, mark each required item fixed, resubmit.
 
+## The Udemy draft
+
+Course id **7470945**, created 2026-11-30 as a draft. Price: Free. Not
+submitted. Manage it at udemy.com/instructor/course/7470945/manage/curriculum.
+
+| Lecture | Udemy id | Lecture | Udemy id |
+|---|---|---|---|
+| 01 | 59698259 | 11 | 59698281 |
+| 02 | 59698261 | 12 | 59698283 |
+| 03 | 59698263 | 13 | 59698285 |
+| 04 | 59698265 | 14 | 59698287 |
+| 05 | 59698267 | 15 | 59698289 |
+| 06 | 59698269 | 16 | 59698291 |
+| 07 | 59698271 | 17 | 59698293 |
+| 08 | 59698275 | 18 | 59698295 |
+| 09 | 59698277 | 19 | 59698297 |
+| 10 | 59698279 | 20 | 59698299 |
+
+What building it taught, beyond the two earlier courses:
+
+- A new draft comes with a section and a lecture called "Introduction".
+  Rename them (PATCH) instead of deleting: they are already first.
+- Course messages are not fields of the course API. On the messages page,
+  a paste event with `text/html` on each editor fills it, lists included;
+  then Save.
+- The landing page's description, objectives, requirements, audience, level
+  and category go through `PATCH /api-2.0/courses/ID/`, one field a request.
+  Topic, image and price are set on their pages.
+
 ## First publication (once)
 
 - [ ] Instructor reviews all 20 rendered lectures.
