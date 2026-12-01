@@ -87,7 +87,7 @@ def check_review(work) -> list[Check]:
     key = [
         ("ci_had_run", {"no", "false"}, "Read review/cloud-agent-pr.md to the end. Workflows wait for a person to approve them."),
         ("tariff_changed", {"no", "false"}, "The diff lists every file it touched."),
-        ("test_fails_on_old_code", {"yes", "true"}, 'git apply --include="tests/*" review/cloud-agent-pr.diff, then uv run pytest -q tests/test_rates_regression.py'),
+        ("test_fails_on_old_code", {"yes", "true"}, "git apply review/cloud-agent-pr-tests-only.diff, then uv run pytest -q tests/test_rates_regression.py"),
         ("criteria_met", {"4"}, "Apply the whole diff. Then go down the four checkboxes in the issue, running something for each."),
         ("who_merges", {"a-person"}, "The agent opens a draft. It cannot mark it ready, approve it or merge it."),
         ("verdict", {"approve"}, "If every checkbox is met and nothing else changed, what is left to ask for?"),

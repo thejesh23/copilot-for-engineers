@@ -24,7 +24,7 @@ pass. Find out. Then answer `lab-14-review.toml`.
 
 To try its change: `git apply review/cloud-agent-pr.diff`, and
 `git apply -R review/cloud-agent-pr.diff` to undo it. To try only its test on
-today's code: `git apply --include="tests/*" review/cloud-agent-pr.diff`.
+today's code: `git apply review/cloud-agent-pr-tests-only.diff`.
 
 **Done when** the check passes. On a paid plan, do it for real afterwards:
 the lesson shows how.

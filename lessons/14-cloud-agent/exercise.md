@@ -22,15 +22,16 @@ machine needs the code, uv, and Waybill's dependencies.
 2. Put only its test on today's code, and run it:
 
    ```bash
-   git apply --include="tests/*" review/cloud-agent-pr.diff
+   git apply review/cloud-agent-pr-tests-only.diff
    ```
 
    ```bash
    uv run pytest -q tests/test_rates_regression.py
    ```
 
-3. Now the whole change (undo the first step with `git apply -R`, same
-   options, then apply without `--include`). Go down the issue's four
+3. Now the whole change: undo the first step
+   (`git apply -R review/cloud-agent-pr-tests-only.diff`), then
+   `git apply review/cloud-agent-pr.diff`. Go down the issue's four
    checkboxes, running something for each.
 4. Undo it again, so your lab folder holds only your own files, and answer
    `lab-14-review.toml`.

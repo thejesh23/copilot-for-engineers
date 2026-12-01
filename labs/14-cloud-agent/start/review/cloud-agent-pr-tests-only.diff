@@ -1,0 +1,30 @@
+--- /dev/null
++++ b/tests/test_rates_regression.py
+@@ -0,0 +1,27 @@
++import pytest
++
++from waybill.rates import base_price
++
++
++@pytest.mark.parametrize(
++    "lower_limit, upper_limit, prices",
++    [
++        (0, 500, (450, 600, 800)),
++        (500, 1000, (550, 750, 1050)),
++        (1000, 2000, (700, 950, 1400)),
++        (2000, 5000, (1100, 1500, 2300)),
++        (5000, 10000, (1700, 2400, 3700)),
++        (10000, 20000, (2800, 3900, 6100)),
++        (20000, 30000, (3900, 5500, 8600)),
++    ],
++)
++@pytest.mark.parametrize("zone, price_index", [("A", 0), ("B", 1), ("C", 2)])
++def test_band_limits_are_inclusive(lower_limit, upper_limit, prices, zone, price_index):
++    for grams in (lower_limit + 1, upper_limit - 1, upper_limit):
++        assert base_price(grams, zone) == prices[price_index]
++
++
++@pytest.mark.parametrize("zone", ["A", "B", "C"])
++def test_above_last_band_is_too_heavy(zone):
++    with pytest.raises(ValueError, match="too heavy: 30001 g"):
++        base_price(30001, zone)
