@@ -56,7 +56,10 @@ def scrub(text: str, cwd: Path) -> str:
     """Drop this machine's paths and user name: the working directory becomes relative, home becomes ``~``."""
     here = cwd.resolve()
     for path in (str(here), str(here).removeprefix("/private")):  # macOS prints /tmp with and without /private
-        text = text.replace(f"cd {path} && ", "").replace(f"{path}/", "").replace(path, ".")
+        text = text.replace(f"cd {path} && ", "")
+        for sep in ("/", os.sep):  # Windows paths end in a backslash
+            text = text.replace(f"{path}{sep}", "")
+        text = text.replace(path, ".")
     for root in (str(here.parent.parent), str(here.parent.parent).removeprefix("/private")):
         text = text.replace(root, "<repo>")
     text = text.replace(str(Path.home()), "~")
