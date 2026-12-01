@@ -110,7 +110,7 @@ code:
 
 > Then it acts. It patches the code.
 
-> Then it verifies. It runs the whole suite. Forty-five passed.
+> Then it verifies. It runs the whole suite, and all forty-five tests pass.
 
 ## Scene 7: Evidence
 visual: terminal

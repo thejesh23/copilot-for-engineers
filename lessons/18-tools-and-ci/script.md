@@ -21,7 +21,7 @@ bullets:
 - The real number is in the carrier's system
 - What does an agent do, with no tool?
 
-> Waybill's fuel surcharge is twelve and a half percent. In the code.
+> {Waybill's|Way bill's} fuel surcharge is twelve and a half percent. In the code.
 
 > The carrier changes it every week. The real number is in their system.
 > Outside the project.
@@ -96,7 +96,7 @@ code:
 ● This week’s carrier fuel surcharge is **13.75%**. No files were changed.
 ```
 
-> The same question, with the server connected.
+> Now the same question again, with the server connected to the session.
 
 > One tool call, by name. Thirteen point seven five percent.
 

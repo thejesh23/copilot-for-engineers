@@ -26,7 +26,7 @@ This course contains the use of artificial intelligence.
 
 GitHub Copilot can change a codebase faster than you can read the change. Your name is still on the commit. This course is about the part of agentic coding that is still your job: knowing the result is right.
 
-It is short and practical. About 50 minutes of video, almost all of it in a terminal, and about nine hours of hands-on labs. You don't build a new app from an empty folder. You work on an existing project with tests, legacy code, a signed-off price list and problems nobody has found, because that is what most engineering work is.
+It is short and practical. About 38 minutes of video, almost all of it in a terminal, and about nine hours of hands-on labs. You don't build a new app from an empty folder. You work on an existing project with tests, legacy code, a signed-off price list and problems nobody has found, because that is what most engineering work is.
 
 Every graded lab works on the free Copilot plan, in Copilot CLI or in agent mode in VS Code. Each lesson says where the same thing is in the editor.
 

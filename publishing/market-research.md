@@ -51,7 +51,7 @@ hooks or the cloud agent.
 
 ## This course
 
-**GitHub Copilot for Engineers: Verify, Don't Vibe.** About 50 minutes of
+**GitHub Copilot for Engineers: Verify, Don't Vibe.** About 38 minutes of
 video, seventeen graded labs, free.
 
 | | Most courses | This course |
@@ -63,7 +63,7 @@ video, seventeen graded labs, free.
 | On screen | The instructor's editor | The terminal: real commands, real output, recorded Copilot runs kept in the repository |
 | Plan needed | Often Pro | Copilot Free for every graded lab |
 | Updates | "Updated 2026" in the title | Every 15 days: facts checked by a script, a "what changed" lecture re-recorded, dated |
-| Length | 4 to 20 hours | About 50 minutes of video, about 9 hours of labs |
+| Length | 4 to 20 hours | About 38 minutes of video, about 9 hours of labs |
 | Price | $10 to $60 | Free |
 
 It is the sibling of "Claude Code for Engineers: Verify, Don't Vibe": the

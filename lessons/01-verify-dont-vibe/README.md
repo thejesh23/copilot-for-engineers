@@ -35,7 +35,7 @@ where the same thing is.
    PASS or "not yet". It runs cases that are not in the lab folder, the way CI
    or a reviewer would.
 
-The labs are the course. About 45 minutes of video; about nine hours of labs.
+The labs are the course. About 38 minutes of video; about nine hours of labs.
 
 ## What you need
 
