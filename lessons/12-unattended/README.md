@@ -18,14 +18,16 @@ copilot -p "Add a one-line docstring to every public function in waybill/ that h
 |---|---|
 | `-p "…"` | The whole task, with the check to run and where to stop. Nobody will say "now run the tests" |
 | `--no-ask-user` | It may not pause to ask a question. It decides, or it stops |
-| `--allow-tool='write, shell(uv:*)'` | Exactly the tools the job needs. In a `-p` run a request that no rule allows is **denied**: there is nobody to ask |
-| `--deny-tool='shell(git push)'` | It never publishes, tonight or after someone edits the command |
+| `--allow-tool='write, shell(uv:*)'` | File edits, and commands that start with `uv`. That is narrow, not harmless: `uv run` can run any program. In a `-p` run a request that no rule allows is **denied**: there is nobody to ask |
+| `--deny-tool='shell(git push)'` | A `git push` command is refused, tonight and after someone widens the allow list. A deny rule matches the command, not what a script does |
 | `--max-ai-credits=30` | A run going in circles stops near here. 30 is the smallest value; it is a soft cap |
 | `--share=overnight-run.md` | The whole session as a file, for the morning |
 
-Two more for stricter jobs: `--available-tools='bash,edit,view,grep,glob'`
-removes every other tool from the model's sight, and `--sandbox` runs the
-session's shell commands inside the operating-system sandbox.
+Two more for stricter jobs: `--available-tools` followed by a list of tool
+names makes those the only tools the model can see (the list has to include
+the edit tool your model uses, `apply_patch` or `edit` and `create`: Lesson
+07), and `--sandbox` runs the session's shell commands inside the
+operating-system sandbox.
 
 `--allow-all` and `--yolo` are not on this list. Unattended is exactly when
 blanket approval costs the most.

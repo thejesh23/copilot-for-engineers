@@ -2,7 +2,7 @@
 
 **Time:** 3 minute video · 35 minute lab
 **Lab:** `uv run tools/lab.py start 15`
-**Plan:** review on pull requests needs a paid plan. `/review` in the CLI and "review selection" in VS Code do not.
+**Plan:** review on pull requests is not in Copilot Free; Copilot Student and the paid plans have it. `/review` in the CLI and "review selection" in VS Code are in every plan.
 
 Copilot can review a change in under a minute. It reads every line, it does
 not get tired at file thirty, and it knows nothing about your project except
@@ -13,8 +13,8 @@ what is written down. All three matter.
 | Where | How | Plan |
 |---|---|---|
 | Copilot CLI | `/review` in a session: a review agent reads your changes. `/security-review` looks for vulnerabilities | Every plan |
-| VS Code | Select code, right-click, **Review**. Or Source Control, **Code Review - Uncommitted Changes** | Selection: every plan. Uncommitted changes: paid |
-| A pull request on GitHub | Request a review from **Copilot** under Reviewers, or `gh pr edit 2 --add-reviewer @copilot` | Paid |
+| VS Code | Select code, right-click, **Review**. Or Source Control, **Code Review - Uncommitted Changes** | Selection: every plan. Uncommitted changes: not Copilot Free |
+| A pull request on GitHub | Request a review from **Copilot** under Reviewers, or `gh pr edit 2 --add-reviewer "@copilot"` | Not Copilot Free |
 
 Review before the pull request, not only on it: `/review` on your own change
 costs a teammate nothing.

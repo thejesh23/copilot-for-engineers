@@ -48,17 +48,19 @@ in:
 }
 ```
 
-- `.mcp.json` is for this checkout; `.github/mcp.json` is the one you commit
-  to share. `~/.copilot/mcp-config.json` is yours everywhere.
-- Project servers load only in a folder you trusted. A `-p` run needs
-  `--trust-folder`.
+- `.mcp.json` and `.github/mcp.json` are both project files, read from the
+  folder you start in up to the repository root. Where a folder has both,
+  `.github/mcp.json` is ignored. `~/.copilot/mcp-config.json` is yours
+  everywhere.
+- Project servers load only in a folder you trusted. A `-p` run in a folder
+  you have not trusted skips them; `--trust-folder` trusts it for that run.
 - Copilot asks before it calls an MCP tool, like any other. To allow one:
   `--allow-tool='carrier(fuel_surcharge)'`.
 - `copilot mcp list`, and `/mcp` in a session, show what is connected.
 
 [`recordings/lab18-mcp-tool.txt`](../../recordings/lab18-mcp-tool.txt): the
 same question with the server connected. One tool call, by name, and the
-answer: 13.75%. Five seconds, and nothing else was read.
+answer: 13.75%. Nine seconds, and nothing else was read.
 
 **Review a server before you connect it.** It is a program running as you:
 it can read your files and reach the network. Read the lab's server; for a
@@ -88,7 +90,7 @@ jobs:
       - env:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_TOKEN }}
         run: |
-          copilot -p "Summarise this week's commits from git log in at most ten bullet points. Write them to summary.md." --no-ask-user --allow-tool='shell(git log), write(summary.md)'
+          copilot -p "Summarise this week's commits from git log in at most ten bullet points. Write them to summary.md." --no-ask-user --allow-tool='shell(git log), write(summary.md)' --max-ai-credits=30
           cat summary.md >> "$GITHUB_STEP_SUMMARY"
 ```
 
@@ -99,17 +101,24 @@ Read it as a reviewer:
 | `on:` | Who can start this? `schedule` and `workflow_dispatch`: you. `pull_request_target`, `issues`, `issue_comment`: anyone who can write text on your repository, and that text reaches your agent (Lesson 13) |
 | `permissions:` | What can the job's token do? `contents: read`. Without the block, it may get the repository default, which can be write |
 | `COPILOT_GITHUB_TOKEN` | Where does it come from? A secret: a fine-grained token with the "Copilot Requests" permission. Never text in the file. In an organization's repository the built-in `GITHUB_TOKEN` can be used instead, if the owner allows it |
-| `--no-ask-user`, `--allow-tool=…` | Lesson 12: nobody is there, so exactly the tools the job needs |
+| `--no-ask-user`, `--allow-tool=…`, `--max-ai-credits` | Lesson 12: nobody is there, so the two things the job needs and nothing else, and a limit on what a run in circles can spend |
 
 GitHub's own advice for automation is to prefer its Agentic Workflows, which
 wrap these guardrails. The reading above applies to either.
 
 ## In VS Code
 
-VS Code reads MCP servers from `.vscode/mcp.json`, whose top-level key is
-`servers`, not `mcpServers`. Copilot CLI does not read that file. If your
-team uses both, keep both files, or use `.github/mcp.json` for the CLI and
-the cloud agent.
+Each place has its own MCP configuration:
+
+- **Copilot CLI:** `.mcp.json` (or `.github/mcp.json`), as above.
+- **VS Code:** its documentation now names the same workspace-root
+  `.mcp.json`, with `mcpServers`, as the file to use for Copilot sessions.
+  The older `.vscode/mcp.json`, whose top-level key is `servers`, belongs to
+  an editor-managed format VS Code calls deprecated. Copilot CLI does not
+  read that file.
+- **The cloud agent and Copilot code review:** neither file. Their servers
+  are set by a repository administrator on GitHub, in the repository's
+  Settings, under Copilot, MCP servers.
 
 ## Your turn
 

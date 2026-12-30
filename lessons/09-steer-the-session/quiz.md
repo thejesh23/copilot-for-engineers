@@ -4,8 +4,8 @@
 
 <details><summary>Answer</summary>
 
-It is treated as steering and taken into the current task. `Ctrl+Enter`
-queues it for the next turn instead.
+It is treated as steering and taken into the current task. `Ctrl+Q` (or
+`Ctrl+Enter`) queues it instead, to run when the current task finishes.
 </details>
 
 **2. What does `/rewind` restore, and what is the catch?**

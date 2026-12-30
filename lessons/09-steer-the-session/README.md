@@ -1,4 +1,4 @@
-# Lesson 09: Steer the session: plan, Esc, rewind, and a refactor that changes nothing
+# Lesson 09: Steer the session: Esc, rewind, and a refactor that changes nothing
 
 **Time:** 3 minute video · 45 minute lab
 **Lab:** `uv run tools/lab.py start 09`
@@ -12,7 +12,7 @@ refactor, where the only correct amount of change in behaviour is none.
 | You want to | Do this |
 |---|---|
 | Redirect it while it works | Type and press Enter. A prompt sent while Copilot is working is steering: it is taken into the current task |
-| Say what to do after this | `Ctrl+Enter` queues the prompt for the next turn |
+| Say what to do after this | `Ctrl+Q` (or `Ctrl+Enter`) queues the prompt: it runs when the current task finishes |
 | Refuse one action, with a reason | At a permission prompt: "No, and tell Copilot what to do differently" |
 | Stop it | `Esc` twice, or `Ctrl+C` once |
 | Go back | `Esc` twice when it is idle, or `/rewind` (`/undo`): pick an earlier prompt, and restore the conversation only, or the conversation and the files |

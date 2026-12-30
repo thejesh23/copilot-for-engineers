@@ -35,7 +35,7 @@ A teammate's change is in this branch: `waybill/discount.py` and
 (`git mv` it somewhere, or rename it), start a new session, and run the same
 `/review`. Which finding disappears? Put the file back.
 
-**On a paid plan:** push the teammate's change as a pull request in your own
+**If your plan has pull request reviews:** push the teammate's change as a pull request in your own
 copy of Waybill (Lesson 14's exercise) and run
 `gh pr edit NUMBER --add-reviewer "@copilot"` (keep the quotes: PowerShell
 reads a bare `@name` as something else). Compare its comments with A and B.

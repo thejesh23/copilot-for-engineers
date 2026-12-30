@@ -11,7 +11,8 @@ itself.
 1. **Review it yourself.** Ten minutes, before you ask anyone.
 2. **Ask Copilot for a review.** In a session here: `/review`. In VS Code:
    select the code, right-click, and ask Copilot to review the selection. On
-   a paid plan, on GitHub: request a review from Copilot on a pull request.
+   GitHub, if your plan has pull request reviews: request a review from
+   Copilot on a pull request.
 3. **Triage.** `review/COMMENTS.md` has six review comments on this change.
    Two are what Copilot code review wrote on the same change on GitHub; four
    came from people. For each, decide in `lab-15-triage.toml`: a real problem

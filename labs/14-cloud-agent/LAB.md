@@ -2,7 +2,7 @@
 
 The cloud agent works on GitHub, not on your machine. You assign it an issue;
 it works in its own environment and comes back with a draft pull request. It
-needs a paid Copilot plan. This lab does not: you prepare what the agent
+is not in Copilot Free. This lab needs no more than Free: you prepare what the agent
 needs, and you review a pull request the cloud agent really opened.
 
 **Part A: the issue is the prompt.** The depot wants `waybill manifest` to
@@ -26,5 +26,6 @@ To try its change: `git apply review/cloud-agent-pr.diff`, and
 `git apply -R review/cloud-agent-pr.diff` to undo it. To try only its test on
 today's code: `git apply review/cloud-agent-pr-tests-only.diff`.
 
-**Done when** the check passes. On a paid plan, do it for real afterwards:
+**Done when** the check passes. If your plan has the cloud agent, do it for
+real afterwards:
 the lesson shows how.

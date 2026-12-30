@@ -2,7 +2,7 @@
 
 **Time:** 3 minute video · 40 minute lab
 **Lab:** `uv run tools/lab.py start 14`
-**Plan:** the cloud agent needs a paid Copilot plan. The lab does not.
+**Plan:** the cloud agent is not in Copilot Free; Copilot Student and the paid plans have it. The lab needs no plan above Free.
 
 Everything so far ran on your machine, with you nearby. The cloud agent runs
 on GitHub. You assign it an issue; it starts a fresh machine, clones the
@@ -40,10 +40,10 @@ What you wrote for your terminal already applies.
 
 ## Start it
 
-Any of these, on a paid plan:
+Any of these, on a plan that has the cloud agent:
 
 ```bash
-gh issue edit 1 --add-assignee @copilot
+gh issue edit 1 --add-assignee "@copilot"
 ```
 
 ```bash
@@ -60,7 +60,7 @@ GitHub. Follow it with `gh agent-task list` and
 is the course's own run: the band-edge bug from Lab 05, written as an issue
 and assigned to Copilot. In about ten minutes it explored with a subagent,
 made a plan, wrote the regression tests, saw them fail, fixed one line, ran
-the suite, ran secret scanning and CodeQL on its own change, and opened a
+the suite, ran CodeQL on its own change, and opened a
 draft pull request: two files, 28 lines added, one removed.
 
 Then the lesson of the session:
@@ -70,8 +70,8 @@ $ gh pr checks 3
 no checks reported on the 'copilot/fix-price-band-charging' branch
 ```
 
-The repository's CI had not run. Workflows do not run on the agent's pull
-request until a person with write access approves them. "66 passed" was the
+The repository's CI had not run. By default, workflows do not run on the
+agent's pull request until a person with write access approves them. "66 passed" was the
 agent's own run, in its own machine. Nothing independent had confirmed it.
 
 So the course ran Lab 05's held-out check against the agent's branch. It
@@ -79,7 +79,8 @@ passed, six of six. The change was right. Now someone knew.
 
 ## What the agent cannot do
 
-- Push anywhere except its own `copilot/…` branch.
+- Push to more than one branch: a new `copilot/…` branch, or the pull
+  request's own branch when you mention it on an existing pull request.
 - Mark its pull request ready, approve it, or merge it.
 - Run your workflows without a person's approval (by default).
 - Count your approval of its work, if you are the one who asked for it:

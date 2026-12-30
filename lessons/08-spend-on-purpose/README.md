@@ -18,8 +18,9 @@ knowing what you gave up.
 | **Assisted** (`/permissions assisted`) | A model judges each request; safe ones run, the rest come to you. About 0.1 AI credit a judgement | A little oversight. The judge can be wrong, and is not a security boundary |
 | **Allow all** (`/allow-all`, `--allow-all`, `--yolo`) | No questions | Your oversight of each action |
 
-Deny rules and hooks hold in every mode. Before allow-all, limit what a
-command can reach: `/sandbox enable` runs Copilot's shell commands inside an
+Deny rules and hooks hold in every mode. So do an organization's rules, and
+a command that asks to run outside the sandbox always prompts. Before
+allow-all, limit what a command can reach: `/sandbox enable` runs Copilot's shell commands inside an
 operating-system sandbox.
 
 **The smallest change is usually the right one.** Tired of approving
@@ -80,9 +81,9 @@ Three habits keep it low:
 
 ## In VS Code
 
-The agents dropdown has Ask, Plan and Agent. Tool approvals are per command,
-with the same "allow in this workspace" choice. The model picker is in the
-chat input. Assisted permissions are available in VS Code too.
+The agents dropdown has Ask, Plan and Agent, and the model picker is in the
+chat input. Tool approvals are per command; read the choices your version
+offers before you pick the widest one.
 
 ## Your turn
 

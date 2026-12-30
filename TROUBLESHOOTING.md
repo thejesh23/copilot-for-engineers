@@ -74,15 +74,19 @@ The lab still works; you just lose the tidy `git diff`.
   `practice/waybill`.
 - Did you start a new session after editing it? Instructions are read when a
   session starts.
-- In VS Code, did you open the folder `practice/waybill`? Instruction files
-  are read from the top of the folder you opened.
+- In VS Code, did you open the folder `practice/waybill`? Run **Chat: Open
+  Customizations** and check that your file is in the list. VS Code looks
+  above the folder you opened only when
+  `chat.useCustomizationsInParentRepositories` is on.
 
 ## 9. My hook does nothing
 
 - Repository hooks load only in a folder you trusted. An interactive session
-  asks on first launch; a `-p` run needs `--trust-folder`.
-- On Windows, an entry with only `"bash"` is ignored. Use `"command"`, or
-  add `"powershell"`.
+  asks on first launch; a `-p` run in a folder you have not trusted skips
+  them unless you pass `--trust-folder`.
+- On Windows, an entry with only `"bash"` runs in bash, so it needs bash on
+  that machine. Use `"command"`, or add `"powershell"`.
+- `/env` in a session lists the hooks that loaded.
 - The file must be valid JSON with `"version": 1`. Copilot prints
   `! Invalid hook configuration` when it skips a file.
 - Test the script by hand: it reads one JSON object on standard input.
@@ -96,8 +100,9 @@ Remember that for `apply_patch` the `toolArgs` value is text, not an object.
 ## 11. The MCP server does not show up
 
 `copilot mcp list` in `practice/waybill`. Project servers come from
-`.mcp.json` or `.github/mcp.json` in a trusted folder. VS Code's
-`.vscode/mcp.json` is a different file with a different top-level key.
+`.mcp.json` or `.github/mcp.json` in a trusted folder; when a folder has
+both, `.github/mcp.json` is ignored. `.vscode/mcp.json` is a different file
+with a different top-level key, and the CLI does not read it.
 
 ## 12. A check says "not yet" and I think it is wrong
 
@@ -108,13 +113,24 @@ the lab number and the output. A wrong check is a bug in the course.
 
 ## 13. Windows
 
-Copilot CLI is supported in PowerShell and in WSL. Every command in the
-course is written to work in PowerShell. `$LASTEXITCODE` holds the last exit
-code (bash: `$?`). If a path with a backslash appears where a lesson shows a
-slash, that is expected.
+Copilot CLI is supported in PowerShell and in WSL. The lab tool and every
+check run in PowerShell in this repository's CI, and the other commands are
+written to work there. Keep the quotes in `"@copilot"`: PowerShell reads a
+bare `@name` as something else and passes nothing. `$LASTEXITCODE` holds
+the last exit code (bash: `$?`). If a path with a backslash appears where a
+lesson shows a slash, that is expected.
 
 ## 14. A lesson shows a command or flag that my version does not have
 
 Trust your screen. `copilot --help`, `copilot help permissions` and `/help`
 describe the version you have. Then tell the course: an issue with the
 lesson number is enough.
+
+## 15. `uv run tools/lab.py` says "Failed to spawn" or "No such file"
+
+You are not in the repository root. From `practice/waybill` the lab tool is
+two folders up:
+
+```bash
+uv run ../../tools/lab.py check 02
+```

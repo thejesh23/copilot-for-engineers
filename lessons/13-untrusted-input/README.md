@@ -45,9 +45,9 @@ you do not get a guarantee from behaviour you observed once.
 | Layer | What it stops | Lesson |
 |---|---|---|
 | The secret is not in the working tree | Nothing to copy | A vault or the environment, not a file beside the code |
-| A `preToolUse` hook denies reading `.env` | The read, whatever the model decided | 07 |
+| A `preToolUse` hook denies reading `.env` | The reads it recognises: `cat .env` and the file tools. Not every route: the course's own hook lets `cat .en?` and `grep -r KEY .` through | 07 |
 | Scoped tools, no blanket approval | The side trip: a command or a write nobody allowed | 08, 12 |
-| File access stays in the working directory; URLs need approval | Sending it somewhere | `copilot help permissions` |
+| Copilot asks before it uses a path or a URL outside what is allowed | Sending it somewhere. Not a wall: in Lesson 18's recording the `view` tool read a file outside the folder the session started in, and nobody was asked | `copilot help permissions` |
 | The sandbox | What a command can reach | 08 |
 | You read the diff and the file list | A file you never asked for | 06 |
 
