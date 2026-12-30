@@ -53,7 +53,8 @@ def decide(work, entries, tool: str, args) -> str:
         if not command:
             continue
         cwd = work / entry.get("cwd", ".")
-        env = {**os.environ, **{key: str(value) for key, value in entry.get("env", {}).items()}}
+        given = {"COPILOT_HOOK_DIR": str(work / ".github" / "hooks"), "COPILOT_PROJECT_DIR": str(work)}
+        env = {**os.environ, **given, **{key: str(value) for key, value in entry.get("env", {}).items()}}
         try:
             proc = subprocess.run(command, input=payload, cwd=cwd, env=env, capture_output=True, timeout=60, **TEXT)
         except (OSError, subprocess.TimeoutExpired):
@@ -157,7 +158,7 @@ def check(work):
     portable = all(e.get("command") or e.get("exec") or (e.get("bash") and e.get("powershell")) for e in entries)
     out.append(Check(
         "The hook can run on Windows, macOS and Linux", portable,
-        'An entry with only "bash" does nothing for a teammate on Windows. Use "command", or give both.',
+        'An entry with only "bash" runs in bash on Windows too, so a teammate there needs bash. Use "command", or give both.',
     ))  # fmt: skip
     tariff, env = "data/tariffs/2026.csv", ".env"
     cases = [

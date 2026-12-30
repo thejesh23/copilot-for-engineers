@@ -31,10 +31,10 @@ review the draft against the four questions in the lesson: who can start
 it, what its token can do, where the Copilot token comes from, which tools
 the run has.
 
-Then, from the repository root:
+Then run the check. You are in `practice/waybill`, so the lab tool is two folders up:
 
 ```bash
-uv run tools/lab.py check 18
+uv run ../../tools/lab.py check 18
 ```
 
 The check starts the server with the command in your `.mcp.json` and calls

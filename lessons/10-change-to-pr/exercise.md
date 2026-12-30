@@ -8,8 +8,8 @@ uv run tools/lab.py start 10
 cd practice/waybill
 ```
 
-The change is your fix from Lab 05 (`git diff main lab-05 -- practice/waybill`
-shows it, if you committed there). The bug report was issue #27.
+The change is your fix from Lab 05 (`git diff main lab-05 -- .` shows it
+from here, if you committed there). The bug report was issue #27.
 
 1. Ask Copilot to draft a pull request description into `lab-10-pr.md`: a
    title on the first line, then the body. Give it the diff and the issue.
@@ -18,10 +18,10 @@ shows it, if you committed there). The bug report was issue #27.
    - Is every claim one you checked? Run the tests and write the real number.
    - Cut every word that a reviewer would skip.
    - One line on how AI was used.
-3. Run the check from the repository root:
+3. Run the check. You are in `practice/waybill`, so the lab tool is two folders up:
 
    ```bash
-   uv run tools/lab.py check 10
+   uv run ../../tools/lab.py check 10
    ```
 
 The check looks for the four things, a sensible length, and a short list of

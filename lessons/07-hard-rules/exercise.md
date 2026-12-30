@@ -22,11 +22,12 @@ cd practice/waybill
    ```
 
    (Use your script's name. In PowerShell, the same line works.)
-3. Run the check from the repository root. It sends ten tool calls, from
-   both kinds of model, and reads the decisions:
+3. Run the check. It sends ten tool calls, from both kinds of model, and
+   reads the decisions. You are in `practice/waybill`, so the lab tool is
+   two folders up:
 
    ```bash
-   uv run tools/lab.py check 07
+   uv run ../../tools/lab.py check 07
    ```
 
 ## Part B: the deny rule

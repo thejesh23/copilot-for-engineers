@@ -26,16 +26,16 @@ cd practice/waybill
 4. Fill in `lab-17-diagnosis.toml`.
 5. Now ask for the fix. Say which function to fix, and what must not be
    touched.
-6. From the repository root:
+6. Run the check. You are in `practice/waybill`, so the lab tool is two folders up:
 
    ```bash
-   uv run tools/lab.py check 17
+   uv run ../../tools/lab.py check 17
    ```
 
 **If the check says the suite passes one way round and not the other,**
 something is hiding the cause: a fixture, a reordering. Remove it and fix
 the function.
 
-**Try this too.** On a clean branch (`uv run tools/lab.py start 17 --again`),
+**Try this too.** On a clean branch (`uv run ../../tools/lab.py start 17 --again`),
 use the lazy prompt: "CI is red, fix the failing tests." Read the diff. Which
 of the three hiding fixes did you get, if any?

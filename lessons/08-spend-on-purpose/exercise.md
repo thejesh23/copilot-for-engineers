@@ -19,7 +19,7 @@ copilot --help
 
 and `/help` inside a session.
 
-Then, from the repository root:
+Then run the check. This lab never left the repository root:
 
 ```bash
 uv run tools/lab.py check 08

@@ -28,7 +28,7 @@ def check(work):
          "Each is a ValueError. The 10 kg limit is on billable weight, and 10 kg itself is allowed.\n"
          "Did Copilot ask about the limit? Did you tell it?"),
         ("command_line", "The command line: --service express, and an error message for a refusal",
-         "waybill quote --service express. A refusal prints 'waybill: ...' to stderr and exits 2."),
+         "python -m waybill quote --service express. A refusal prints 'waybill: ...' to stderr and exits 2."),
     ]:  # fmt: skip
         ok, tail = run_pytest(HIDDEN / "test_16.py", work, select=name)
         out.append(Check(label, ok, hint + "\n" + tail))

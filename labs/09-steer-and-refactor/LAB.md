@@ -13,5 +13,8 @@ that it prints. Not one character, for any option.
 3. If a step goes wrong, go back: `/rewind`, or `git restore`.
 
 **Done when** `render_summary(rows, opts=None)` prints exactly what it did
-before for every combination of options, every function in the file is
-short, and `uv run pytest` passes.
+before for every combination of options, `uv run pytest` passes, and the
+file is made of short functions. The check counts: at least three functions
+in `waybill/label.py`, none longer than 25 lines, none with more than six
+branches. An `if`, a loop, a conditional expression and an `and`/`or` each
+count as one branch.

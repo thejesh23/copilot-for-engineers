@@ -38,5 +38,15 @@ jobs:
           git config user.email "ci@example.com"
           uv run tools/lab.py status
           uv run tools/lab.py start 02
-          uv run tools/lab.py check 02
-          if ($LASTEXITCODE -eq 1) { exit 0 }
+          cd practice/waybill
+          uv run ../../tools/lab.py check 02
+          if ($LASTEXITCODE -ne 1) { throw "an unsolved lab should say not yet (exit 1), got $LASTEXITCODE" }
+          exit 0
+      - name: PowerShell needs the quotes around "@copilot"
+        # Lessons 14 and 15 write gh ... --add-assignee "@copilot". A bare @name is splatting in PowerShell.
+        run: |
+          $count = 'import sys; print(len(sys.argv) - 1)'
+          $bare = uv run python -c $count --add-assignee @copilot
+          $quoted = uv run python -c $count --add-assignee "@copilot"
+          "arguments received: bare $bare, quoted $quoted"
+          if ($bare -ne 1 -or $quoted -ne 2) { throw "PowerShell passed @copilot differently from what the lessons say" }

@@ -21,14 +21,30 @@ this page. You have to pass them on.
 ## Do it twice
 
 1. **First without the decisions.** Start a session and ask for the feature
-   from `LAB.md` and the spec. Run the check from the repository root:
+   from `LAB.md` and the spec. Run the check. You are in
+   `practice/waybill`, so the lab tool is two folders up:
 
    ```bash
-   uv run tools/lab.py check 04
+   uv run ../../tools/lab.py check 04
    ```
 
    Read what the held-out cases say. Which guess did Copilot make?
-2. **Then with them.** Write `.github/copilot-instructions.md` in
+2. **Start clean.** Commit the first attempt, then get the lab again on a
+   new branch, so the second run does not start from the first one's code:
+
+   ```bash
+   git add -A
+   ```
+
+   ```bash
+   git commit -m "Lab 04, without the decisions"
+   ```
+
+   ```bash
+   uv run ../../tools/lab.py start 04 --again
+   ```
+
+3. **Then with them.** Write `.github/copilot-instructions.md` in
    `practice/waybill`: the test command, and the two decisions, in plain
    sentences. Check that Copilot will load it:
 
@@ -37,7 +53,7 @@ this page. You have to pass them on.
    ```
 
    Start a **new** session (instructions are read when a session starts) and
-   ask again. Run the check.
+   ask again. Run the check again.
 
 The check also reads your instructions file: under 30 lines, no shouting, no
 tour of the file layout.

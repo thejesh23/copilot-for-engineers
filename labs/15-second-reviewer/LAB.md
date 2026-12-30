@@ -16,7 +16,8 @@ itself.
    Two are what Copilot code review wrote on the same change on GitHub; four
    came from people. For each, decide in `lab-15-triage.toml`: a real problem
    to fix before merging, a nit, or a mistaken comment. Check a reviewer's
-   numbers before you repeat them.
+   numbers before you repeat them: the last two answers in that file are
+   numbers you work out by running the code.
 4. **Fix what is real**, in `waybill/discount.py`, with tests that would have
    caught it.
 

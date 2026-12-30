@@ -27,10 +27,10 @@ cd practice/waybill
 4. **Use the controls once, on purpose.** Let Copilot make a step, then press
    `Esc` twice while it is idle and rewind that turn with its files. Check
    with `git status` that the files are back.
-5. Run the check from the repository root:
+5. Run the check. You are in `practice/waybill`, so the lab tool is two folders up:
 
    ```bash
-   uv run tools/lab.py check 09
+   uv run ../../tools/lab.py check 09
    ```
 
 **If the check says some input prints differently,** your golden tests
