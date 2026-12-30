@@ -1,6 +1,6 @@
 # Lesson 05: Give Copilot a check to run
 
-**Time:** 2 minute video · 30 minute lab
+**Time:** 1 minute video · 30 minute lab
 **Lab:** `uv run tools/lab.py start 05`
 
 The second reason a session goes wrong: Copilot had no check to run.

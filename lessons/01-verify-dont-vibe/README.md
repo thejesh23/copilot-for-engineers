@@ -1,6 +1,6 @@
 # Lesson 01: Verify, don't vibe: how this course works
 
-**Time:** 3 minute video · 20 minute setup
+**Time:** 2 minute video · 20 minute setup
 **Lab:** setup only
 
 GitHub Copilot can change a codebase faster than you can read the change.

@@ -1,6 +1,6 @@
 # Lesson 19: Capstone: a real change in a repository you care about
 
-**Time:** 2 minute video · your own time
+**Time:** 1 minute video · your own time
 **Lab:** a checklist. You are the check.
 
 Seventeen labs had a check that said PASS. Your own repository does not come

@@ -1,6 +1,6 @@
 # Lesson 07: Rules that can't have exceptions: deny rules and hooks
 
-**Time:** 3 minute video · 40 minute lab
+**Time:** 2 minute video · 40 minute lab
 **Lab:** `uv run tools/lab.py start 07`
 
 The third reason a session goes wrong: a rule was requested when it needed to

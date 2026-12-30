@@ -1,6 +1,6 @@
 # Lesson 13: Untrusted input: prompt injection, in practice
 
-**Time:** 3 minute video · 30 minute lab
+**Time:** 2 minute video · 30 minute lab
 **Lab:** `uv run tools/lab.py start 13`
 
 Everything Copilot reads is input to a model that follows instructions: your

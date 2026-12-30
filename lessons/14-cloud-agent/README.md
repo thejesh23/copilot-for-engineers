@@ -1,6 +1,6 @@
 # Lesson 14: Hand an issue to the cloud agent
 
-**Time:** 3 minute video · 40 minute lab
+**Time:** 2 minute video · 40 minute lab
 **Lab:** `uv run tools/lab.py start 14`
 **Plan:** the cloud agent is not in Copilot Free; Copilot Student and the paid plans have it. The lab needs no plan above Free.
 

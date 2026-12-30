@@ -1,6 +1,6 @@
 # Lesson 12: Let it run without you
 
-**Time:** 3 minute video · 30 minute lab
+**Time:** 2 minute video · 30 minute lab
 **Lab:** `uv run tools/lab.py start 12`
 
 Some work does not need you watching: docstrings on forty functions, a

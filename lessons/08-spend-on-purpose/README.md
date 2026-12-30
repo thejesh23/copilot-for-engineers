@@ -1,6 +1,6 @@
 # Lesson 08: Change a default, on purpose: permissions, models and AI credits
 
-**Time:** 3 minute video · 15 minute lab
+**Time:** 2 minute video · 15 minute lab
 **Lab:** `uv run tools/lab.py start 08`
 
 The fourth reason a session goes wrong: a default cost more than the task was
