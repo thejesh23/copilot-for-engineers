@@ -61,7 +61,7 @@ Copilot CLI or in VS Code agent mode.
 
 | # | Lesson | Lab |
 |---|---|---|
-| 09 | [Steer the session: plan, Esc, rewind, and a refactor that changes nothing](lessons/09-steer-the-session/) | 09: refactor a legacy function; output compared on 15,124 inputs |
+| 09 | [Steer the session: Esc, rewind, and a refactor that changes nothing](lessons/09-steer-the-session/) | 09: refactor a legacy function; output compared on 15,124 inputs |
 | 10 | [From a change to a pull request](lessons/10-change-to-pr/) | 10: a description every sentence of which can be checked |
 | 11 | [Skills and custom agents: when each earns its place](lessons/11-extend/) | 11: one skill, one read-only reviewer |
 
