@@ -117,7 +117,7 @@ code:
   the new minimum.
 ```
 
-> Start it by name. Dash dash agent, reviewer. And give it a change to
+> Start it by name. {--agent reviewer|Dash dash agent, reviewer}. And give it a change to
 > review.
 
 > It reads, it searches, and it reports. A file. A line. A reason. It

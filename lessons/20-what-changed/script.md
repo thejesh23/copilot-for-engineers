@@ -85,5 +85,5 @@ $ copilot update
 > Check your own version. If it is newer than this lesson, some screens will
 > differ. Your screen is right.
 
-> Update when you like. Inside a session, slash changelog says what each
+> Update when you like. Inside a session, {/changelog|slash changelog} says what each
 > version changed. Thank you for taking this course. Verify. Don't vibe.
