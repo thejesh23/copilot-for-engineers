@@ -96,7 +96,7 @@ error: Invalid value for --max-ai-credits: "15". Use at least 30 AI credits.
 ## Scene 6: What it costs
 visual: terminal
 file: recordings/lab08-the-bill.txt
-focus: 1-4 | 5-8
+focus: 1-4 | 5-9
 code:
 ```
 $ copilot -p "What does waybill/money.py do? Answer in one sentence." --model=gpt-6-luna
