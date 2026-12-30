@@ -1,0 +1,44 @@
+# Recorded with GitHub Copilot CLI 1.0.126 on 2026-12-30
+# Command: the two lines that start with $, typed in practice/waybill. The same question twice:
+# first on a named light model, then with the model left to the automatic choice (a paid plan).
+# Run with an empty configuration directory (COPILOT_HOME). This is what each -p run printed, not
+# the JSON transcript most recordings are made from. Nothing is reworded.
+
+$ copilot -p "What does waybill/money.py do? Answer in one sentence." --model=gpt-6-luna
+ PY Read money.py Path does not exist
+
+ ✗ Search  Permission denied because no interactive user response was available. Retry in an interac
+   Approval check
+     └ ✗ Denied, no one to approve read path
+       (<repo>)
+   Permission denied because no interactive user response was available. Retry in an interactive
+   session so the user can approve it, or try an alternative that does not require this permission.
+
+ $ Shell Locate money.py 14 lines…
+   pwd && ls -la && find . -name money.py -print
+
+ PY Read waybill/money.py 23 lines read
+
+`waybill/money.py` formats and parses monetary amounts as integer cents and calculates percentage shares in basis points with half-up rounding.
+
+
+
+Changes    +0 -0
+AI Credits 0.16 (10s)
+Tokens     ↑ 78.2k (72.6k cached, 5.6k written) • ↓ 265 (60 reasoning)
+Resume     copilot --resume=f45fcd6b-f98f-463c-b732-789b48356679
+
+$ copilot -p "What does waybill/money.py do? Answer in one sentence."
+ $ Shell Read money.py 1 line…
+   cat money.py 2>/dev/null || find . -name money.py | head
+
+ PY Read waybill/money.py 23 lines read
+
+`waybill/money.py` handles money as integer cents: it formats cents as decimal strings (`format_cents`), parses strings with at most two decimals back into cents (`parse_cents`), and computes basis-point percentages of an amount, rounded half up (`percent`).
+
+
+
+Changes    +0 -0
+AI Credits 7.64 (4s)
+Tokens     ↑ 81.0k (53.6k cached, 27.4k written) • ↓ 268
+Resume     copilot --resume=5476fa3d-485e-4d56-a634-4d31495c6a67

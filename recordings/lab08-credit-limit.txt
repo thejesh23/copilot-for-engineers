@@ -1,0 +1,7 @@
+# Recorded with GitHub Copilot CLI 1.0.126 on 2026-12-30
+# Command: the line that starts with $, typed in practice/waybill.
+# This is what the command printed, not the JSON transcript most recordings are made from.
+# It ended with exit code 1, and used no AI credits: Copilot never started. Nothing is reworded.
+
+$ copilot -p "Add docstrings" --max-ai-credits=15
+error: Invalid value for --max-ai-credits: "15". Use at least 30 AI credits.

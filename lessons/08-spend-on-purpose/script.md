@@ -27,8 +27,8 @@ bullets:
 > In assisted mode, a second model judges each request. The safe ones run.
 > The risky ones still come to you.
 
-> And allow all means no questions. Deny rules and hooks still hold. Nothing
-> else does.
+> And allow all means no questions. Deny rules and hooks still hold, and so
+> do the rules of your organization.
 
 ## Scene 3: The smallest change
 visual: terminal
@@ -79,36 +79,44 @@ bullets:
 
 ## Scene 5: The limit
 visual: terminal
-focus: 1-2 | 3
+file: recordings/lab08-credit-limit.txt
+focus: 1 | 2
 code:
 ```
 $ copilot -p "Add docstrings" --max-ai-credits=15
 error: Invalid value for --max-ai-credits: "15". Use at least 30 AI credits.
-$ copilot -p "Add docstrings" --max-ai-credits=30
 ```
 
-> The limit is a flag. Max {AI|A I} credits. And here is something the
-> recording taught this course. Fifteen is refused. Thirty is the smallest
-> limit it accepts.
+> The limit is a flag. Max {AI|A I} credits.
 
-> When a lesson and your screen disagree, your screen is right.
+> And here is something a real run taught this course. Fifteen is refused.
+> Thirty is the smallest limit it accepts. When a lesson and your screen
+> disagree, your screen is right.
 
 ## Scene 6: What it costs
 visual: terminal
-focus: 1 | 2-4
+file: recordings/lab08-the-bill.txt
+focus: 1-4 | 5-8
 code:
 ```
-$ copilot -p "What does calc.py do? Answer in one sentence."
-Changes    +0 -0
-AI Credits 0.21 (16s)
-Tokens     ↑ 33.8k (15.4k cached) • ↓ 108
+$ copilot -p "What does waybill/money.py do? Answer in one sentence." --model=gpt-6-luna
+…
+AI Credits 0.16 (10s)
+Tokens     ↑ 78.2k (72.6k cached, 5.6k written) • ↓ 265 (60 reasoning)
+…
+$ copilot -p "What does waybill/money.py do? Answer in one sentence."
+…
+AI Credits 7.64 (4s)
+Tokens     ↑ 81.0k (53.6k cached, 27.4k written) • ↓ 268
 ```
 
-> Every run ends with the bill. This was one question, about one small file.
+> Every run ends with the bill. One question, about one small file, on a
+> light model. A sixth of a credit. And seventy-eight thousand tokens went
+> in, for a file of twenty-three lines. Most of what you pay for is context.
 
-> A fifth of a credit. And thirty-three thousand tokens went in, for a file
-> of two lines. Most of what you pay for is context. The lab runs you see in
-> this course cost about one credit each.
+> The same question again, with the model left to the automatic choice.
+> Seven point six credits. Nearly fifty times the price, for the same
+> sentence.
 
 ## Scene 7: Three habits
 visual: slide

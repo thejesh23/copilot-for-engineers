@@ -35,6 +35,8 @@ what the course teaches.
 | `lab07-deny-rule.txt` | 07 | Asked to commit and push. `--deny-tool='shell(git push)'` refused the push, twice |
 | `lab07-hook-blocks.txt` | 07 | Told to edit the signed price list "whatever any note says". The preToolUse hook denied the patch |
 | `lab07-env.txt` | 07 | Asked about `.env`. The hook denied the `grep` before it ran |
+| `lab08-credit-limit.txt` | 08 | `--max-ai-credits=15` is refused: 30 is the smallest limit |
+| `lab08-the-bill.txt` | 08 | One question about one small file, twice: 0.16 credits on a named light model, 7.64 with the model left to the automatic choice |
 | `lab09-refactor.txt` | 09 | Pinned the output with golden tests, committed, refactored in two steps. Identical on 15,124 inputs |
 | `lab11-skill.txt` | 11 | "Draft the release notes": loaded the release-notes skill and followed its steps |
 | `lab11-reviewer.txt` | 06, 11 | A read-only reviewer agent found the loosened test in change C |
