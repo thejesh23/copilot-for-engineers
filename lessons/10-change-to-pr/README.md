@@ -36,7 +36,8 @@ Many projects now ask. Some refuse AI-assisted changes entirely; read
 `CONTRIBUTING.md` before you open the pull request. One honest line is
 enough: what the tool did, and what you checked yourself.
 
-Copilot also signs its own work. When it commits, it adds a trailer:
+Copilot also signs its own work. When it commits, it adds a trailer, unless
+the `includeCoAuthoredBy` setting has been turned off:
 
 ```text
 Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>

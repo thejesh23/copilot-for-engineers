@@ -47,7 +47,7 @@ yourself, a repository whose `CONTRIBUTING.md` refuses AI-assisted changes.
 - [ ] The pull request says what was wrong, what changed, how it was tested,
       and how AI was used.
 
-Thirteen boxes of the fifteen is a pass. The two you skipped are worth a
+All but two of the boxes is a pass. The two you skipped are worth a
 sentence in the pull request.
 
 ## What you built on the way

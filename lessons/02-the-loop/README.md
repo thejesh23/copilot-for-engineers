@@ -32,9 +32,11 @@ real run of this lab. The prompt was one sentence:
 Read LAB.md and do what it asks. When you are done, show me the test output as evidence.
 ```
 
-Every recording in this course was made the same way: `copilot -p` (one run,
-nobody answering prompts), an empty configuration directory, and a short list
-of allowed tools. Here: file edits, and commands that start with `uv`. So
+Every Copilot CLI recording in this course was made the same way:
+`copilot -p` (one run, nobody answering prompts), an empty configuration
+directory, and the flags printed in the file's header, usually a short list
+of allowed tools. (The two recordings from GitHub, the cloud agent's session
+and the pull request review, say in their headers how they were made.) Here: file edits, and commands that start with `uv`. So
 when a recording shows a tool being refused, that is those flags at work. In
 your own interactive session Copilot would have asked you.
 
