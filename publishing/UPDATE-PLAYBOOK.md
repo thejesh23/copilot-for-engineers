@@ -69,7 +69,13 @@ uv run python tools/udemy_package.py
   macOS Keychain item `azure-speech-key`. Render lessons one at a time.
 - Read `build/<lesson>/narration-check.json`: every clip is transcribed back
   and compared. Scan every clip for a trailing silence under 0.08 s (a
-  clipped last word). Listen to any clip either check doubts.
+  clipped last word): `uv run tools/check_narration.py`. Listen to any clip
+  either check doubts.
+- `uv run tools/check_frames.py` looks through every frame for the plain
+  white block headless Chrome sometimes paints into a screenshot. The
+  renderer retakes such a frame; this is the second look.
+- The renderer refuses a terminal scene whose last `focus:` entry stops
+  before the last line: those lines would never appear.
 - **The instructor watches every changed lecture before upload.** The course
   says a person reviewed it. That has to stay true.
 
@@ -84,9 +90,15 @@ uv run python tools/udemy_package.py
 
 ## Recording, and what it costs
 
-Recordings use the instructor's Copilot plan. A lab run costs about one AI
-credit; the first edition's 26 recordings cost about 40 in all, the cloud
-agent session and the pull request review included. The cloud agent and code
+Recordings use the instructor's Copilot plan. The 24 lab recordings of the
+first edition cost 8.39 AI credits in all, between 0.06 and 0.95 each, on
+light models; each file's header has its cost, read from `totalNanoAiu` in
+the raw file (`premiumRequests` in the same file is a request count, not a
+cost). The model decides most of it: one question cost 0.16 credits on
+`gpt-6-luna` and 7.64 with the model left to the automatic choice, so name a
+light model when a recording does not need a heavy one. About 40 credits
+went on the first edition in all, failed runs, the cloud agent session and
+the pull request review included. The cloud agent and code
 review need a paid plan and a repository of their own: a private copy of
 `practice/waybill` (thejesh23/waybill-practice).
 
@@ -119,11 +131,18 @@ From the first two courses:
 ## The Udemy draft
 
 Course id **7470945**, created 2026-11-30 as a draft: 7 sections, 20
-lectures with videos (37.7 minutes), a resource link on each, the landing
+lectures with videos (38.5 minutes), a resource link on each, the landing
 page, image, topic (GitHub Copilot), Intermediate, Development > Software
 Engineering, price Free, both messages. Enrollment is Public (the default).
 **Not submitted.** Manage it at
 udemy.com/instructor/course/7470945/manage/curriculum.
+
+On 2026-12-30 the draft was brought to the second edition: the videos of
+lectures 01, 03, 04, 05, 08, 09, 12, 13, 14, 15, 16, 18 and 20 were
+replaced, the titles of lectures 09 and 20, four sentences of the
+description, one requirement and the welcome message were changed. Submit
+for Review is blocked until the instructor completes Udemy's identity
+verification (first shown 2026-12-02).
 
 | Lecture | Udemy id | Lecture | Udemy id |
 |---|---|---|---|
@@ -148,6 +167,22 @@ What building it taught, beyond the two earlier courses:
 - The landing page's description, objectives, requirements, audience, level
   and category go through `PATCH /api-2.0/courses/ID/`, one field a request.
   Topic, image and price are set on their pages.
+
+## Review before upload (learned on the first edition)
+
+The first edition was uploaded before anyone but its author had looked at
+it. Three independent reviewers then found two lectures with a white
+rectangle in the picture, narration about lines that never came on screen,
+statements that the CLI's own help contradicts, and exercises whose check
+command failed as written. So, before any first upload:
+
+- [ ] A reviewer that has not seen the course walks every lab from a new
+      clone, typing what the exercise says, where it says.
+- [ ] A reviewer compares every frame of every lecture with its narration.
+- [ ] A reviewer checks every statement about Copilot against `copilot help`
+      and the documentation, and adds what `course-facts.toml` lacks.
+- [ ] Each finding is verified before it is acted on. One "blocker" was
+      wrong: a run showed the opposite.
 
 ## First publication (once)
 
