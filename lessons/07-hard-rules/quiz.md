@@ -8,13 +8,13 @@ Copilot push?**
 No. Deny rules win over every allow, including `--allow-all` and `--yolo`.
 </details>
 
-**2. `--deny-tool='write(.env)'` is set. Copilot runs `cat .env`. What
+**2. `--deny-tool='read(.env)'` is set. Copilot runs `cat .env`. What
 happens, and why?**
 
 <details><summary>Answer</summary>
 
-The rule does not apply. A rule with a path covers the file tools; `cat` is a
-shell command. Stopping it takes a shell rule or a hook that reads the
+The rule does not apply. A rule with a path covers the built-in file tools;
+`cat` is a shell command. Stopping it takes a shell rule or a hook that reads the
 command.
 </details>
 
