@@ -23,7 +23,7 @@
    ```
 
 3. Install Copilot CLI with one of these three (npm works everywhere, the
-   second is for Windows, the third for macOS), start it, and sign in with
+   second is for Windows, the third for macOS and Linux), start it, and sign in with
    `/login`:
 
    ```bash

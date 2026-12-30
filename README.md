@@ -26,9 +26,11 @@ shows, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 You need git, [uv](https://docs.astral.sh/uv/), and GitHub Copilot: Copilot
 CLI, or VS Code with Copilot, or both. **Copilot Free is enough for every
 graded lab.** The cloud agent and pull request reviews (Lessons 14 and 15)
-need a paid plan to try for real; their labs do not. It works on Windows
-(PowerShell), macOS and Linux, and CI runs every lab check on Windows and
-Linux. The practice project is Python; the ideas are not.
+are not in Copilot Free, so trying them for real takes Copilot Student or a
+paid plan; their labs do not. The labs were built and checked with Copilot
+CLI. It works on Windows (PowerShell), macOS and Linux, and CI runs every lab
+check on Windows and Linux. The practice project is Python; the ideas are
+not.
 
 ## How the labs work
 
