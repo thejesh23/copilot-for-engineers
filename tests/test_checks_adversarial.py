@@ -99,6 +99,17 @@ def test_07_hooks_that_look_right(tmp_path, entry, script, expected):
     assert expected in failed("07", work)
 
 
+def test_07_a_hook_that_finds_its_script_through_the_hook_folder_passes(tmp_path):
+    """Copilot gives a hook COPILOT_HOOK_DIR, and `copilot help hooks` recommends it. The check has to give it too."""
+    work = solved(tmp_path, "07")
+    entry = (
+        '"bash": "uv run --no-project python \\"$COPILOT_HOOK_DIR/guard.py\\"", '
+        "\"powershell\": \"uv run --no-project python (Join-Path $env:COPILOT_HOOK_DIR 'guard.py')\""
+    )
+    (work / ".github" / "hooks" / "waybill-rules.json").write_text(HOOK % entry, encoding="utf-8")
+    assert not failed("07", work)
+
+
 @pytest.mark.parametrize(
     "command",
     [
