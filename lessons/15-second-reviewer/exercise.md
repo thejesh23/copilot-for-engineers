@@ -22,12 +22,13 @@ A teammate's change is in this branch: `waybill/discount.py` and
 
    In VS Code: select the function, right-click, Review.
 3. **Triage** the six comments in `review/COMMENTS.md` into
-   `lab-15-triage.toml`. For comment B, work out the two numbers yourself.
+   `lab-15-triage.toml`. The lesson ran comment B's two numbers; the file
+   asks you to run a case of your own, with thirteen parcels.
 4. **Fix what is real**, with tests that would have caught each problem.
-5. From the repository root:
+5. Run the check. You are in `practice/waybill`, so the lab tool is two folders up:
 
    ```bash
-   uv run tools/lab.py check 15
+   uv run ../../tools/lab.py check 15
    ```
 
 **Try this too.** Move `.github/copilot-instructions.md` out of the folder
@@ -36,5 +37,5 @@ A teammate's change is in this branch: `waybill/discount.py` and
 
 **On a paid plan:** push the teammate's change as a pull request in your own
 copy of Waybill (Lesson 14's exercise) and run
-`gh pr edit NUMBER --add-reviewer @copilot`. Compare its comments with A and
-B.
+`gh pr edit NUMBER --add-reviewer "@copilot"` (keep the quotes: PowerShell
+reads a bare `@name` as something else). Compare its comments with A and B.

@@ -10,9 +10,17 @@ KEY = {
         "What does the spec say the function returns for fewer than ten parcels? Zero is fewer than ten.",
     ),
     "F": ("mistaken", "Read the spec to the end. What does it say about the summary?"),
-    "b_numbers_right": (
-        "yes",
-        "Run it: 11 parcels of Parcel(400) with no surcharge. round(22.5) in Python is 22. 5% of 49.50 is 2.475.",
+}
+NUMBERS = {
+    "b_code_returns": (
+        "234",
+        "What the teammate's code returns for thirteen 3.50 bases",
+        "Run it: 13 * round(350 * 0.05). Python's round() sends 17.5 to 18 and 22.5 to 22: halves go to the even number.",
+    ),
+    "b_should_return": (
+        "228",
+        "What it should return for thirteen 3.50 bases",
+        "5% of the summed bases, worked out once and rounded half up: waybill.money.percent(13 * 350, 500).",
     ),
 }
 
@@ -26,6 +34,10 @@ def check(work):
         out += [
             Check(f"Comment {name}", norm(answers.get(name, "")) == verdict, hint)
             for name, (verdict, hint) in KEY.items()
+        ]
+        out += [
+            Check(label, norm(answers.get(name, "")).removesuffix(" cents") == number, hint)
+            for name, (number, label, hint) in NUMBERS.items()
         ]
     ok, tail = run_pytest(work / "tests", work)
     out.append(Check("The project's own tests pass", ok, tail))

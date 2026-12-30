@@ -11,6 +11,8 @@ E = ""
 F = ""
 
 # Comment B gives two numbers for eleven parcels with a base price of 4.50:
-# what the code returns, and what it should return. Work both out yourself.
-# Is Copilot's arithmetic right? "yes" | "no"
-b_numbers_right = ""
+# what the code returns, and what it should return. The lesson ran those.
+# Run a case it did not: thirteen parcels, each a base price of 3.50 and no
+# surcharge. Both answers are whole numbers of cents.
+b_code_returns = ""    # what the teammate's code returns
+b_should_return = ""   # what the spec and the team's decisions ask for
