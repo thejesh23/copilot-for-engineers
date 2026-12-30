@@ -38,6 +38,10 @@ cd practice/waybill
 
    Ask the reviewer to fix what it found. What happens?
 
+**Notice** what your skill does here, where there is no tag: the course
+repository has never had a release, so `git describe --tags` fails. A
+procedure needs a line for that case too.
+
 **Notice** whether Copilot loads your skill when you ask for "release notes"
 and when you ask "what changed since the last release". If it does not,
 rewrite the description, not the prompt.
