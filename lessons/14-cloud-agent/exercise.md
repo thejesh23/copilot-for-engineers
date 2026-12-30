@@ -36,22 +36,44 @@ machine needs the code, uv, and Waybill's dependencies.
 4. Undo it again, so your lab folder holds only your own files, and answer
    `lab-14-review.toml`.
 
-Then, from the repository root:
+Then run the check. You are in `practice/waybill`, so the lab tool is two folders up:
 
 ```bash
-uv run tools/lab.py check 14
+uv run ../../tools/lab.py check 14
 ```
 
 ## On a paid plan: do it for real
 
 Waybill has to be a repository of its own for the agent to work on it.
 
-1. Copy `practice/waybill` to a new folder outside the course, `git init`
-   there, and create a private repository from it:
-   `gh repo create waybill-practice --private --source . --push`.
+1. Copy `practice/waybill` to a new folder outside the course. In that
+   folder, make it a repository with one commit, and create a private
+   repository on GitHub from it:
+
+   ```bash
+   git init
+   ```
+
+   ```bash
+   git add -A
+   ```
+
+   ```bash
+   git commit -m "Waybill"
+   ```
+
+   ```bash
+   gh repo create waybill-practice --private --source . --push
+   ```
+
 2. Add your setup steps file and push it to the default branch.
-3. Create your issue with `gh issue create`, then assign it:
-   `gh issue edit 1 --add-assignee @copilot`.
+3. Create your issue with `gh issue create`, then assign it. Keep the
+   quotes: PowerShell reads a bare `@name` as something else.
+
+   ```bash
+   gh issue edit 1 --add-assignee "@copilot"
+   ```
+
 4. Watch `gh agent-task list`. When the draft pull request arrives, review
    it as you did in Part C: the checkboxes first, with something run for
    each.
