@@ -22,11 +22,20 @@
    uv run tools/lab.py status
    ```
 
-3. Install Copilot CLI (pick the line for your system), start it, and sign in
-   with `/login`:
+3. Install Copilot CLI with one of these three (npm works everywhere, the
+   second is for Windows, the third for macOS), start it, and sign in with
+   `/login`:
 
    ```bash
    npm install -g @github/copilot
+   ```
+
+   ```bash
+   winget install GitHub.Copilot
+   ```
+
+   ```bash
+   brew install --cask copilot-cli
    ```
 
    ```bash
