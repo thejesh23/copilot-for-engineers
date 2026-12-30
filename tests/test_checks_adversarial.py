@@ -104,7 +104,7 @@ def test_07_a_hook_that_finds_its_script_through_the_hook_folder_passes(tmp_path
     work = solved(tmp_path, "07")
     entry = (
         '"bash": "uv run --no-project python \\"$COPILOT_HOOK_DIR/guard.py\\"", '
-        "\"powershell\": \"uv run --no-project python (Join-Path $env:COPILOT_HOOK_DIR 'guard.py')\""
+        '"powershell": "uv run --no-project python (Join-Path $env:COPILOT_HOOK_DIR \'guard.py\')"'
     )
     (work / ".github" / "hooks" / "waybill-rules.json").write_text(HOOK % entry, encoding="utf-8")
     assert not failed("07", work)
