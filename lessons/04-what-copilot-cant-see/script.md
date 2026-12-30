@@ -54,13 +54,14 @@ code:
 
 ## Scene 4: The check
 visual: terminal
-focus: 1 | 2-4
+focus: 1 | 2-5
 code:
 ```
 $ uv run tools/lab.py check 04
 ✔ The project's own tests pass
 ✘ Held-out cases pass (the two decisions from the meeting)
     E       AssertionError: assert 253 == 225
+…
 ```
 
 > Run the check.
@@ -97,7 +98,7 @@ Run the tests with `uv run pytest -q` from this directory.
 ## Scene 6: The same prompt again
 visual: terminal
 file: recordings/lab04-with-decisions.txt
-focus: 1-2 | 3-6
+focus: 1-2 | 3-7
 code:
 ```
 ● view(.github/copilot-instructions.md)

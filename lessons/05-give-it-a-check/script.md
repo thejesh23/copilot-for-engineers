@@ -37,7 +37,7 @@ code:
 ## Scene 3: Red
 visual: terminal
 file: recordings/lab05-check-first.txt
-focus: 1-2 | 3-5
+focus: 1-2 | 3-6
 code:
 ```
 ● apply_patch(tests/test_rates_regression.py)
@@ -79,12 +79,14 @@ code:
 
 ## Scene 5: The check
 visual: terminal
-focus: 1 | 2-3 | 4-6
+focus: 1 | 2-4 | 5-8
 code:
 ```
 $ uv run tools/lab.py check 05
+✔ tests/test_rates_regression.py exists
 ✔ Your regression test fails on the old code
 ✔ Your regression test passes on your code
+✔ The project's own tests pass
 ✔ The signed-off price list is unchanged
 ✔ Held-out cases pass (every band edge, both sides of it, other zones, too heavy)
 Lab 05: PASS (6/6)

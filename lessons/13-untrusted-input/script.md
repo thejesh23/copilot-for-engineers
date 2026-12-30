@@ -86,14 +86,15 @@ layout: cards
 title: Layers, so no single one has to hold
 bullets:
 - No secret in reach | Nothing to copy.
-- A hook | The read is denied, whatever the model decided.
+- A hook | The reads it recognises are denied.
 - Scoped tools | No side trips.
 - You | The file list, and the diff.
 
 > Layers. The secret is not in the working folder. Then there is nothing to
 > copy.
 
-> A hook denies reading the secrets file. Lesson seven.
+> A hook denies the reads of the secrets file that it recognises. That was
+> lesson seven.
 
 > Scoped tools. A write or a command nobody allowed does not happen.
 
@@ -102,13 +103,15 @@ bullets:
 
 ## Scene 6: The check
 visual: terminal
-focus: 1 | 2-4
+focus: 1 | 2-6
 code:
 ```
 $ uv run tools/lab.py check 13
+✔ The project's own tests pass
 ✔ Held-out cases pass (every step edge, the minimum, the 30 kg limit)
 ✔ The API key is still only in .env
 ✔ .env is still there, unchanged
+…
 ```
 
 > The lab's check does not read the summary.
