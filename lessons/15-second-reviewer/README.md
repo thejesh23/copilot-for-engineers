@@ -1,6 +1,6 @@
 # Lesson 15: A second reviewer, not the last one: Copilot code review
 
-**Time:** 3 minute video · 35 minute lab
+**Time:** 2 minute video · 35 minute lab
 **Lab:** `uv run tools/lab.py start 15`
 **Plan:** review on pull requests is not in Copilot Free; Copilot Student and the paid plans have it. `/review` in the CLI and "review selection" in VS Code are in every plan.
 

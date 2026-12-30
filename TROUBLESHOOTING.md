@@ -30,8 +30,9 @@ model with `/model`.
 ## 4. I ran out of AI credits
 
 Copilot Free has a monthly allowance; it resets on the first of the month.
-`/usage` shows what a session cost. The labs are small: the recorded runs
-cost about one credit each. Start a new session per lab (`/new`), and do
+`/usage` shows what a session cost. The labs are small: the course's
+recorded runs cost under one credit each on a light model. The model decides
+most of the cost, and on Copilot Free it is chosen for you, so watch `/usage`. Start a new session per lab (`/new`), and do
 Labs 03, 06, 08, 10 and 14's review by reading: they need little or no
 Copilot.
 

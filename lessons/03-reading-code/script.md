@@ -49,7 +49,7 @@ code:
 ## Scene 4: Keep reading
 visual: terminal
 file: recordings/lab03-dead-code.txt
-focus: 1-2 | 3-4
+focus: 1-4 | 5-6
 code:
 ```
 ● view(waybill/legacy/tariff_v1.py)

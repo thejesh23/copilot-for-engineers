@@ -100,26 +100,31 @@ code:
 
 > One tool call, by name. Thirteen point seven five percent.
 
-> And the answer. Five seconds. Nothing else was read. A tool is a narrow,
+> And the answer. Nine seconds. Nothing else was read. A tool is a narrow,
 > named door. You can see every call, and allow or deny it by name.
 
 ## Scene 6: Copilot in CI
 visual: code
 file: .github/workflows/weekly-report.yml
 lang: text
-focus: 1-3 | 4-5 | 6-8 | 9-10
+focus: 1-4 | 5-6 | 7-13 | 14-15
 code:
 ```
 on:
   workflow_dispatch:
-  schedule: [{cron: "30 6 * * 1"}]
+  schedule:
+    - cron: "30 6 * * 1"
 permissions:
   contents: read
-steps:
-  - run: npm install -g @github/copilot
-  - env: {COPILOT_GITHUB_TOKEN: "${{ secrets.COPILOT_TOKEN }}"}
-    run: copilot -p "Summarise this week's commits ..." --no-ask-user
-      --allow-tool='shell(git log), write(summary.md)'
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      …
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_TOKEN }}
+        run: |
+          copilot -p "…" --no-ask-user --allow-tool='shell(git log), write(summary.md)' --max-ai-credits=30
 ```
 
 > Now the other direction. {Copilot|Co-pilot} is a command, so it runs in a
@@ -131,8 +136,8 @@ steps:
 > Where does the {Copilot|Co-pilot} token come from? A secret. Never text in
 > the file.
 
-> And the run itself. No questions, and exactly two tools. Lesson twelve,
-> in {YAML|yammel}.
+> And the run itself. No questions, exactly two tools, and a spending
+> limit. That is lesson twelve, written in {YAML|yammel}.
 
 ## Scene 7: Review both
 visual: slide

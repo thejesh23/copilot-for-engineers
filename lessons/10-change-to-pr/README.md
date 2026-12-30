@@ -1,6 +1,6 @@
 # Lesson 10: From a change to a pull request
 
-**Time:** 2 minute video · 20 minute lab
+**Time:** 1 minute video · 20 minute lab
 **Lab:** `uv run tools/lab.py start 10`
 
 A pull request is where your change meets another person. Copilot can

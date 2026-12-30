@@ -1,6 +1,6 @@
 # Lesson 09: Steer the session: Esc, rewind, and a refactor that changes nothing
 
-**Time:** 3 minute video · 45 minute lab
+**Time:** 2 minute video · 45 minute lab
 **Lab:** `uv run tools/lab.py start 09`
 
 A session is not a request and an answer. It is something you steer while it

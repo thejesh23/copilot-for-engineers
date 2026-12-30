@@ -35,6 +35,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import azure_tts  # noqa: E402
+import check_frames  # noqa: E402
 import script_format  # noqa: E402
 from script_format import Scene  # noqa: E402
 
@@ -412,24 +413,34 @@ def scene_html(scene: Scene, lesson_title: str, lesson_dir: Path | None = None, 
     return scene_frames(scene, lesson_title, lesson_dir, total)[-1]
 
 
+SCREENSHOT_ATTEMPTS = 4
+
+
 def screenshot(html_path: Path, png_path: Path) -> None:
-    with tempfile.TemporaryDirectory() as profile:  # never touch the user's Chrome profile
-        subprocess.run(
-            [
-                str(CHROME),
-                "--headless=new",
-                "--disable-gpu",
-                "--hide-scrollbars",
-                "--force-device-scale-factor=1",
-                "--allow-file-access-from-files",
-                f"--user-data-dir={profile}",
-                f"--window-size={WIDTH},{HEIGHT}",
-                f"--screenshot={png_path}",
-                html_path.as_uri(),
-            ],
-            check=True,
-            capture_output=True,
-        )
+    """Take the frame, and take it again if Chrome painted a white block into it (it sometimes does)."""
+    for _ in range(SCREENSHOT_ATTEMPTS):
+        with tempfile.TemporaryDirectory() as profile:  # never touch the user's Chrome profile
+            subprocess.run(
+                [
+                    str(CHROME),
+                    "--headless=new",
+                    "--disable-gpu",
+                    "--hide-scrollbars",
+                    "--force-device-scale-factor=1",
+                    "--allow-file-access-from-files",
+                    f"--user-data-dir={profile}",
+                    f"--window-size={WIDTH},{HEIGHT}",
+                    f"--screenshot={png_path}",
+                    html_path.as_uri(),
+                ],
+                check=True,
+                capture_output=True,
+            )
+        if check_frames.white_block(*check_frames.decode(png_path)) is None:
+            return
+    sys.exit(
+        f"{png_path.name}: a white block in the screenshot, {SCREENSHOT_ATTEMPTS} times running. Look at the page."
+    )
 
 
 SAY_LOCK = Path(tempfile.gettempdir()) / "copilot-for-engineers-say.lock"

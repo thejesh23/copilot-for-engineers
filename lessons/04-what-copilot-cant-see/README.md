@@ -1,6 +1,6 @@
 # Lesson 04: Tell Copilot what it can't see
 
-**Time:** 3 minute video · 30 minute lab
+**Time:** 2 minute video · 30 minute lab
 **Lab:** `uv run tools/lab.py start 04`
 
 The first reason a session goes wrong: Copilot could not see something.

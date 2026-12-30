@@ -96,10 +96,12 @@ code:
 
 ## Scene 6: The check
 visual: terminal
-focus: 1 | 2-3 | 4-6
+focus: 1-3 | 4-5 | 6-8
 code:
 ```
 $ uv run tools/lab.py check 09
+✔ tests/test_label_golden.py exists
+✔ The project's own tests pass, yours included
 ✔ Your golden tests notice when the output changes
 ✔ The summary is identical to the original for 15,124 inputs
 ✔ render_summary() takes the same arguments

@@ -1,14 +1,15 @@
 # GitHub Copilot for Engineers: Verify, Don't Vibe
 
 A short, practical course on agentic coding with GitHub Copilot, for software
-engineers and computer science students. Twenty lessons, seventeen graded
-labs, almost all of it in a terminal, all of it possible in VS Code.
+engineers and computer science students. Twenty lessons and seventeen
+graded labs, built and checked with Copilot CLI, with notes for VS Code in
+every lesson.
 
 Copilot can change a codebase faster than you can read the change. This
 course is about the part that is still your job: knowing the result is right.
 
-**Last checked against Copilot CLI 1.0.117 on 2026-11-30.** The next check is
-due 2026-12-15 ([how](publishing/UPDATE-PLAYBOOK.md)).
+**Last checked against Copilot CLI 1.0.129 on 2026-12-30.** The next check is
+due 2027-01-14 ([how](publishing/UPDATE-PLAYBOOK.md)).
 
 ## Start
 

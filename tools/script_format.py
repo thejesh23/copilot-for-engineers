@@ -236,6 +236,10 @@ def _beat_problems(scene: Scene) -> list[str]:
     items = len(scene.bullets) if scene.visual == "slide" else len(scene.code)
     if any(max(f, default=0) > items for f in focus if f):
         out.append(f"focus: points past the last of {items} lines/bullets")
+    # In a terminal scene, lines after the last beat's focus are never revealed. Two uploaded
+    # lectures narrated a line ("Exit code one") that never came on screen this way.
+    if scene.visual == "terminal" and focus and focus[-1] and max(focus[-1]) < items:
+        out.append(f"focus: the last beat stops at line {max(focus[-1])} of {items}, so the rest never appears")
     if scene.notes and len(scene.notes) not in (1, beats):
         out.append(f"notes: has {len(scene.notes)} items; use 1 or one per beat ({beats})")
     if scene.notes and scene.visual not in ("code", "terminal"):

@@ -1,6 +1,6 @@
 # Lesson 18: Connect a tool, and put Copilot in CI
 
-**Time:** 3 minute video · 45 minute lab
+**Time:** 2 minute video · 45 minute lab
 **Lab:** `uv run tools/lab.py start 18`
 
 Two ways Copilot reaches beyond your repository: a tool that brings the

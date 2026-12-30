@@ -20,9 +20,10 @@ title: Three places to ask
 bullets:
 - In the terminal | /review, on your own changes | Every plan
 - In VS Code | Select, right-click, Review | Every plan
-- On a pull request | Request Copilot as a reviewer | Paid plans
+- On a pull request | Request Copilot as a reviewer | Not on Copilot Free
 
-> Three places to ask. In the terminal, slash review, on your own changes.
+> Three places to ask. In the terminal, {/review|slash review}, on your own
+> changes.
 
 > In the editor. Select the code, right-click, review.
 
@@ -117,12 +118,12 @@ bullets:
 visual: slide
 title: One more reader. Not the owner.
 bullets:
-- It comments. It does not approve
+- It comments. By default, it does not approve
 - A person still decides
 - Review before the pull request, too
 
-> On a pull request, {Copilot|Co-pilot} leaves comments. It does not
-> approve, and it does not block.
+> On a pull request, {Copilot|Co-pilot} leaves comments. By default it does
+> not approve, and it does not block.
 
 > A person still decides.
 

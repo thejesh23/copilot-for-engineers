@@ -120,6 +120,29 @@ def condense(events: list[dict], cwd: Path) -> list[str]:
     return out
 
 
+def credits_used(events: list[dict]) -> str:
+    """What the run cost in AI credits, from the session's own usage count.
+
+    The ``result`` event has only ``premiumRequests``, the number of requests, which is 1 for a ``-p``
+    run whatever it cost. The cost is ``totalNanoAiu`` in ``session.usage_checkpoint``, in billionths
+    of a credit: it matches the "AI Credits" line a run prints, and what the account is charged.
+    """
+
+    def totals(value: object):
+        if isinstance(value, dict):
+            for key, inner in value.items():
+                if key == "totalNanoAiu" and isinstance(inner, int | float):
+                    yield inner
+                else:
+                    yield from totals(inner)
+        elif isinstance(value, list):
+            for inner in value:
+                yield from totals(inner)
+
+    found = [total for event in events for total in totals(event)]
+    return f"{max(found) / 1e9:.2f}" if found else "?"
+
+
 def models_used(events: list[dict]) -> str:
     seen: list[str] = []
     for event in events:
@@ -161,18 +184,22 @@ def main(argv: list[str] | None = None) -> int:
     final = next((e for e in reversed(events) if e.get("type") == "result"), {})
     usage = final.get("usage", {})
     shown = " ".join(a if a.startswith("-") and "=" not in a else _quote_flag(a) for a in args.extra)
+    transcript = OUT / f"{args.name}.txt"
+    first = f"# Recorded with {version} on {datetime.date.today().isoformat()}"
+    if args.again and transcript.is_file():  # the run was made then, with that version: keep its line
+        first = transcript.read_text(encoding="utf-8").splitlines()[0]
     header = [
-        f"# Recorded with {version} on {datetime.date.today().isoformat()}",
+        first,
         f'# Command: copilot -p "…" {shown}'.rstrip(),
-        f"# Model: {models_used(events)}   AI credits: {usage.get('premiumRequests', '?')}"
+        f"# Model: {models_used(events)}   AI credits: {credits_used(events)}"
         f"   Seconds: {round(usage.get('sessionDurationMs', 0) / 1000)}",
         "# Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.",
         "# Nothing is reworded.",
         "",
         *[f"> {row}" for row in args.prompt.splitlines()],
     ]
-    (OUT / f"{args.name}.txt").write_text("\n".join([*header, *condense(events, args.cwd)]) + "\n", encoding="utf-8")
-    print(f"recordings/{args.name}.txt  ({usage.get('premiumRequests', '?')} AI credits, exit {code})")
+    transcript.write_text("\n".join([*header, *condense(events, args.cwd)]) + "\n", encoding="utf-8")
+    print(f"recordings/{args.name}.txt  ({credits_used(events)} AI credits, exit {code})")
     if code != 0 or errors.strip():
         print(errors[-800:], file=sys.stderr)
     return code

@@ -1,6 +1,6 @@
 # Lesson 03: Reading unfamiliar code: answers you can check
 
-**Time:** 2 minute video · 25 minute lab
+**Time:** 1 minute video · 25 minute lab
 **Lab:** `uv run tools/lab.py start 03`
 
 Most of an engineer's week is reading. Copilot is good at it, and fast. It is

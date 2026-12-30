@@ -1,6 +1,6 @@
 # Lesson 11: Skills and custom agents: when each earns its place
 
-**Time:** 3 minute video · 30 minute lab
+**Time:** 2 minute video · 30 minute lab
 **Lab:** `uv run tools/lab.py start 11`
 
 Copilot can be extended in half a dozen ways. Courses usually tour them. That

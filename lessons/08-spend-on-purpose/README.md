@@ -1,6 +1,6 @@
 # Lesson 08: Change a default, on purpose: permissions, models and AI credits
 
-**Time:** 3 minute video · 15 minute lab
+**Time:** 2 minute video · 15 minute lab
 **Lab:** `uv run tools/lab.py start 08`
 
 The fourth reason a session goes wrong: a default cost more than the task was
@@ -38,8 +38,9 @@ operating-system sandbox.
 
 Two controls stop a run that goes round in circles:
 `--max-autopilot-continues` (5 by default) and `--max-ai-credits`, a soft
-limit for the session; 30 is the smallest value the CLI accepts. `/limits`
-shows and changes it.
+limit for the session; 30 is the smallest value the CLI accepts
+([`recordings/lab08-credit-limit.txt`](../../recordings/lab08-credit-limit.txt)).
+`/limits` shows and changes it.
 
 In a `-p` run nobody can answer a prompt: a request that no rule allows is
 denied (Lesson 12).
@@ -60,24 +61,34 @@ changes things you did not ask about.
 
 Copilot is billed in AI credits: tokens in and out, priced by model. The
 allowance resets on the first of each month. The end of every run shows the
-bill:
+bill. This one is in
+[`recordings/lab08-the-bill.txt`](../../recordings/lab08-the-bill.txt):
 
 ```text
 Changes    +0 -0
-AI Credits 0.21 (16s)
-Tokens     ↑ 33.8k (15.4k cached) • ↓ 108
+AI Credits 0.16 (10s)
+Tokens     ↑ 78.2k (72.6k cached, 5.6k written) • ↓ 265 (60 reasoning)
 ```
 
-That was one question about one file. The recorded lab runs in this course
-cost about one credit each. Inside a session, `/usage` shows the total and
-`/context` shows what fills the context window.
+That was one question about a file of 23 lines, on a light model named with
+`--model`. Seventy-eight thousand tokens went in: most of what you pay for
+is context. The same file holds the same question with the model left to the
+automatic choice, on a paid plan: **7.64 credits**, nearly fifty times as
+much.
+
+The 24 Copilot CLI runs recorded for this course's labs cost 8.39 credits in
+total, between 0.06 and 0.95 each, all on light models. Each file's header
+has its number. Your runs will differ: the model decides most of it, and on
+Copilot Free the model is chosen for you. Inside a session, `/usage` shows
+the total and `/context` shows what fills the context window.
 
 Three habits keep it low:
 
 1. **A new session for a new task.** `/new` or `/clear`. A long thread sends
    its whole history with every request.
 2. **Say when to stop.** "Run the tests and stop there."
-3. **Don't switch models mid-task.** The cached context is thrown away.
+3. **Match the model to the job.** A lighter one for a rename, a reasoning
+   one for the bug nobody understands.
 
 ## In VS Code
 

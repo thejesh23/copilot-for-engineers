@@ -148,6 +148,16 @@ def test_slide_layouts():
     assert '<div class="grid two">' in cards and cards.count('class="cd"') == 1
 
 
+def test_a_terminal_scene_has_to_reveal_its_last_line():
+    """Lines after the last beat's focus stay hidden, so narration could describe a line nobody sees."""
+    code = "```\n$ run\nF\n(exit code 1)\n```"
+    scene = "## Scene 1: Red\nvisual: terminal\nfocus: {focus}\ncode:\n" + code + "\n\n> It runs.\n\n> It fails.\n"
+    short = script_format.parse("# Video script: T\n\n" + scene.format(focus="1 | 2"))
+    assert any("never appears" in problem for problem in script_format.problems(short))
+    whole = script_format.parse("# Video script: T\n\n" + scene.format(focus="1 | 2-3"))
+    assert script_format.problems(whole) == []
+
+
 def test_python_highlighting_and_code_focus():
     import render_video
 

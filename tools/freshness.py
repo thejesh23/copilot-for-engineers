@@ -39,7 +39,12 @@ FACTS = ROOT / "course-facts.toml"
 REPORT = ROOT / "publishing" / "freshness-report.md"
 DOCS = "https://docs.github.com/api/article/body?pathname=/en/copilot/{page}"
 SHOWN = "https://docs.github.com/en/copilot/{page}"
-CLI_TOPICS = {"options": ["--help"], "mcp": ["mcp", "--help"], "skill": ["skill", "--help"]}
+CLI_TOPICS = {
+    "options": ["--help"],
+    "mcp": ["mcp", "--help"],
+    "skill": ["skill", "--help"],
+    "help-mcp": ["help", "mcp"],
+}
 PAUSE_SECONDS = 1.5  # the documentation site answers 429 when asked quickly
 
 

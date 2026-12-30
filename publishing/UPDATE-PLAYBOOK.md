@@ -3,8 +3,8 @@
 The course promises that it is current. This is how that promise is kept.
 One cycle takes one to two hours when nothing big changed.
 
-**Last cycle:** 2026-11-30 (first edition, Copilot CLI 1.0.117)
-**Next cycle due:** 2026-12-15
+**Last cycle:** 2026-12-30 (second edition, Copilot CLI 1.0.129)
+**Next cycle due:** 2027-01-14
 
 ## Every 15 days
 

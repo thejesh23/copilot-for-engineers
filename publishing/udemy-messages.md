@@ -8,8 +8,8 @@ Each at most 1,000 characters. No links. Paste into Course messages, click
 Welcome. This course is short on video and long on practice, so here is how to get the most from it.
 
 1. Clone the course repository (thejesh23/copilot-for-engineers on GitHub) and run the setup from Lecture 1.
-2. Watch a lecture, then do its lab straight away. Lectures are 2 to 3 minutes. Labs are 20 to 50 minutes. The labs are the course.
-3. Use Copilot CLI or agent mode in VS Code, whichever you like. The free Copilot plan is enough.
+2. Watch a lecture, then do its lab straight away. Lectures are 1 to 3 minutes. Labs are 15 to 50 minutes. The labs are the course.
+3. Use Copilot CLI: the labs were built and checked with it. Each lesson also says where the same thing is in VS Code. The free Copilot plan is enough.
 4. Run the check before you believe you are done. It runs cases Copilot never saw.
 5. When a check says "not yet", read its hint, then read your diff. Don't ask Copilot to "make the check pass".
 

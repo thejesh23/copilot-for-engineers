@@ -1,6 +1,6 @@
 # Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
 # Command: copilot -p "…" --model=gpt-6-luna --allow-tool='shell(uv:*)'
-# Model: gpt-6-luna   AI credits: 1   Seconds: 36
+# Model: gpt-6-luna   AI credits: 0.56   Seconds: 36
 # Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
 # Nothing is reworded.
 
