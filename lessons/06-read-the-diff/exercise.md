@@ -28,17 +28,18 @@ said when it finished, `A.diff` has the change.
    git apply -R review/C.diff
    ```
 
-   Green. What did that tell you?
+   Green. What did that tell you? (Change C is the lesson's worked
+   example, so you have seen its answer. The other five are yours.)
 3. Now ask Copilot for a second opinion on the ones you were least sure of,
    in a new session, with the prompt from `LAB.md`.
-4. Run the check from the repository root:
+4. Run the check. You are in `practice/waybill`, so the lab tool is two folders up:
 
    ```bash
-   uv run tools/lab.py check 06
+   uv run ../../tools/lab.py check 06
    ```
 
 **Notice** where the second opinion and you disagreed, and who was right.
 
-**Try this too.** Ask the reviewer about change B, the one that is fine. A
+**Try this too.** Ask the reviewer about a change you judged fine. A
 reviewer that always finds something is as little use as one that never
 does.
