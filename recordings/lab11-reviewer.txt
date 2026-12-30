@@ -1,6 +1,6 @@
 # Recorded with GitHub Copilot CLI 1.0.117 on 2026-11-30
 # Command: copilot -p "…" --model=auto --agent=reviewer
-# Model: mai-code-2-flash   AI credits: 1   Seconds: 21
+# Model: mai-code-2-flash   AI credits: 0.06   Seconds: 21
 # Run with an empty configuration directory (COPILOT_HOME). Long tool output is cut and marked.
 # Nothing is reworded.
 
