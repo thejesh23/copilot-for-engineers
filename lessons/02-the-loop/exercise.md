@@ -26,10 +26,10 @@ One test fails. Start Copilot (`copilot`, or agent mode in VS Code).
    The lab's starting files were committed when the lab started, so the diff
    shows only this session's work. Did it change the given test? Did it
    change anything you didn't expect?
-4. Run the check from the repository root:
+4. Run the check. You are in `practice/waybill`, so the lab tool is two folders up:
 
    ```bash
-   uv run tools/lab.py check 02
+   uv run ../../tools/lab.py check 02
    ```
 
 **If the check says the held-out cases fail,** the fix handles the one
@@ -38,6 +38,7 @@ could not have known, and try again.
 
 **Try this too.** Commit your work (`git add -A`, then `git commit -m "Lab 02"`),
 and get a clean copy of the lab on a new branch:
-`uv run tools/lab.py start 02 --again`. In a new session give a lazier
+`uv run ../../tools/lab.py start 02 --again`. In a new session give a lazier
 prompt: `make the failing test pass`. Run the check. Compare the two diffs
-with `git diff lab-02 lab-02-2 -- practice/waybill/waybill`.
+with `git diff lab-02 lab-02-2 -- waybill` (still in `practice/waybill`,
+where `waybill` is the package folder).

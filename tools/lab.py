@@ -125,7 +125,8 @@ def start(number: str, here: bool = False, work: Path = WORK, files_only: bool =
     if not here and in_git and git("branch", "--show-current").stdout.strip() != branch:
         if git("status", "--porcelain").stdout.strip():
             print("You have uncommitted changes, probably from the last lab. Keep them on that lab's branch:")
-            print('  git add -A && git commit -m "Lab work"')
+            print("  git add -A")
+            print('  git commit -m "Lab work"')
             print("then run this again. Or pass --here to start the lab on the branch you are on.")
             return 1
         if not switch_to(branch):
@@ -142,8 +143,11 @@ def start(number: str, here: bool = False, work: Path = WORK, files_only: bool =
         commit_start(number, work)
     if again:
         print("  This lab was already started here. Your files were kept; only missing ones were added.")
-    print(f"\nThe brief is {shown(work)}/LAB.md. Work in {shown(work)}/, then run:")
-    print(f"  uv run tools/lab.py check {number}")
+    print(f"\nThe brief is {shown(work)}/LAB.md. Work in {shown(work)}/, then run the check.")
+    if work.is_relative_to(ROOT):
+        up = "/".join([".."] * len(work.relative_to(ROOT).parts))
+        print(f"  from {shown(work)}:      uv run {up}/tools/lab.py check {number}")
+    print(f"  from the repository root:  uv run tools/lab.py check {number}")
     return 0
 
 

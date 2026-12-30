@@ -18,20 +18,19 @@ cd practice/waybill
 
 2. **The agent.** Create `.github/agents/reviewer.agent.md` with a
    `description` and `tools: ["read", "search"]`.
-3. Run the check from the repository root:
+3. Run the check. You are in `practice/waybill`, so the lab tool is two folders up:
 
    ```bash
-   uv run tools/lab.py check 11
+   uv run ../../tools/lab.py check 11
    ```
 
-4. **Use them.** Get Lab 06's changes into this lab, from the repository
-   root:
+4. **Use them.** Get Lab 06's changes into this lab:
 
    ```bash
-   uv run tools/lab.py start 06 --files-only
+   uv run ../../tools/lab.py start 06 --files-only
    ```
 
-   Then, in `practice/waybill`:
+   Then:
 
    ```bash
    copilot --agent reviewer -p "Review review/C.diff against the request in review/C.task.md"

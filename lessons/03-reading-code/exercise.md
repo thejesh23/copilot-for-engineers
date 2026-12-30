@@ -16,10 +16,10 @@ code, and the check fails if anything did.
 2. Before you write an answer down, check it: open the line, or run the
    command yourself.
 3. For question 5, run the quote. Don't ask for the number.
-4. Run the check from the repository root:
+4. Run the check. You are in `practice/waybill`, so the lab tool is two folders up:
 
    ```bash
-   uv run tools/lab.py check 03
+   uv run ../../tools/lab.py check 03
    ```
 
 **Notice** which answers Copilot got right at once, and which needed a

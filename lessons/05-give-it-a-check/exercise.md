@@ -24,10 +24,10 @@ cd practice/waybill
    git diff --stat
    ```
 
-5. Run the check from the repository root:
+5. Run the check. You are in `practice/waybill`, so the lab tool is two folders up:
 
    ```bash
-   uv run tools/lab.py check 05
+   uv run ../../tools/lab.py check 05
    ```
 
 **If the check says your test does not fail on the old code,** it was
@@ -35,6 +35,6 @@ probably written after the fix, or it tests a weight that was never wrong.
 The reporter said "exactly 2 kg".
 
 **Try this too.** Start again on a clean branch
-(`uv run tools/lab.py start 05 --again`) with the lazy prompt "fix the bug in
+(`uv run ../../tools/lab.py start 05 --again`) with the lazy prompt "fix the bug in
 ISSUE.md". Does a test appear? Does it fail on the old code? `git stash`
 puts the old code back for a moment; `git stash pop` returns your change.
