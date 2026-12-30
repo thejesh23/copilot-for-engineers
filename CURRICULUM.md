@@ -35,9 +35,10 @@ Every lesson has the same four parts:
 | `exercise.md` | The hands-on task. Lessons 02 to 18 each have a graded lab |
 | `quiz.md` | 3 to 5 questions with hidden answers |
 
-Lectures are short (2 to 3 minutes) and mostly terminal. The time goes into
-the labs: about nine hours in all. Every graded lab works on Copilot Free, in
-Copilot CLI or in VS Code agent mode.
+Lectures are short (1 to 3 minutes): slides for the ideas, recorded terminal
+sessions for the evidence. The time goes into the labs: about nine hours in
+all. Every graded lab works on Copilot Free. The labs were built and checked
+with Copilot CLI; each lesson says where the same thing is in VS Code.
 
 ## Part 1: The loop
 
@@ -92,7 +93,7 @@ Copilot CLI or in VS Code agent mode.
 | # | Lesson | Lab |
 |---|---|---|
 | 19 | [Capstone: a real change in a repository you care about](lessons/19-capstone/) | A checklist; you are the check |
-| 20 | [What changed: checked against Copilot CLI 1.0.117](lessons/20-what-changed/) | Replaced every 15 days |
+| 20 | [What changed: checked against Copilot CLI 1.0.129](lessons/20-what-changed/) | Replaced every 15 days |
 
 ## Principles
 
