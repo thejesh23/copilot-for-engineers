@@ -134,15 +134,18 @@ Course id **7470945**, created 2026-11-30 as a draft: 7 sections, 20
 lectures with videos (38.5 minutes), a resource link on each, the landing
 page, image, topic (GitHub Copilot), Intermediate, Development > Software
 Engineering, price Free, both messages. Enrollment is Public (the default).
-**Not submitted.** Manage it at
+**Submitted for review on 2026-12-30.** Its permanent address is
+udemy.com/course/github-copilot-for-engineers. Manage it at
 udemy.com/instructor/course/7470945/manage/curriculum.
 
 On 2026-12-30 the draft was brought to the second edition: the videos of
 lectures 01, 03, 04, 05, 08, 09, 12, 13, 14, 15, 16, 18 and 20 were
 replaced, the titles of lectures 09 and 20, four sentences of the
 description, one requirement and the welcome message were changed. Submit
-for Review is blocked until the instructor completes Udemy's identity
-verification (first shown 2026-12-02).
+for Review had been blocked since 2026-12-02 by Udemy's identity
+verification, which only the instructor can do; once that was done the
+course was submitted the same day. Approval publishes it at once. While the
+review is pending, change text only and re-upload nothing.
 
 | Lecture | Udemy id | Lecture | Udemy id |
 |---|---|---|---|
@@ -193,5 +196,6 @@ command failed as written. So, before any first upload:
       of video, no Q&A, no certificate.
 - [ ] Decide Public or Private enrollment (the draft is Public).
 - [x] Build the draft on Udemy (done 2026-11-30, course 7470945).
-- [ ] Choose the permanent course address in the submit dialog.
-- [ ] Submit for review (about two business days).
+- [x] Choose the permanent course address in the submit dialog
+      (github-copilot-for-engineers).
+- [x] Submit for review (done 2026-12-30; about two business days).
