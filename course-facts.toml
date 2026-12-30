@@ -8,8 +8,8 @@
 # or `copilot --help` for cli:options). Any other page is a path under
 # https://docs.github.com/en/copilot/
 
-checked_version = "1.0.117"
-checked_on = "2026-11-30"
+checked_version = "1.0.129"
+checked_on = "2026-12-30"
 
 [[fact]]
 id = "deny-wins"
@@ -175,8 +175,8 @@ lessons = ["08"]
 [[fact]]
 id = "windows-shells"
 claim = "On Windows, Copilot CLI is supported in PowerShell and WSL."
-page = "concepts/agents/copilot-cli/about-copilot-cli"
-expect = "Windows from within Powershell and"
+page = "concepts/copilot-surfaces/copilot-cli"
+expect = "Windows from within PowerShell and"
 lessons = ["01"]
 
 [[fact]]
@@ -304,3 +304,82 @@ claim = "Since 1 June 2026 Copilot is billed by usage in AI credits, not premium
 page = "reference/copilot-billing/request-based-billing-legacy/what-changed-with-billing"
 expect = "As of June 1, 2026"
 lessons = ["08", "20"]
+
+# Added 2026-12-30, after an independent review found statements that no fact covered.
+
+[[fact]]
+id = "bash-hook-runs-on-windows"
+claim = "A hook entry with only bash runs in bash on Windows too."
+page = "cli:hooks"
+expect = "A hook with only `bash` runs in bash on Windows too."
+lessons = ["07"]
+
+[[fact]]
+id = "hook-dir-variable"
+claim = "A hook finds a script beside its hook file through COPILOT_HOOK_DIR."
+page = "cli:hooks"
+expect = "use $COPILOT_HOOK_DIR, the hook file's folder"
+lessons = ["07"]
+
+[[fact]]
+id = "hook-fails-denies-cli"
+claim = "A preToolUse hook that fails denies the call; one that times out lets it run."
+page = "cli:hooks"
+expect = "A preToolUse hook that fails denies the call; one that times out lets it run."
+lessons = ["07"]
+
+[[fact]]
+id = "read-rule-is-for-file-tools"
+claim = "A read(path) rule matches the built-in file tools, not shell commands."
+page = "cli:permissions"
+expect = "Matches file-read requests from built-in tools."
+lessons = ["07"]
+
+[[fact]]
+id = "org-rules-only-from-policy"
+claim = "Persistent tool deny rules come only from organization policy, not from your settings."
+page = "cli:permissions"
+expect = "They come only from organization policy, not your settings.json."
+lessons = ["07", "08"]
+
+[[fact]]
+id = "untrusted-p-run-skips-hooks"
+claim = "A -p run in an untrusted folder skips workspace MCP servers and repository hooks."
+page = "cli:permissions"
+expect = "A -p run in an untrusted folder skips its workspace MCP servers and repository hooks"
+lessons = ["07", "18"]
+
+[[fact]]
+id = "github-mcp-json-ignored-beside-mcp-json"
+claim = "Where a folder has both .mcp.json and .github/mcp.json, the second is ignored."
+page = "cli:help-mcp"
+expect = "A directory's `.github/mcp.json` is ignored when the same directory has a `.mcp.json`."
+lessons = ["18"]
+
+[[fact]]
+id = "cloud-agent-mcp-in-settings"
+claim = "The cloud agent and Copilot code review take MCP servers from repository settings."
+page = "how-tos/copilot-on-github/customize-copilot/configure-mcp-servers"
+expect = "This repository-level MCP configuration is shared by"
+lessons = ["01", "18"]
+
+[[fact]]
+id = "queue-keys"
+claim = "Ctrl+Q or Ctrl+Enter queues a message while Copilot is busy."
+page = "reference/copilot-cli-reference/cli-command-reference"
+expect = "Queue a message to send while the agent is busy."
+lessons = ["09"]
+
+[[fact]]
+id = "cloud-agent-one-branch"
+claim = "The cloud agent can push to a single branch."
+page = "concepts/security-governance-and-network-settings/risks-and-mitigations"
+expect = "only has the ability to push to a single branch"
+lessons = ["14"]
+
+[[fact]]
+id = "co-author-trailer-is-a-setting"
+claim = "The Co-authored-by trailer is on by default and can be turned off."
+page = "cli:config"
+expect = "`includeCoAuthoredBy`"
+lessons = ["10"]
