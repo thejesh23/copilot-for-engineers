@@ -8,12 +8,13 @@ Your editor (agent mode in VS Code and other IDEs), your terminal (Copilot
 CLI), and GitHub itself (the cloud agent and Copilot code review).
 </details>
 
-**2. Which of them need a paid plan?**
+**2. Which of them are missing from Copilot Free?**
 
 <details><summary>Answer</summary>
 
-The cloud agent and Copilot code review on pull requests. Agent mode and
-Copilot CLI are in every plan, Copilot Free included.
+The cloud agent and Copilot code review on pull requests: Copilot Student
+and the paid plans have them. Agent mode and Copilot CLI are in every plan,
+Copilot Free included.
 </details>
 
 **3. What is a held-out check?**

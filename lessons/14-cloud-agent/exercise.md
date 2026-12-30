@@ -42,7 +42,7 @@ Then run the check. You are in `practice/waybill`, so the lab tool is two folder
 uv run ../../tools/lab.py check 14
 ```
 
-## On a paid plan: do it for real
+## If your plan has the cloud agent: do it for real
 
 Waybill has to be a repository of its own for the agent to work on it.
 
