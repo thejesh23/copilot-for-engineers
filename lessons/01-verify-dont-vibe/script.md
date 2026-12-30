@@ -20,7 +20,7 @@ title: One Copilot, three places
 bullets:
 - Your editor | Agent mode in VS Code | Every plan
 - Your terminal | Copilot CLI | Every plan
-- GitHub | Cloud agent and code review | Paid plans
+- GitHub | Cloud agent and code review | Not on Copilot Free
 
 > {Copilot|Co-pilot} is not one program. It is the same kind of agent, in
 > three places.
@@ -50,7 +50,7 @@ bullets:
 
 ## Scene 4: Set up
 visual: terminal
-focus: 1-2 | 3-4 | 5-8
+focus: 1-2 | 3-4 | 5-9
 code:
 ```
 $ git clone https://github.com/thejesh23/copilot-for-engineers
@@ -61,6 +61,7 @@ $ uv run tools/lab.py status
 02  first-fix                    · not started
 03  read-the-code                · not started
 04  what-copilot-cant-see        · not started
+… 14 more lines
 ```
 
 > Set up takes a few minutes. Clone the course repository.
@@ -83,15 +84,15 @@ bullets:
 
 > You need git, and the tool {uv|U V}, which installs Python for you.
 
-> And you need a place to run {Copilot|Co-pilot}. The videos use the terminal.
-> Every lab also works in {VS Code|V S Code}, and each lesson says where to
-> click.
+> And you need a place to run {Copilot|Co-pilot}. The videos use the terminal,
+> and the labs were built there. Each lesson also says where the same thing
+> is in {VS Code|V S Code}.
 
 ## Scene 6: What is real
 visual: slide
 title: What you see is real
 bullets:
-- Terminal scenes are recorded Copilot runs
+- Copilot on screen is a recorded run
 - Every transcript is in the repository
 - Scripts drafted with AI, reviewed by the instructor
 
@@ -116,5 +117,5 @@ bullets:
 
 > Install the {CLI|C L I}, or open the practice folder in your editor.
 
-> Sign in. Then meet me in lesson two, for your first fix in code you didn't
+> Sign in. Lesson two is next, with your first fix in code you didn't
 > write.
