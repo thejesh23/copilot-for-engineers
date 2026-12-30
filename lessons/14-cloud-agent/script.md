@@ -7,7 +7,7 @@ visual: slide
 layout: title
 title: Hand an issue to the cloud agent
 bullets:
-- Copilot on GitHub. A paid plan; the lab needs none.
+- Copilot on GitHub. Not in Copilot Free; the lab works on any plan.
 
 > So far, everything ran on your machine, with you nearby. The cloud agent
 > runs on GitHub. You are not there. So your job changes. You write the
@@ -101,13 +101,13 @@ code:
 ```
 
 > Ten minutes later, its report. Fixed. Sixty-six passed. Command line
-> checks confirmed. And it scanned its own change for secrets and security
-> problems.
+> checks confirmed. And it ran {CodeQL|code Q L} on its own change, which
+> found no alerts.
 
 > Now look at the pull request. No checks reported. The repository's own
-> {CI|C I} had not run. Workflows wait for a person to approve them. So
-> sixty-six passed was the agent's own run. Nothing independent had
-> confirmed it yet.
+> {CI|C I} had not run. By default, workflows wait for a person to approve
+> them. So sixty-six passed was the agent's own run. Nothing independent
+> had confirmed it yet.
 
 ## Scene 6: So check
 visual: terminal
@@ -137,14 +137,14 @@ title: The limits are GitHub's, not the model's
 bullets:
 - It pushes only to its own branch
 - It cannot mark ready, approve or merge
-- Your workflows wait for a person
+- By default, your workflows wait for a person
 
 > The agent pushes only to its own branch.
 
 > It cannot mark its pull request ready, approve it, or merge it.
 
-> And your workflows wait for a person. Those limits are not the model
-> being polite. They are the harness.
+> And by default, your workflows wait for a person. Those limits are not
+> the model being polite. They are the harness.
 
 ## Scene 8: Your turn
 visual: slide
@@ -154,7 +154,8 @@ bullets:
 - Write the setup steps
 - Review the agent's real pull request
 
-> Your turn. No paid plan needed. Write an issue the agent could work from.
+> Your turn. The lab works on any plan. Write an issue the agent could work
+> from.
 
 > Write the setup steps for its machine.
 

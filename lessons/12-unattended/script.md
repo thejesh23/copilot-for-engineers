@@ -31,10 +31,10 @@ copilot -p "Add a one-line docstring to every public function
   --share=overnight-run.md
 ```
 
-> One command. Dash p takes the prompt. The whole task. The check to run.
+> One command. {-p|Dash p} takes the prompt. The whole task. The check to run.
 > And where to stop.
 
-> No ask user. It may not pause with a question. Then the tools. File
+> {--no-ask-user|No ask user}. It may not pause with a question. Then the tools. File
 > edits, and the {uv|U V} command. Nothing else. With nobody to ask, a
 > request that no rule allows is denied.
 
@@ -79,8 +79,8 @@ code:
 
 > It runs the test command it was given.
 
-> And it stops, with the output. Six docstrings. Forty-two passed. One
-> credit.
+> And it stops, with the output. Six docstrings. Forty-two passed. About a
+> quarter of a credit.
 
 ## Scene 5: A run that could not prove it
 visual: terminal
@@ -129,6 +129,6 @@ bullets:
 > Your turn. Write the command. The check parses it, the way a shell would,
 > and tells you what is missing.
 
-> Run it, if you like. It costs about a credit.
+> Run it, if you like. The recorded run cost about a quarter of a credit.
 
 > Then sign it off, in the morning's order. Next, input you cannot trust.
